@@ -82,7 +82,10 @@ async function fixture(browser, t, { source: input = source, isekai = false, pag
     }:{};
     await page.evaluate(values=>{for(const [key,value] of Object.entries(values))localStorage.setItem(key,value);},{...seed,...storage});
     const harness=input.replace('\ninitDo();','\n('+instrumentation.toString()+')();\ninitDo();');
-    async function inject() { await page.addScriptTag({content:harness}); await page.waitForTimeout(30); }
+    async function inject() {
+        await page.addScriptTag({content:harness});
+        await page.waitForFunction(() => !!window.__reload);
+    }
     await inject();
     return {page,context,errors,requests,combatRequests,base,
         async navigate(options={},viaButton=false) {next=options;const url=base+'?fixtureRound='+(options.round||1)+'&floor='+(options.floor||1);
