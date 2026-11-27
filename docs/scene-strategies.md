@@ -8,6 +8,8 @@ Automatic selection follows the detected style in the current world: scene rules
 
 Multiple General copies are not selected by detected spell element. For example, saved fire and holy Staff configs still share one Staff General assignment. The assigned rules' explicit element takes priority; otherwise the detected spell element is used.
 
+If one persona uses a staff in Set 1 for Arena and Encounter and a battlemage weapon in Set 2 for Grindfest, assign the two Staff scenes and the Grindfest scene for the detected battlemage style. Both sets can then use automatic selection. If Set 2 already links to a single Grindfest config, remove that loadout link and choose **Switch to auto** once. Otherwise the link selects fixed rules again the next time Set 2 is equipped.
+
 - Changing a picker reveals **Assign** and **Cancel**. **Assign** records the selected rules as a snapshot for that scene; **Cancel** restores the current choice. Neither browsing nor selecting a draft changes battle behavior.
 - **Use General rules** removes the scene-specific assignment. General is resolved for the same world and style.
 - **No assignment** on General removes its assignment. If neither scene nor General has usable rules, automatic battle pauses with a reason.
@@ -24,6 +26,8 @@ Scene assignments belong to the PLUS library. Native JPX exports omit assignment
 进入**配置管理 → 场景策略**，选择世界和流派。浏览不会切换当前执行状态。主世界显示通用、竞技场、道具界、遭遇战和压榨界；异世界以爬塔替代遭遇战。
 
 自动选择按当前世界和识别到的流派，先用当前场景的规则，没有再用同流派的通用规则。其他流派配置中的设置不会覆盖识别结果。每个世界、流派、场景只能分配一份；新增、保存或排序其他副本不会改变分配。
+
+例如，同一人格用 Set 1 杖法打竞技场和遭遇战，用 Set 2 战法打压榨界。可以在法杖流派下分别分配竞技场、遭遇战规则，再到 Set 2 对应的战法流派下分配压榨界规则。这样两套装备都能按场景自动选择。如果之前把 Set 2 绑定到单组压榨界配置，先解除这个套装绑定，再点一次**恢复自动选择**，否则下次换上 Set 2 时又会进入固定规则模式。
 
 多份通用配置不会按法术属性自动挑选。例如，火法和圣法的法杖通用配置，仍需在法杖的**通用**中指定一份。该配置明确指定属性时按配置施法，否则使用识别到的属性。
 

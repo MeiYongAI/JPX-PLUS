@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.11.27
+
+- Fixed automatic strategy selection after changing equipment sets within one persona. When the equipment page shows a different set from the last confirmed one, JPX-PLUS verifies the change so the next battle can use the new weapon style's scene rules.
+
+### 简体中文
+
+- 修复同一人格切换装备套装后，下一场战斗可能识别不到流派的问题。装备页显示的套装与上次确认的套装不一致时，脚本会重新确认。切回杖法后，竞技场和遭遇战可以继续使用各自的场景规则。
+
 ## 2026.11.20.1
 
 - Give ordinary pages a rendering opportunity before running JPX's main initialization. Battle, riddle, hidden and standalone records pages still initialize immediately; early input starts initialization before document handlers receive the same event.

@@ -10,7 +10,7 @@ An enhanced JPX userscript for HentaiVerse: manage multiple configs, edit battle
 
 **[Install JPX-PLUS](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[Interactive preview](https://meiyongai.github.io/JPX-PLUS/?lang=en&page=configs)** · [What's changed](CHANGELOG.md)
 
-**2026.11.20.1:** Ordinary pages give the browser a rendering opportunity before main initialization; settings styles and schemas load on demand. Battle startup stays immediate. Offline measurements improved; live-page improvement still needs verification. [Measurement details](docs/lobby-startup-2026-11-20.md) · [Upgrade guide](docs/upgrading.md).
+**2026.11.27** After switching from a battlemage set back to a staff on the same persona, automatic selection now uses the assigned Staff rules for the next Arena or Encounter battle. [Battle strategies](docs/scene-strategies.md) · [Upgrade guide](docs/upgrading.md).
 
 ## Install
 

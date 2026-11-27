@@ -10,7 +10,7 @@ HentaiVerse 向けの JPX 拡張ユーザースクリプトです。複数の設
 
 **[JPX-PLUS をインストール](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[プレビューを試す](https://meiyongai.github.io/JPX-PLUS/?lang=en&page=configs)** · [更新履歴](CHANGELOG.md)
 
-**2026.11.20.1:** 通常ページでは、ブラウザーに描画の機会を与えてから主な初期化を実行します。設定画面のスタイルとフォームは必要時に構築し、戦闘ページは引き続き即時に起動します。オフライン測定では改善しましたが、実際のページでの検証はまだ必要です。[測定結果](docs/lobby-startup-2026-11-20.md) · [更新ガイド](docs/upgrading.md)。
+**2026.11.27** 同じペルソナでバトルメイジ用の装備セットから杖のセットに戻すと、自動選択で次のアリーナ戦や遭遇戦に割り当てた杖用ルールが適用されるようになりました。[戦闘ルールの割り当て](docs/scene-strategies.md) · [更新ガイド](docs/upgrading.md)。
 
 ## インストール
 

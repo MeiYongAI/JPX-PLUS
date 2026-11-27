@@ -34,6 +34,17 @@ function expose() {
     initJpxModeDetection();
     window.__pages = {
         open: renderSettings, detect: getDetectedJpxBattleStyle, ensure: ensureJpxModeDetection,
+        initBindings: initJpxLoadoutBindings,
+        assignScene(mode) {
+            const library = getJpxConfigLibrary(), world = jpxConfigWorld();
+            const entry = library.save({ schemaVersion: 1, kind: 'battle-mode', title: mode, description: '', world, mode,
+                config: { battleVersion: defaultCfgBattle.battleVersion, [mode]: { rules: [{ type: 'stop', customMessage: mode }] } } });
+            library.assignScene(world, mode, entry.id, mode, entry.revision);
+        },
+        sceneRule(scene) {
+            battleType = scene;
+            return getJpxBattleRules(getDetectedJpxBattleStyle())?.rules?.[0]?.customMessage;
+        },
         cache: () => localStorage.getItem(jpxDetectedFamilyKey()),
         native: () => localStorage.getItem(prefix + 'cfgBattle' + isekaiSuffix),
         context: getJpxDetectionContext,
@@ -193,6 +204,38 @@ test('an old skill-derived family cache is ignored and refreshed outside combat'
     await f.page.evaluate(() => __pages.ensure());
     assert.equal((await f.page.evaluate(() => __pages.magic())).element, 'wind');
     assert.equal(f.requests.length, 2); clean(f);
+});
+
+test('a native set switch confirms the new set before reusing fresh equipment-page stats', async t => {
+    const f = await fixture(t, { initialHtml: base + '<div id="eqsl"></div>' });
+    f.replies.ch = character('Fixture Persona', '17', 150);
+    f.replies.eq = equipment('Legendary Estoc').replace('set1_on', 'set2_on');
+    await f.page.evaluate(async () => {
+        for (const mode of ['2H_Mage_Battle1000', 'Staff_Arena', 'Staff_Encounter']) __pages.assignScene(mode);
+        await __pages.ensure();
+    });
+    assert.equal(await f.page.evaluate(() => __pages.sceneRule('Battle1000')), '2H_Mage_Battle1000');
+    await f.page.evaluate(() => document.querySelector('#eqsl').click());
+
+    // The native equipment page has stats and a set icon, but no persona selector.
+    f.replies.eq = equipment().replace(/<form id="persona_form">.*?<\/form>/, '') +
+        '<div class="spc">Spell Damage Bonus</div><table><tr><td>120%</td><td>Wind</td></tr></table>';
+    await f.page.route('**/y/set1_on.png', route => route.fulfill({ status: 204 }));
+    await f.page.route('**/?s=Character&ss=eq', route => route.request().isNavigationRequest()
+        ? route.fulfill({ contentType: 'text/html', body: f.replies.eq }) : route.fallback());
+    await f.page.goto('https://hentaiverse.org/?s=Character&ss=eq');
+    await f.start();
+    await f.page.evaluate(() => { __pages.initBindings(); return __pages.ensure(); });
+    assert.equal(await f.page.evaluate(() => __pages.detect()), 'Staff');
+
+    await f.page.goto(f.url);
+    await f.page.evaluate(() => { document.body.innerHTML = '<table id="textlog"></table>'; });
+    await f.start();
+    assert.equal(await f.page.evaluate(() => __pages.detect()), 'Staff', 'battle validates its cache against the persisted set');
+    assert.deepEqual(await f.page.evaluate(() => ['Arena', 'Encounter'].map(__pages.sceneRule)), ['Staff_Arena', 'Staff_Encounter']);
+    assert.equal(await f.page.evaluate(() => JSON.parse(localStorage.getItem('jpx_loadouts_v1')).current.setId), '1');
+    assert.equal(await f.page.evaluate(() => __pages.native()), f.original);
+    clean(f);
 });
 
 test('bilingual stat captions use native source text and never select mitigation values', async t => {

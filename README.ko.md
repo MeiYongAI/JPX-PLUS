@@ -10,7 +10,7 @@ HentaiVerse용 JPX 확장 유저스크립트입니다. 여러 설정을 저장�
 
 **[JPX-PLUS 설치](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[미리보기](https://meiyongai.github.io/JPX-PLUS/?lang=en&page=configs)** · [변경 내역](CHANGELOG.md)
 
-**2026.11.20.1:** 일반 페이지에서는 브라우저에 화면을 그릴 기회를 준 뒤 주요 초기화를 실행합니다. 설정 스타일과 폼은 필요할 때 만들고, 전투 페이지는 계속 즉시 시작합니다. 오프라인 측정에서는 개선됐지만 실제 페이지에서의 검증은 아직 필요합니다. [측정 결과](docs/lobby-startup-2026-11-20.md) · [업데이트 안내](docs/upgrading.md).
+**2026.11.27** 같은 페르소나에서 배틀메이지 장비 세트를 쓰다가 지팡이 세트로 돌아오면, 자동 선택 모드가 다음 투기장이나 조우 전투에 지정한 지팡이 규칙을 적용합니다. [전투 전략 설정](docs/scene-strategies.md) · [업데이트 안내](docs/upgrading.md).
 
 ## 설치
 

@@ -10,7 +10,7 @@
 
 **[安裝 JPX-PLUS](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[互動預覽](https://meiyongai.github.io/JPX-PLUS/?lang=zh-CN&page=configs)** · [更新內容](CHANGELOG.md#简体中文)
 
-**2026.11.20.1:** 一般頁面先讓瀏覽器有繪製機會，再執行主要初始化；設定樣式與表單按需建立。戰鬥頁仍立即啟動。離線測量已有改善，實際頁面效果仍需驗證。[測量說明](docs/lobby-startup-2026-11-20.md) · [升級說明](docs/upgrading.md#简体中文)。
+**2026.11.27** 同一人格由戰法套裝換回杖法套裝後，自動選擇現在會在下一場競技場或遭遇戰使用已分配的杖法規則。[場景策略](docs/scene-strategies.md#简体中文) · [升級說明](docs/upgrading.md#简体中文)。
 
 ## 安裝
 
