@@ -171,8 +171,9 @@ function createJpxConfigLibrary({ storage, key, modes, battleVersion, statsVersi
         validSlot(value.personaId) && validSlot(value.setId);
     const sameBinding = (a, b) => a.world === b.world && a.personaId === b.personaId && a.setId === b.setId;
     const validTime = value => typeof value === 'string' && Number.isFinite(Date.parse(value));
-    const validRecordMode = record => !Object.hasOwn(record, 'mode') ||
-        typeof record.mode === 'string' && modeSet.has(record.mode) && record.scopes.includes(record.mode) && Object.hasOwn(record.config, record.mode);
+    const validRecordMode = (record, world) => (!Object.hasOwn(record, 'mode') ||
+        typeof record.mode === 'string' && modeSet.has(record.mode) && record.scopes.includes(record.mode) && Object.hasOwn(record.config, record.mode)) &&
+        (!Object.hasOwn(record, 'loadout') || !!record.mode && validBinding(record.loadout) && record.loadout.world === world);
     let validatedRaw, validatedState, validatedJSON;
     function readValidatedState() {
         const raw = getRaw(key);
@@ -199,7 +200,7 @@ function createJpxConfigLibrary({ storage, key, modes, battleVersion, statsVersi
                     if (!entry || !object(record) || record.id !== id || !Number.isSafeInteger(record.revision) || record.revision < 1 ||
                         record.revision > entry.revision || !Array.isArray(record.scopes) || !record.scopes.length ||
                         record.scopes.some(scope => typeof scope !== 'string' || !scope) || !object(record.config) ||
-                        ('execution' in record && !object(record.execution)) || !validRecordMode(record)) fail('storageCorrupt');
+                        ('execution' in record && !object(record.execution)) || !validRecordMode(record, world)) fail('storageCorrupt');
                     if (entry.envelope.kind !== 'stats') for (const mode of modeSet)
                         if (Object.hasOwn(record.config, mode)) validateRules(record.config[mode]);
                 }
@@ -248,9 +249,9 @@ function createJpxConfigLibrary({ storage, key, modes, battleVersion, statsVersi
         if (state !== validatedState) return copyValidated(state);
         return JSON.parse(validatedJSON ??= JSON.stringify(state));
     }
-    function hasBinding(world, personaId, setId) {
+    function peekLoadoutState() {
         const raw = getRaw(key);
-        if (raw === null || raw === undefined) return false;
+        if (raw === null || raw === undefined) return {};
         if (typeof raw !== 'string' || raw.length > MAX_JSON) fail('storageCorrupt');
         // Existence only. Applying a match still requires readState's full validation.
         let state;
@@ -258,8 +259,16 @@ function createJpxConfigLibrary({ storage, key, modes, battleVersion, statsVersi
         catch { return fail('storageCorrupt'); }
         if (!object(state) || state.schemaVersion !== 1 || Object.hasOwn(state, 'bindings') &&
             (!Array.isArray(state.bindings) || state.bindings.length > 2000)) fail('storageCorrupt');
-        return !!state.bindings?.some(binding => binding?.world === world &&
+        return state;
+    }
+    function hasBinding(world, personaId, setId) {
+        return !!peekLoadoutState().bindings?.some(binding => binding?.world === world &&
             (personaId === undefined || binding.personaId === personaId && binding.setId === setId));
+    }
+    function needsLoadoutSync(world, current, checkSelectionOnly = false) {
+        const state = peekLoadoutState(), selected = state.applied?.[world]?.[state.active?.[world]];
+        if (selected?.loadout && (!current || !sameBinding(selected.loadout, current))) return true;
+        return !checkSelectionOnly && !!state.bindings?.some(binding => binding?.world === world && (!current || sameBinding(binding, current)));
     }
     function readSelection(world) {
         if (!worlds.has(world)) fail('invalidConfig');
@@ -458,7 +467,7 @@ function createJpxConfigLibrary({ storage, key, modes, battleVersion, statsVersi
         if (!entry) fail('notFound');
         if (!object(record) || !Number.isSafeInteger(record.revision) || record.revision < 1 || record.revision > entry.revision ||
             !Array.isArray(record.scopes) || !record.scopes.length || record.scopes.some(scope => typeof scope !== 'string' || !scope) ||
-            !object(record.config) || ('execution' in record && !object(record.execution)) || !validRecordMode(record)) fail('invalidConfig');
+            !object(record.config) || ('execution' in record && !object(record.execution)) || !validRecordMode(record, world)) fail('invalidConfig');
         if (entry.envelope.kind !== 'stats') for (const mode of modeSet)
             if (Object.hasOwn(record.config, mode)) validateRules(record.config[mode]);
         record.scopes = [...new Set(record.scopes)];
@@ -517,6 +526,6 @@ function createJpxConfigLibrary({ storage, key, modes, battleVersion, statsVersi
     return Object.freeze({
         list: () => copyValidated(readValidatedState().entries),
         get: id => copyValidated(readValidatedState().entries.find(entry => entry.id === id) || null),
-        save, rename, reorder, remove, migrate, backup, readState, hasBinding, readSelection, setApplied, clearApplied, setBinding, removeBinding, clearSelection, references, detach, readRuntime, assignScene
+        save, rename, reorder, remove, migrate, backup, readState, hasBinding, needsLoadoutSync, readSelection, setApplied, clearApplied, setBinding, removeBinding, clearSelection, references, detach, readRuntime, assignScene
     });
 }

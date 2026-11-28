@@ -190,7 +190,7 @@ window.addEventListener('storage', event => {
     } catch (error) { console.warn('JPX-PLUS configuration update could not be loaded.', error); }
 });
 
-function commitJpxConfigEntry(entry, world, onApplied = (patch, scope) => document.getElementById("settings-container")?.jpxConfigApplied?.(patch, scope)) {
+function commitJpxConfigEntry(entry, world, onApplied = (patch, scope) => document.getElementById("settings-container")?.jpxConfigApplied?.(patch, scope), loadout) {
     const library = getJpxConfigLibrary(), envelope = entry.envelope, stats = envelope.kind === "stats";
     if (!["Persistent", "Isekai", "Any"].includes(world) || stats !== (world === "Any")) throw Object.assign(new Error(), { code: "invalidConfig" });
     if (library.get(entry.id)?.revision !== entry.revision) throw Object.assign(new Error(), { code: "libraryChanged" });
@@ -217,7 +217,7 @@ function commitJpxConfigEntry(entry, world, onApplied = (patch, scope) => docume
         if(original!==null&&localStorage.getItem(key+':configManagerBackup')===null)localStorage.setItem(key+':configManagerBackup',original);
         localStorage.setItem(key,JSON.stringify(result));
         library.setApplied(world,{id:entry.id,revision:entry.revision,scopes:stats?['stats']:Object.keys(patch).filter(key=>key!=='battleVersion'),config:stats?result:patch,
-            ...(envelope.kind==='battle-mode'?{mode:envelope.mode}:{})},{activate:true});
+            ...(envelope.kind==='battle-mode'?{mode:envelope.mode,...(loadout?{loadout}:{})}:{})},{activate:true});
         localStorage.setItem(jpxConfigApplyKey,JSON.stringify({world,scopes:stats?['stats']:Object.keys(patch),nonce:Date.now()+':'+Math.random()}));
     }catch(cause){
         if(original===null)localStorage.removeItem(key);else localStorage.setItem(key,original);
@@ -621,17 +621,19 @@ function renderJpxConfigManager(parent, hooks = {}) {
         root.append(top); if (selectedMode) root.append(renderSelection());
         content.append(controls); root.append(notice, content);
         const application = appliedContext(), routes = application.state.scenes?.[state.sceneWorld] || {}, native = application.native[state.sceneWorld] || {};
-        const detected = getManagedBattleStyle(battleStyle || getDetectedJpxBattleStyle());
+        const detected = getDetectedJpxBattleStyle();
         const execution = selectedMode ? { mode: selectedMode, id: application.state.active?.[jpxConfigWorld()] } : resolveJpxScene(detected, battleType);
         const entryById = id => application.state.entries.find(entry => entry.id === id);
         const strategyName = (resolved, world, config) => entryById(resolved.id)?.envelope.title ||
             application.state.entries.find(entry => application.state.applied[world]?.[entry.id]?.scopes.includes(resolved.mode) &&
                 matchesApplied(application.state.applied[world][entry.id], config))?.envelope.title || tr('current');
         const viewingCurrent = state.sceneWorld === jpxConfigWorld() && state.sceneStyle === detected;
-        if (selectedMode || !viewingCurrent) {
+        const scenes = ['General', 'Arena', 'Item', state.sceneWorld === 'Isekai' ? 'Tower' : 'Encounter', 'Battle1000'];
+        if (selectedMode || !viewingCurrent || battleType && !scenes.includes(battleType)) {
             const executingName = execution.rules || selectedMode ? strategyName(execution, jpxConfigWorld(), application.native[jpxConfigWorld()]) : tr('unassigned');
             const current = div('jpx-scene-executing');
-            current.append(el('span', tr('executing'), 'jpx-scene-badge'), el('span', detected ? jpxConfigModeLabel(detected + '_' + battleType) : '—'), el('strong', executingName));
+            if (detected) current.append(el('span', tr('currentStyle') + ' · ' + t('cB.' + detected)));
+            current.append(el('span', tr('executing'), 'jpx-scene-badge'), el('span', execution.mode ? jpxConfigModeLabel(execution.mode) : '—'), el('strong', executingName));
             content.append(current);
         }
         const table = div('jpx-scenes-table'); content.append(table);
@@ -639,7 +641,7 @@ function renderJpxConfigManager(parent, hooks = {}) {
         const options = candidates.flatMap(entry => BATTLE_MODES.filter(mode => jpxModeStyle(mode) === state.sceneStyle && jpxConfigHasContent(entry.envelope.config[mode])).map(mode => ({ entry, mode })));
         const general = resolveJpxScene(state.sceneStyle, 'General', routes, native);
         const inheritLabel = tr('inheritGeneral') + (general.rules ? ' · ' + strategyName(general, state.sceneWorld, native) : '');
-        for (const scene of ['General', 'Arena', 'Item', state.sceneWorld === 'Isekai' ? 'Tower' : 'Encounter', 'Battle1000']) {
+        for (const scene of scenes) {
             const target = state.sceneStyle + '_' + scene, route = routes[target];
             const resolved = resolveJpxScene(state.sceneStyle, scene, routes, native);
             const row = el('article', undefined, 'jpx-scene-row'); row.dataset.scene = scene;

@@ -10,6 +10,31 @@ after(async()=>browser?.close());
 const snapshot=page=>page.evaluate(()=>__reload.snapshot());
 async function setup(t,options) {const f=await fixture(browser,t,options);t.after(()=>assert.deepEqual(f.errors,[]));return f;}
 
+test('battle entry URLs identify cropped logs after Grindfest while a present opening log takes precedence', async t => {
+    const f = await setup(t, {
+        pageOptions: { opening: 'Initializing Grindfest (Round 1 / 1000) ...' },
+        transform(content, { opening }) {
+            // The saved RE and RB pages contain only potion actions after the opening log has scrolled away.
+            const row = opening || 'You use Health Potion.';
+            return content.replace(/Initializing The Tower \(Floor \d+\) \(Round \d+ \/ 100\) \.\.\./, row);
+        }
+    });
+    assert.equal((await snapshot(f.page)).battleType, 'Battle1000');
+    for (const [screen, opening, expected] of [
+        ['ba&encounter=fixture', '', 'Encounter'],
+        ['rb', '', 'Colosseum'],
+        ['ba', '', 'Colosseum'],
+        ['ar', '', 'Arena'],
+        ['iw', '', 'Item'],
+        ['tw', '', 'Tower'],
+        ['gr', '', 'Battle1000'],
+        ['rb', 'Initializing Grindfest (Round 2 / 1000) ...', 'Battle1000']
+    ]) {
+        await f.navigate({ search: '?s=Battle&ss=' + screen, opening });
+        assert.equal((await snapshot(f.page)).battleType, expected, screen);
+    }
+});
+
 for(const isekai of [false,true]) test('native round navigation preserves records and replaces monsters, Isekai '+isekai,async t=>{
     const f=await setup(t,{isekai});
     await f.page.evaluate(()=>__reload.setRecords());

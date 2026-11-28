@@ -88,7 +88,7 @@ async function fixture(browser, t, { source: input = source, isekai = false, pag
     }
     await inject();
     return {page,context,errors,requests,combatRequests,base,
-        async navigate(options={},viaButton=false) {next=options;const url=base+'?fixtureRound='+(options.round||1)+'&floor='+(options.floor||1);
+        async navigate(options={},viaButton=false) {next=options;const url=base+(options.search || '?fixtureRound='+(options.round||1)+'&floor='+(options.floor||1));
             if(viaButton) {await Promise.all([page.waitForURL(url),page.evaluate(url=>__reload.endRound(url),url)]);} else await page.goto(url);
             await inject();
         }

@@ -2,13 +2,13 @@
 
 Open **Configs → Battle strategies**. Select a world and one of the ten styles to inspect its assignments. Browsing these selectors does not change the active style, world, or rules.
 
-Persistent shows General, Arena, Item World, Encounter, and Grindfest. Isekai shows General, Arena, Item World, Tower, and Grindfest. Each picker lists saved rules for that style and world, including groups from multi-mode files.
+Persistent shows General, Arena, Item World, Encounter, and Grindfest. Ring of Blood uses the detected style’s native Colosseum rules if present, then its General rules. Isekai shows General, Arena, Item World, Tower, and Grindfest. Each picker lists saved rules for that style and world, including groups from multi-mode files.
 
 Automatic selection follows the detected style in the current world: scene rules first, then that style's General rules. Settings in another style's saved rules do not override detection. Each world/style/scene has one assignment; saving, adding or sorting other copies does not replace it.
 
-Multiple General copies are not selected by detected spell element. For example, saved fire and holy Staff configs still share one Staff General assignment. The assigned rules' explicit element takes priority; otherwise the detected spell element is used.
+Wind and electric staff sets on one Isekai persona both use the Staff assignment for the current scene, including Tower. To use the same rules for both sets, leave the strategy’s element on automatic. The element then follows the set’s highest spell damage bonus. An explicit element such as Wind applies to both sets while those rules are in use.
 
-If one persona uses a staff in Set 1 for Arena and Encounter and a battlemage weapon in Set 2 for Grindfest, assign the two Staff scenes and the Grindfest scene for the detected battlemage style. Both sets can then use automatic selection. If Set 2 already links to a single Grindfest config, remove that loadout link and choose **Switch to auto** once. Otherwise the link selects fixed rules again the next time Set 2 is equipped.
+If Set 1 uses a staff for Arena and Encounter, assign both scenes under Staff. If Set 2 uses NI Mage for Grindfest, assign Grindfest under that style. You can also bind Set 2 to a single-group config. That binding fixes the group for Set 2. Switching back to an unbound Set 1 restores Staff scene selection.
 
 - Changing a picker reveals **Assign** and **Cancel**. **Assign** records the selected rules as a snapshot for that scene; **Cancel** restores the current choice. Neither browsing nor selecting a draft changes battle behavior.
 - **Use General rules** removes the scene-specific assignment. General is resolved for the same world and style.
@@ -23,13 +23,13 @@ Scene assignments belong to the PLUS library. Native JPX exports omit assignment
 
 ## 简体中文
 
-进入**配置管理 → 场景策略**，选择世界和流派。浏览不会切换当前执行状态。主世界显示通用、竞技场、道具界、遭遇战和压榨界；异世界以爬塔替代遭遇战。
+进入**配置管理 → 场景策略**，选择世界和流派。浏览不会切换当前执行状态。主世界显示通用、竞技场、道具界、遭遇战和压榨界。浴血擂台（RB）先用当前流派的原生浴血擂台规则，缺少时使用该流派的通用规则。异世界的场景列表以爬塔替代遭遇战。
 
 自动选择按当前世界和识别到的流派，先用当前场景的规则，没有再用同流派的通用规则。其他流派配置中的设置不会覆盖识别结果。每个世界、流派、场景只能分配一份；新增、保存或排序其他副本不会改变分配。
 
-例如，同一人格用 Set 1 杖法打竞技场和遭遇战，用 Set 2 战法打压榨界。可以在法杖流派下分别分配竞技场、遭遇战规则，再到 Set 2 对应的战法流派下分配压榨界规则。这样两套装备都能按场景自动选择。如果之前把 Set 2 绑定到单组压榨界配置，先解除这个套装绑定，再点一次**恢复自动选择**，否则下次换上 Set 2 时又会进入固定规则模式。
+例如，同一人格用 Set 1 杖法打竞技场和遭遇战，用 Set 2 二天战法打压榨界。可以在法杖下分别分配竞技场、遭遇战规则，再到二天战法下分配压榨界规则。也可以把 Set 2 绑定到单组配置。绑定会在使用 Set 2 时固定该组，换回未绑定的 Set 1 即恢复杖法的场景分配。
 
-多份通用配置不会按法术属性自动挑选。例如，火法和圣法的法杖通用配置，仍需在法杖的**通用**中指定一份。该配置明确指定属性时按配置施法，否则使用识别到的属性。
+异世界同一人格的风杖和雷杖都走法杖流派，两套装备在同一战场共用一份场景分配，爬塔也一样。如果两套打法共用规则、只需跟着装备换元素，把规则里的元素设为自动，脚本会按当前套装最高的法术伤害加成选元素。如果规则里明确指定了风，用这份规则时换雷杖也会施放风系法术。
 
 更改选项后才显示**取消**和**分配**，点击**分配**才保存规则；**取消**恢复原选项。选择**使用通用规则**并分配后，恢复使用同世界、同流派的通用策略。通用也未分配且无可用规则时，自动战斗暂停并提示原因。升级后保留原有槽位，明确解除后不再回到该槽位。
 

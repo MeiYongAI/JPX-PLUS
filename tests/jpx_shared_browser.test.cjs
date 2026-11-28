@@ -17,6 +17,8 @@ function expose(){
  usage:world=>jpxShared.usage(world),open:()=>renderStatsDataActions(document.body),backups:()=>jpxShared.backups(),render:()=>renderBattleRecordsPage(window),
  settings:()=>{loadStatsSettingsConfig();renderSettings();},theme:toggleJpxTheme,
  recordReads:()=>recordReads,
+ equipment:()=>({ detected:getDetectedJpxBattleStyle(), scene:battleType, magic:spellDamageBonus.maxType }),
+ observeLoadout:rememberJpxLoadout,
  seedLibrary:seedJpxConfigLibrary,renameLibrary(){const library=getJpxConfigLibrary(),entry=library.readState().entries[0];library.rename(entry.id,'Renamed',entry.revision);},
  async finish(timestamp){
  cfgStats=JSON.parse(JSON.stringify(defaultCfgStats));log=document.createElement('table');log.id='textlog';log.innerHTML='<tbody><tr><td>You are Victorious!</td></tr></tbody>';
@@ -25,14 +27,18 @@ function expose(){
  monstersObj={activeMonsters:[]};preProcessLog();await recordFinalBattle.pending;return (await exportIndexedDB()).stores.battleRecords;
  }};
 }
-async function fixture(t){
+async function fixture(t, response){
  const context=await browser.newContext();const store=new Map(),pages=[],errors=[];let jobs=Promise.resolve();
  t.after(async()=>{await flush();await context.close();await jobs.catch(error=>{if(!String(error).includes('closed'))throw error;});});
- await context.route('**/*',route=>route.request().isNavigationRequest()?route.fulfill({contentType:'text/html',body:'<!doctype html><meta charset="utf-8"><div id="csp"><div id="navbar"></div></div>'}):route.fulfill({status:204,body:''}));
+ await context.route('**/*',route=>{
+ const body=response?.(new URL(route.request().url()),route.request().isNavigationRequest());
+ if(body!==undefined)return route.fulfill({contentType:'text/html',body});
+ return route.request().isNavigationRequest()?route.fulfill({contentType:'text/html',body:'<!doctype html><meta charset="utf-8"><div id="csp"><div id="navbar"></div></div>'}):route.fulfill({status:204,body:''});
+ });
  await context.exposeBinding('__gmSend',({page},change)=>{const old=store.get(change.key);if(change.remove)store.delete(change.key);else store.set(change.key,change.value);
  jobs=jobs.then(async()=>{for(const other of pages)if(other!==page&&!other.isClosed())await other.evaluate(({change,old})=>{if(change.remove)window.__gmValues.delete(change.key);else window.__gmValues.set(change.key,change.value);for(const callback of window.__gmListeners.get(change.key)||[])callback(change.key,old,change.value,true);},{change,old});});});
  async function page(host,seed={},legacy=[],runStartup=false){
- const p=await context.newPage();p.on('pageerror',e=>errors.push(e.message));await p.goto('https://'+host+'/');pages.push(p);
+ const p=await context.newPage();p.on('pageerror',e=>errors.push(e.message));await p.goto(new URL('https://'+host).href);pages.push(p);
  await p.evaluate(async({values,seed,legacy})=>{for(const [key,value]of Object.entries(seed))localStorage.setItem(key,value);window.__gmValues=new Map(values);window.__gmListeners=new Map();
  window.GM_getValue=(key,fallback)=>window.__gmValues.has(key)?structuredClone(window.__gmValues.get(key)):fallback;
  window.GM_setValue=(key,value)=>{window.__gmValues.set(key,structuredClone(value));void window.__gmSend({key,value});};window.GM_deleteValue=key=>{window.__gmValues.delete(key);void window.__gmSend({key,remove:true});};
@@ -44,6 +50,69 @@ async function fixture(t){
  return {page,flush,store,errors};
 }
 const rec=(timestamp='2026-11-08 10:00:00',world='Persistent')=>({world,timestamp,date:timestamp.slice(0,10),battleType:'Item',roundInfo:{current:1,total:1},combatRecords:{},revenueRecords:{totalProfit:100,finalProfit:100,staminaCost:0}});
+
+test('primary and alt battle startup use the last confirmed loadout and element for their world',async t=>{
+ const {html}=require('./fixtures/battle-reload.cjs');
+ let set='2', school='Holy';
+ const lobby='<div id="csp"><div id="navbar"></div><div id="eqsl"></div></div>';
+ const character=()=>'<form id="persona_form"><select><option value="17">Persona</option></select></form>'+
+     '<div class="spc">Spell Damage Bonus</div><table><tr><td>200%</td><td>'+school+'</td></tr></table>';
+ const equipment=()=>{
+     const staff=set!=='2',weapons={101:{n:staff?'Legendary Willow Staff':'Legendary Katana'},102:{n:'Legendary Wakizashi'}};
+     const slot=(index)=>'<div class="eqb" onclick="location.href=\'?s=Character&ss=eq&equip_slot='+index+'\'"><div>Slot</div><div data-eid="'+(100+index)+'">Equipment</div></div>';
+     return '<div id="eqsl"><img src="/y/set'+set+'_on.png"></div><div id="eqsb">'+slot(1)+
+         (staff?'<div class="eqb eqdisabled"><div>Slot</div><div class="eqempty"></div></div>':slot(2))+
+         '</div><script>var dynjs_equip='+JSON.stringify(weapons)+'</script>';
+ };
+ const f=await fixture(t,(url,navigating)=>{
+     if(navigating)return url.searchParams.get('s')==='Battle'?html({marker:false}):lobby;
+     if(url.searchParams.get('s')==='Character')return url.searchParams.get('ss')==='eq'?equipment():character();
+ });
+ // Populate alt's own cache with Niten before changing equipment on primary.
+ const alt=await f.page('alt.hentaiverse.org',{},[],true);
+ await alt.waitForFunction(()=>__share.equipment().detected==='NI_Mage');
+ await f.flush();
+ const primary=await f.page('hentaiverse.org',{},[],true);
+ await primary.waitForFunction(()=>__share.equipment().detected==='NI_Mage');
+ await f.flush();
+ const key='jpx_battleEquipment_v1';
+ await primary.locator('#eqsl').dispatchEvent('click');
+ await f.flush();
+ const pending=await f.page('alt.hentaiverse.org/?s=Battle&ss=rb',{},[],true);
+ assert.equal((await pending.evaluate(()=>__share.equipment())).detected,'','a pending switch supersedes stale alt equipment');
+ set='1';school='Wind';
+ const changed=await f.page('hentaiverse.org',{},[],true);
+ await changed.waitForFunction(key=>JSON.parse(__share.get(key))?.family==='Staff',key);
+ await f.flush();
+ const re=await f.page('alt.hentaiverse.org/?s=Battle&ss=ba&encounter=fixture',{},[],true);
+ assert.deepEqual(await re.evaluate(()=>__share.equipment()),{detected:'Staff',scene:'Encounter',magic:'wind'});
+ await changed.locator('#eqsl').dispatchEvent('click');
+ set='3';school='Elec';
+ const thunder=await f.page('hentaiverse.org',{},[],true);
+ await thunder.waitForFunction(key=>JSON.parse(__share.get(key))?.magic?.maxType==='elec',key);
+ await f.flush();
+ const rb=await f.page('alt.hentaiverse.org/?s=Battle&ss=rb',{},[],true);
+ assert.deepEqual(await rb.evaluate(()=>__share.equipment()),{detected:'Staff',scene:'Colosseum',magic:'elec'});
+ assert.equal((await re.evaluate(()=>__share.equipment())).magic,'wind','an existing battle freezes its starting observation');
+ const other=await f.page('alt.hentaiverse.org/isekai/?s=Battle&ss=tw',{},[],true);
+ assert.equal((await other.evaluate(()=>__share.equipment())).detected,'','Isekai reads only its own world');
+ assert.deepEqual(f.errors,[]);
+});
+test('a confirmed set is compared with shared equipment even when the host catalog is stale or empty',async t=>{
+ const tuple={world:'Persistent',personaId:'17',setId:'1'},key='jpx_battleEquipment_v1';
+ const record=JSON.stringify({...tuple,family:'Staff',magic:{maxType:'wind',maxValue:200},verifiedAt:Date.now()});
+ const f=await fixture(t,(_url,navigating)=>navigating?'<div id="csp"><form id="persona_form"><select><option value="17">Persona</option></select></form><div id="eqsl"><img src="/y/set1_on.png"></div></div>':undefined);
+ const primary=await f.page('hentaiverse.org');
+ await primary.evaluate(([key,record])=>__share.set(key,record),[key,record]);
+ await f.flush();
+ const alt=await f.page('alt.hentaiverse.org',{jpx_loadouts_v1:JSON.stringify({version:1,current:{...tuple,setId:'2'}})});
+ await alt.evaluate(()=>__share.observeLoadout());
+ assert.equal(await alt.evaluate(key=>__share.get(key),key),record,'another host already verified this exact set');
+ await primary.evaluate(()=>{localStorage.removeItem('jpx_loadouts_v1');document.querySelector('#eqsl img').src='/y/set2_on.png';__share.observeLoadout();});
+ await f.flush();
+ assert.ok(JSON.parse(await alt.evaluate(key=>__share.get(key),key)).pending,'the first local observation supersedes a different shared set');
+ assert.deepEqual(f.errors,[]);
+});
 test('shared record reads reject cancellation during archive decoding',async t=>{
  const f=await fixture(t),page=await f.page('hentaiverse.org',{},[rec()]);
  const errors=await page.evaluate(async()=>{

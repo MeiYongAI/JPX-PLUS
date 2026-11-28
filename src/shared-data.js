@@ -3,7 +3,7 @@
 function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.now, uuid = () => crypto.randomUUID() }) {
     const root = 'jpx_shared_v1:', settingPrefix = root + 'setting:';
     const enabled = !!gm && ['get', 'set', 'list', 'listen'].every(key => typeof gm[key] === 'function');
-    const setting = key => /^jpx_(cfgBattle(?:_isekai)?|cfgStats|userKeybinds(?:_isekai)?|configLibrary_v1|configApplySignal_v1|theme|stamina(?:_isekai)?|cleanupRequest)(?::.*)?$/.test(key);
+    const setting = key => /^jpx_(cfgBattle(?:_isekai)?|cfgStats|userKeybinds(?:_isekai)?|configLibrary_v1|configApplySignal_v1|battleEquipment_v1(?:_isekai)?|theme|stamina(?:_isekai)?|cleanupRequest)(?::.*)?$/.test(key);
     const config = key => /^jpx_(cfgBattle|cfgStats|userKeybinds|configLibrary_v1)/.test(key);
     const clone = value => JSON.parse(JSON.stringify(value));
     const day = value => new Date(value).toISOString().slice(0, 10);

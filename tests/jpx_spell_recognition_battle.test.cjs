@@ -56,6 +56,21 @@ function expose() {
         info: () => ({ element: getManagedSpellType(), stats: spellDamageBonus, style: battleStyle,
             detected: getDetectedJpxBattleStyle(), family: readJpxDetectedFamily() }),
         ensure: ensureJpxModeDetection,
+        setupSceneJourney(bindNiten) {
+            const library = getJpxConfigLibrary(), world = jpxConfigWorld();
+            const modes = [['Staff_Arena','fire'], ['Staff_General','wind'], ['NI_Mage_General','holy']];
+            if (world === 'Isekai') modes.push(['Staff_Tower', '']);
+            for (const [mode, element] of modes) {
+                const rules = {rules: [{type:'target',priorityRule:'Top Down',conditions:[]}, {type:'spellDamage',name:'T1',conditions:[]}]};
+                if (element) rules.jpxPlusExecution = {element};
+                const entry = library.save({schemaVersion:1,kind:'battle-mode',title:mode,world,mode,
+                    config:{battleVersion:defaultCfgBattle.battleVersion,[mode]:rules}});
+                library.assignScene(world, mode, entry.id, mode, entry.revision);
+                if (world === 'Persistent' && mode === 'Staff_Arena') library.assignScene(world, 'Staff_Encounter', entry.id, mode, entry.revision);
+                if (mode === 'NI_Mage_General' && bindNiten) library.setBinding({world,personaId:'17',setId:'2'},entry.id,entry.revision);
+            }
+        },
+        selection: () => [battleType, battleStyle, getBattleMode(), getJpxSelectedBattleMode()],
         saveManualRules(fixed) {
             const mode = 'TwoHanded_General', rules = {supports:[{type:'stop',disabled:true,conditions:[]}],
                 attacks:[{type:'target',priorityRule:'Top Down',conditions:[]},{type:'normalAttack',conditions:[]}]};
@@ -99,6 +114,68 @@ async function enter(t, options) {
     await f.page.evaluate(() => __spellBattle.ensure());
     return f;
 }
+
+async function sceneJourney(t, {isekai = false, bindNiten = false} = {}) {
+    let gear = {set:'1',family:'Staff',school:'wind'};
+    const equipment = () => markup('', {...gear,page:'equipment'}).replace(/<form id="persona_form">.*?<\/form>/, '');
+    const render = (value, options) => {
+        if (options.page === 'equipment') return equipment();
+        const page = markup(value, options);
+        return options.opening ? page.replace('Initializing The Tower (Floor 1) (Round 1 / 100) ...', options.opening) : page;
+    };
+    const f = await fixture(browser, t, {source:input, isekai, observedEquipment:false, storage:{}, pageOptions:{page:'lobby'}, transform:render,
+        respond(url) {
+            if (url.searchParams.get('s') !== 'Character') return;
+            return url.searchParams.get('ss') === 'eq' ? equipment() : markup('', {...gear,page:'character'});
+        }});
+    await f.page.evaluate(bind => __spellBattle.setupSceneJourney(bind), bindNiten);
+    async function equip(set,family,school) {
+        gear = {set,family,school};
+        await f.navigate({...gear,page:'equipment',search:'?s=Character&ss=eq'});
+        await f.page.evaluate(() => __spellBattle.ensure());
+    }
+    async function fight(search,opening,scene,style,mode,fixed,spell) {
+        await f.navigate({...gear,search,opening,marker:!!opening});
+        assert.deepEqual(await f.page.evaluate(() => __spellBattle.selection()), [scene,style,mode,fixed]);
+        assert.equal((await f.page.evaluate(() => __spellBattle.info())).stats.maxType, gear.school);
+        const action = await f.page.evaluate(() => __spellBattle.run());
+        assert.equal(action.clicks.at(-1),spell);
+    }
+    t.after(() => { assert.deepEqual(f.combatRequests,[]); assert.deepEqual(f.errors,[]); });
+    return {equip,fight};
+}
+
+for (const bindNiten of [false, true]) test('Staff AR → Niten mage GF → Staff RE → Staff RB, set 2 bound: ' + bindNiten, async t => {
+    const {equip,fight} = await sceneJourney(t, {bindNiten});
+    await equip('1','Staff','wind');
+    await fight('?s=Battle&ss=ar','Initializing arena challenge #1 (Round 1 / 20) ...','Arena','Staff','Staff_Arena','','Fiery Blast');
+    await equip('2','NitenIchiryu','holy');
+    await fight('?s=Battle&ss=gr','Initializing Grindfest (Round 1 / 1000) ...','Battle1000','NI_Mage','NI_Mage_General',bindNiten?'NI_Mage_General':'','Smite');
+    await equip('1','Staff','wind');
+    // The saved native RE document has a potion action and no opening row.
+    await fight('?s=Battle&ss=ba&encounter=fixture','','Encounter','Staff','Staff_Encounter','','Fiery Blast');
+    await equip('1','Staff','wind');
+    await fight('?s=Battle&ss=rb','Initializing arena challenge #105 (Round 1 / 1) ...','Colosseum','Staff','Staff_General','','Gale');
+});
+
+for (const bindNiten of [false, true]) test('Isekai switches wind staff, electric staff and Niten mage, set 2 bound: ' + bindNiten, async t => {
+    const {equip, fight} = await sceneJourney(t, {isekai:true, bindNiten});
+    const tower = spell => fight('?s=Battle&ss=tw','Initializing The Tower (Floor 17) (Round 1 / 100) ...',
+        'Tower','Staff','Staff_Tower','',spell);
+    await equip('1','Staff','wind');
+    await tower('Gale');
+    await equip('3','Staff','elec');
+    await tower('Shockblast');
+    await fight('?s=Battle&ss=ar','Initializing arena challenge #1 (Round 1 / 20) ...',
+        'Arena','Staff','Staff_Arena','','Fiery Blast');
+    await equip('2','NitenIchiryu','dark');
+    await fight('?s=Battle&ss=gr','Initializing Grindfest (Round 1 / 1000) ...',
+        'Battle1000','NI_Mage','NI_Mage_General',bindNiten?'NI_Mage_General':'','Smite');
+    await equip('1','Staff','wind');
+    await tower('Gale');
+    await equip('3','Staff','elec');
+    await tower('Shockblast');
+});
 
 for (const isekai of [false, true]) test('lobby startup records equipment and bonuses before battle without opening settings: ' + isekai, async t => {
     const options={family:'OneHanded',school:'holy',bonus:150,isekai};

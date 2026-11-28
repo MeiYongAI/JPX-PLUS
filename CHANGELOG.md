@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026.11.28
+
+- Switching from a set with a linked single strategy to an unlinked set now restores scene selection. A strategy pinned manually stays active on unlinked sets. If an older selection stays pinned after upgrading, choose **Switch to auto** once.
+- Encounter and Ring of Blood now use their entry URLs when the opening log is missing. The primary and alt hosts share the last verified loadout and spell damage bonus for each world.
+
+### 简体中文
+
+- 从绑定单组策略的套装切回未绑定套装后，自动恢复按场景选择。同一人格从二天战法切回杖法时，可以保留战法套装的绑定。手动固定的策略在未绑定套装上继续生效。升级后若仍停在旧版固定的策略，点一次**恢复自动选择**即可。
+- 遭遇战和浴血擂台缺少开场日志时，会根据入场地址识别战场。主站和 alt 按世界共享最近确认的装备套装、武器类别和法术伤害加成。
+
 ## 2026.11.27
 
 - Fixed automatic strategy selection after changing equipment sets within one persona. When the equipment page shows a different set from the last confirmed one, JPX-PLUS verifies the change so the next battle can use the new weapon style's scene rules.

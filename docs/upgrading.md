@@ -26,7 +26,7 @@ The standalone script is no longer distributed. Use **Configs → My configs / S
 
 ## Save, apply and update
 
-In **My configs → More → Link loadout**, choose a world, persona and equipment set. A confirmed switch applies the matching saved config. Bindings stay local and are not included in native JPX exports. One config can bind to several combinations; each combination selects one config. Manual application is kept until you switch to another combination. Unbound sets and removing a binding keep the current rules. Editing a bound copy affects the next matching switch; code added by a later update requires binding confirmation again.
+In **My configs → More → Link loadout**, choose a world, persona and equipment set. A confirmed switch applies the matching saved config. Bindings stay local and are not included in native JPX exports. One config can bind to several combinations; each combination selects one config. Switching from a linked single-group config to an unbound set restores automatic selection. A group you fixed manually with **Apply** stays selected on unbound sets. If a group fixed by an older version is still selected after switching back, choose **Switch to auto** once. Existing bindings can then take effect on the next matching switch. Editing a bound copy affects the next matching switch; code added by a later update requires binding confirmation again.
 
 | Action | Result |
 | --- | --- |
@@ -65,7 +65,7 @@ In **My configs → More → Link loadout**, choose a world, persona and equipme
 
 ### 保存、应用与更新
 
-在**我的配置 → 更多 → 绑定套装**选择世界、人格和装备套装。切换到已绑定组合后自动应用对应规则；同一配置可绑定多个组合，每个组合对应一份配置。绑定仅保存在本地，不进入原版 JPX 导出文件。手动应用保持有效，直到切换到其它组合；未绑定的套装和解除绑定都保持当前规则。修改已绑定副本后，下次切换时使用新版；后续更新加入自定义代码时需重新确认绑定。
+在**我的配置 → 更多 → 绑定套装**选择世界、人格和装备套装。切换到已绑定组合后自动应用对应规则；同一配置可绑定多个组合，每个组合对应一份配置。绑定仅保存在本地，不进入原版 JPX 导出文件。由绑定启用的单组规则在换到未绑定套装后自动解除固定，恢复按场景选择。手动点**应用**固定的规则会在未绑定套装上继续使用。如果升级后仍停在旧版固定的规则，点一次**恢复自动选择**即可。现有绑定会在下次换到对应套装时生效。修改已绑定副本后，下次切换时使用新版；后续更新加入自定义代码时需重新确认绑定。
 
 编辑页**保存**更新本地副本，**应用 / 更新并应用**才让规则生效；从商店保存或更新副本同样不会自动应用。**已分享 → 更新**修改同一投稿，审核期间保留已通过的旧版。撤下不删除他人的本地副本，移除记录也不会删除自己的规则或 GitHub 历史。
 

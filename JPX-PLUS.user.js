@@ -2,7 +2,7 @@
 // @name         JPX-PLUS
 // @namespace    ijpx
 // @author       MeiYongAI
-// @version      2026.11.27
+// @version      2026.11.28
 // @description  JPX-PLUS
 // @icon         data:image/png;base64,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
 // @run-at       document-start
@@ -33,7 +33,7 @@
 function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.now, uuid = () => crypto.randomUUID() }) {
     const root = 'jpx_shared_v1:', settingPrefix = root + 'setting:';
     const enabled = !!gm && ['get', 'set', 'list', 'listen'].every(key => typeof gm[key] === 'function');
-    const setting = key => /^jpx_(cfgBattle(?:_isekai)?|cfgStats|userKeybinds(?:_isekai)?|configLibrary_v1|configApplySignal_v1|theme|stamina(?:_isekai)?|cleanupRequest)(?::.*)?$/.test(key);
+    const setting = key => /^jpx_(cfgBattle(?:_isekai)?|cfgStats|userKeybinds(?:_isekai)?|configLibrary_v1|configApplySignal_v1|battleEquipment_v1(?:_isekai)?|theme|stamina(?:_isekai)?|cleanupRequest)(?::.*)?$/.test(key);
     const config = key => /^jpx_(cfgBattle|cfgStats|userKeybinds|configLibrary_v1)/.test(key);
     const clone = value => JSON.parse(JSON.stringify(value));
     const day = value => new Date(value).toISOString().slice(0, 10);
@@ -521,7 +521,7 @@ const settingsPlugins = new Map();
 // Generic extension tabs remain supported. Store credentials stay in this sandbox.
 window.JPXPlus = Object.freeze({
     apiVersion: 1,
-    version: '2026.11.27',
+    version: '2026.11.28',
     features: Object.freeze({ configManagement: true, monsterDatabase: true }),
     getBattleTiming: () => Object.freeze({ ...jpxBattleTiming }),
     migrateLegacyConfigs: entries => migrateJpxLegacyConfigs(entries),
@@ -3268,6 +3268,26 @@ let jpxDetectionController = null, jpxDetectionRequestGeneration = -1;
 let jpxDetectionReadLoadout = false, jpxDetectionReadMode = false;
 let jpxDetectionRetryAt = 0;
 let jpxBattleDetectedStyle;
+// A new battle freezes one verified equipment/stat pair from either game host.
+// Undefined permits the existing local cache until the first shared observation.
+var jpxBattleObservation;
+const jpxBattleEquipmentKey = () => prefix + 'battleEquipment_v1' + isekaiSuffix;
+function readJpxSharedEquipment() {
+    return jpxShared.enabled ? localStorage.getItem(jpxBattleEquipmentKey()) : null;
+}
+function invalidateJpxSharedEquipment() {
+    if (jpxShared.enabled) localStorage.setItem(jpxBattleEquipmentKey(), JSON.stringify({ pending: Date.now() + ':' + Math.random() }));
+}
+function parseJpxSharedEquipment(raw) {
+    try {
+        const data = JSON.parse(raw);
+        if (data?.world === (isekaiSuffix ? 'Isekai' : 'Persistent') && jpxLoadoutSlot(data.personaId) && jpxLoadoutSlot(data.setId) &&
+            jpxDetectedFamilyValid(data.family) && Number.isFinite(data.verifiedAt) && data.verifiedAt <= Date.now() &&
+            (data.magic === null || (['', 'fire', 'cold', 'wind', 'elec', 'holy', 'dark'].includes(data.magic?.maxType) &&
+            Number.isFinite(data.magic.maxValue) && data.magic.maxValue >= 0))) return data;
+    } catch { /* A pending or malformed shared record invalidates older host-local data. */ }
+    return null;
+}
 // This key contains equipment observations only. Old skill-derived caches are ignored.
 const jpxDetectedFamilyKey = () => prefix + 'equipmentFamily_v1' + isekaiSuffix;
 const jpxDetectedFamilyValid = family => ['OneHanded', 'TwoHanded', 'DualWielding', 'NitenIchiryu', 'Staff', 'Unarmed'].includes(family);
@@ -3286,6 +3306,8 @@ function getJpxEquipmentContext(root = document, requireConfirmedSet = false) {
 
 function readJpxDetectedFamily(fresh = false) {
     try {
+        if (jpxBattleObservation !== undefined) return jpxBattleObservation &&
+            (!fresh || Date.now() - jpxBattleObservation.verifiedAt < 60000) ? jpxBattleObservation.family : '';
         const saved = JSON.parse(localStorage.getItem(jpxDetectedFamilyKey())), current = getJpxEquipmentContext(document, fresh);
         if (saved?.version === 1 && jpxDetectedFamilyValid(saved.family) &&
             current.personaId && current.setId && saved.world === current.world && saved.personaId === current.personaId && saved.setId === current.setId &&
@@ -3331,6 +3353,7 @@ function getJpxSpellDamageFromPage(root = document) {
 function readJpxSpellDamageBonus(verifiedOnly = false) {
     const fallback = () => verifiedOnly ? null : { maxType: '', maxValue: 0 };
     try {
+        if (jpxBattleObservation !== undefined) return jpxBattleObservation?.magic || fallback();
         const key = prefix + 'spellDamageBonus' + isekaiSuffix;
         const value = JSON.parse(localStorage.getItem(key));
         if (!value || !['', 'fire', 'cold', 'wind', 'elec', 'holy', 'dark'].includes(value.maxType) ||
@@ -3385,6 +3408,10 @@ function isJpxLoadoutSubmission(form, submitter) {
 }
 
 function initJpxModeDetection() {
+    if (log || document.querySelector('#textlog, #battle_main')) {
+        const shared = readJpxSharedEquipment();
+        if (shared !== null) jpxBattleObservation = parseJpxSharedEquipment(shared);
+    }
     refreshJpxModeDetection();
     const key = prefix + 'spellDamageBonus' + isekaiSuffix;
     const invalidate = () => {
@@ -3532,7 +3559,16 @@ function ensureJpxModeDetection(loadout = false) {
     // and never mistake a battle/verification response for a character snapshot.
     if (jpxLoadoutBusy || log || document.querySelector('#textlog, #battle_main, #riddlemaster') ||
         !/(^|\.)hentaiverse\.org$/.test(location.hostname)) return Promise.resolve();
-    if (!loadout && getDetectedJpxBattleStyle() && readJpxDetectedFamily(true) && readJpxSpellDamageBonus(true)) return Promise.resolve();
+    let sharedAtStart = readJpxSharedEquipment();
+    if (!loadout && getDetectedJpxBattleStyle()) {
+        const family = readJpxDetectedFamily(true), magic = readJpxSpellDamageBonus(true);
+        if (family && magic) {
+            if (!jpxShared.enabled) return Promise.resolve();
+            const saved = parseJpxSharedEquipment(sharedAtStart), local = getJpxEquipmentContext();
+            if (saved && saved.personaId === local.personaId && saved.setId === local.setId && saved.family === family &&
+                saved.magic?.maxType === magic.maxType && saved.magic.maxValue === magic.maxValue && Date.now() - saved.verifiedAt < 60000) return Promise.resolve();
+        }
+    }
     if (jpxDetectionRequest) {
         if (jpxDetectionRequestGeneration === jpxDetectionGeneration) {
             jpxDetectionReadLoadout ||= loadout;
@@ -3544,7 +3580,7 @@ function ensureJpxModeDetection(loadout = false) {
     if (Date.now() < jpxDetectionRetryAt) return Promise.resolve();
     const generation = jpxDetectionGeneration;
     let initial = JSON.stringify(getJpxDetectionContext());
-    const isCurrent = () => generation === jpxDetectionGeneration && initial === JSON.stringify(getJpxDetectionContext()) &&
+    const isCurrent = () => generation === jpxDetectionGeneration && sharedAtStart === readJpxSharedEquipment() && initial === JSON.stringify(getJpxDetectionContext()) &&
         !log && !document.querySelector('#textlog, #battle_main, #riddlemaster');
     const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 8000);
     jpxDetectionController = controller; jpxDetectionRequestGeneration = generation;
@@ -3569,6 +3605,7 @@ function ensureJpxModeDetection(loadout = false) {
                 character = equipment.querySelector('#persona_form select') ? equipment : await readPage('ch');
                 if (!isCurrent()) return;
                 rememberJpxLoadout(character, equipment);
+                sharedAtStart = readJpxSharedEquipment();
                 initial = JSON.stringify(getJpxDetectionContext());
                 if (!jpxDetectionReadMode) { jpxDetectionRetryAt = 0; return; }
                 // An open manager can request style detection while binding is
@@ -3580,6 +3617,7 @@ function ensureJpxModeDetection(loadout = false) {
             const equipmentPersona = equipment.querySelector('#persona_form select');
             if (characterPersona && equipmentPersona && characterPersona.value !== equipmentPersona.value) return;
             if (!jpxLoadoutPending || jpxDetectionReadLoadout) rememberJpxLoadout(character, equipment);
+            sharedAtStart = readJpxSharedEquipment();
             initial = JSON.stringify(getJpxDetectionContext());
             if (!character.querySelector('#persona_form select') || !equipment.querySelector('#eqsb')) return;
             const metadata = await readJpxEquipmentMetadata(equipment, base, controller.signal);
@@ -3597,6 +3635,12 @@ function ensureJpxModeDetection(loadout = false) {
             }
             if (family) rememberJpxDetectedFamily(family, context, getJpxEquippedWeapons(equipment, metadata));
             else localStorage.removeItem(jpxDetectedFamilyKey());
+            if (jpxShared.enabled) {
+                if (family) localStorage.setItem(jpxBattleEquipmentKey(), JSON.stringify({
+                    world: context.world, personaId: context.personaId, setId: context.setId, family, magic, verifiedAt: Date.now()
+                }));
+                else invalidateJpxSharedEquipment();
+            }
             jpxDetectionSourceIgnored = true;
             if (family) jpxDetectionRetryAt = 0;
             window.dispatchEvent(new Event('jpx:mode-detected'));
@@ -3794,7 +3838,22 @@ function initDoBattle() {
             if (floor) towerFloor = floor[1];
         }
     }
-    if (battleType)localStorage.setItem(prefix + 'battleType' + isekaiSuffix, battleType);
+    // The game keeps the entry URL when reloading mid-battle, even after the
+    // initializing line has disappeared. A plain ba URL can be any battle.
+    if (!battleType) {
+        const params = new URLSearchParams(location.search);
+        if (params.get('s') === 'Battle') {
+            switch (params.get('ss')) {
+                case 'ar': battleType = 'Arena'; break;
+                case 'gr': battleType = 'Battle1000'; break;
+                case 'rb': battleType = 'Colosseum'; break;
+                case 'iw': battleType = 'Item'; break;
+                case 'tw': battleType = 'Tower'; break;
+                case 'ba': if (params.get('encounter')) battleType = 'Encounter'; break;
+            }
+        }
+    }
+    if (battleType) localStorage.setItem(prefix + 'battleType' + isekaiSuffix, battleType);
     else battleType = localStorage.getItem(prefix + 'battleType' + isekaiSuffix) || '';
 
     //World Level
@@ -12432,8 +12491,9 @@ function createJpxConfigLibrary({ storage, key, modes, battleVersion, statsVersi
         validSlot(value.personaId) && validSlot(value.setId);
     const sameBinding = (a, b) => a.world === b.world && a.personaId === b.personaId && a.setId === b.setId;
     const validTime = value => typeof value === 'string' && Number.isFinite(Date.parse(value));
-    const validRecordMode = record => !Object.hasOwn(record, 'mode') ||
-        typeof record.mode === 'string' && modeSet.has(record.mode) && record.scopes.includes(record.mode) && Object.hasOwn(record.config, record.mode);
+    const validRecordMode = (record, world) => (!Object.hasOwn(record, 'mode') ||
+        typeof record.mode === 'string' && modeSet.has(record.mode) && record.scopes.includes(record.mode) && Object.hasOwn(record.config, record.mode)) &&
+        (!Object.hasOwn(record, 'loadout') || !!record.mode && validBinding(record.loadout) && record.loadout.world === world);
     let validatedRaw, validatedState, validatedJSON;
     function readValidatedState() {
         const raw = getRaw(key);
@@ -12460,7 +12520,7 @@ function createJpxConfigLibrary({ storage, key, modes, battleVersion, statsVersi
                     if (!entry || !object(record) || record.id !== id || !Number.isSafeInteger(record.revision) || record.revision < 1 ||
                         record.revision > entry.revision || !Array.isArray(record.scopes) || !record.scopes.length ||
                         record.scopes.some(scope => typeof scope !== 'string' || !scope) || !object(record.config) ||
-                        ('execution' in record && !object(record.execution)) || !validRecordMode(record)) fail('storageCorrupt');
+                        ('execution' in record && !object(record.execution)) || !validRecordMode(record, world)) fail('storageCorrupt');
                     if (entry.envelope.kind !== 'stats') for (const mode of modeSet)
                         if (Object.hasOwn(record.config, mode)) validateRules(record.config[mode]);
                 }
@@ -12509,9 +12569,9 @@ function createJpxConfigLibrary({ storage, key, modes, battleVersion, statsVersi
         if (state !== validatedState) return copyValidated(state);
         return JSON.parse(validatedJSON ??= JSON.stringify(state));
     }
-    function hasBinding(world, personaId, setId) {
+    function peekLoadoutState() {
         const raw = getRaw(key);
-        if (raw === null || raw === undefined) return false;
+        if (raw === null || raw === undefined) return {};
         if (typeof raw !== 'string' || raw.length > MAX_JSON) fail('storageCorrupt');
         // Existence only. Applying a match still requires readState's full validation.
         let state;
@@ -12519,8 +12579,16 @@ function createJpxConfigLibrary({ storage, key, modes, battleVersion, statsVersi
         catch { return fail('storageCorrupt'); }
         if (!object(state) || state.schemaVersion !== 1 || Object.hasOwn(state, 'bindings') &&
             (!Array.isArray(state.bindings) || state.bindings.length > 2000)) fail('storageCorrupt');
-        return !!state.bindings?.some(binding => binding?.world === world &&
+        return state;
+    }
+    function hasBinding(world, personaId, setId) {
+        return !!peekLoadoutState().bindings?.some(binding => binding?.world === world &&
             (personaId === undefined || binding.personaId === personaId && binding.setId === setId));
+    }
+    function needsLoadoutSync(world, current, checkSelectionOnly = false) {
+        const state = peekLoadoutState(), selected = state.applied?.[world]?.[state.active?.[world]];
+        if (selected?.loadout && (!current || !sameBinding(selected.loadout, current))) return true;
+        return !checkSelectionOnly && !!state.bindings?.some(binding => binding?.world === world && (!current || sameBinding(binding, current)));
     }
     function readSelection(world) {
         if (!worlds.has(world)) fail('invalidConfig');
@@ -12719,7 +12787,7 @@ function createJpxConfigLibrary({ storage, key, modes, battleVersion, statsVersi
         if (!entry) fail('notFound');
         if (!object(record) || !Number.isSafeInteger(record.revision) || record.revision < 1 || record.revision > entry.revision ||
             !Array.isArray(record.scopes) || !record.scopes.length || record.scopes.some(scope => typeof scope !== 'string' || !scope) ||
-            !object(record.config) || ('execution' in record && !object(record.execution)) || !validRecordMode(record)) fail('invalidConfig');
+            !object(record.config) || ('execution' in record && !object(record.execution)) || !validRecordMode(record, world)) fail('invalidConfig');
         if (entry.envelope.kind !== 'stats') for (const mode of modeSet)
             if (Object.hasOwn(record.config, mode)) validateRules(record.config[mode]);
         record.scopes = [...new Set(record.scopes)];
@@ -12778,7 +12846,7 @@ function createJpxConfigLibrary({ storage, key, modes, battleVersion, statsVersi
     return Object.freeze({
         list: () => copyValidated(readValidatedState().entries),
         get: id => copyValidated(readValidatedState().entries.find(entry => entry.id === id) || null),
-        save, rename, reorder, remove, migrate, backup, readState, hasBinding, readSelection, setApplied, clearApplied, setBinding, removeBinding, clearSelection, references, detach, readRuntime, assignScene
+        save, rename, reorder, remove, migrate, backup, readState, hasBinding, needsLoadoutSync, readSelection, setApplied, clearApplied, setBinding, removeBinding, clearSelection, references, detach, readRuntime, assignScene
     });
 }
 
@@ -14620,7 +14688,7 @@ window.addEventListener('storage', event => {
     } catch (error) { console.warn('JPX-PLUS configuration update could not be loaded.', error); }
 });
 
-function commitJpxConfigEntry(entry, world, onApplied = (patch, scope) => document.getElementById("settings-container")?.jpxConfigApplied?.(patch, scope)) {
+function commitJpxConfigEntry(entry, world, onApplied = (patch, scope) => document.getElementById("settings-container")?.jpxConfigApplied?.(patch, scope), loadout) {
     const library = getJpxConfigLibrary(), envelope = entry.envelope, stats = envelope.kind === "stats";
     if (!["Persistent", "Isekai", "Any"].includes(world) || stats !== (world === "Any")) throw Object.assign(new Error(), { code: "invalidConfig" });
     if (library.get(entry.id)?.revision !== entry.revision) throw Object.assign(new Error(), { code: "libraryChanged" });
@@ -14647,7 +14715,7 @@ function commitJpxConfigEntry(entry, world, onApplied = (patch, scope) => docume
         if(original!==null&&localStorage.getItem(key+':configManagerBackup')===null)localStorage.setItem(key+':configManagerBackup',original);
         localStorage.setItem(key,JSON.stringify(result));
         library.setApplied(world,{id:entry.id,revision:entry.revision,scopes:stats?['stats']:Object.keys(patch).filter(key=>key!=='battleVersion'),config:stats?result:patch,
-            ...(envelope.kind==='battle-mode'?{mode:envelope.mode}:{})},{activate:true});
+            ...(envelope.kind==='battle-mode'?{mode:envelope.mode,...(loadout?{loadout}:{})}:{})},{activate:true});
         localStorage.setItem(jpxConfigApplyKey,JSON.stringify({world,scopes:stats?['stats']:Object.keys(patch),nonce:Date.now()+':'+Math.random()}));
     }catch(cause){
         if(original===null)localStorage.removeItem(key);else localStorage.setItem(key,original);
@@ -15051,17 +15119,19 @@ function renderJpxConfigManager(parent, hooks = {}) {
         root.append(top); if (selectedMode) root.append(renderSelection());
         content.append(controls); root.append(notice, content);
         const application = appliedContext(), routes = application.state.scenes?.[state.sceneWorld] || {}, native = application.native[state.sceneWorld] || {};
-        const detected = getManagedBattleStyle(battleStyle || getDetectedJpxBattleStyle());
+        const detected = getDetectedJpxBattleStyle();
         const execution = selectedMode ? { mode: selectedMode, id: application.state.active?.[jpxConfigWorld()] } : resolveJpxScene(detected, battleType);
         const entryById = id => application.state.entries.find(entry => entry.id === id);
         const strategyName = (resolved, world, config) => entryById(resolved.id)?.envelope.title ||
             application.state.entries.find(entry => application.state.applied[world]?.[entry.id]?.scopes.includes(resolved.mode) &&
                 matchesApplied(application.state.applied[world][entry.id], config))?.envelope.title || tr('current');
         const viewingCurrent = state.sceneWorld === jpxConfigWorld() && state.sceneStyle === detected;
-        if (selectedMode || !viewingCurrent) {
+        const scenes = ['General', 'Arena', 'Item', state.sceneWorld === 'Isekai' ? 'Tower' : 'Encounter', 'Battle1000'];
+        if (selectedMode || !viewingCurrent || battleType && !scenes.includes(battleType)) {
             const executingName = execution.rules || selectedMode ? strategyName(execution, jpxConfigWorld(), application.native[jpxConfigWorld()]) : tr('unassigned');
             const current = div('jpx-scene-executing');
-            current.append(el('span', tr('executing'), 'jpx-scene-badge'), el('span', detected ? jpxConfigModeLabel(detected + '_' + battleType) : '—'), el('strong', executingName));
+            if (detected) current.append(el('span', tr('currentStyle') + ' · ' + t('cB.' + detected)));
+            current.append(el('span', tr('executing'), 'jpx-scene-badge'), el('span', execution.mode ? jpxConfigModeLabel(execution.mode) : '—'), el('strong', executingName));
             content.append(current);
         }
         const table = div('jpx-scenes-table'); content.append(table);
@@ -15069,7 +15139,7 @@ function renderJpxConfigManager(parent, hooks = {}) {
         const options = candidates.flatMap(entry => BATTLE_MODES.filter(mode => jpxModeStyle(mode) === state.sceneStyle && jpxConfigHasContent(entry.envelope.config[mode])).map(mode => ({ entry, mode })));
         const general = resolveJpxScene(state.sceneStyle, 'General', routes, native);
         const inheritLabel = tr('inheritGeneral') + (general.rules ? ' · ' + strategyName(general, state.sceneWorld, native) : '');
-        for (const scene of ['General', 'Arena', 'Item', state.sceneWorld === 'Isekai' ? 'Tower' : 'Encounter', 'Battle1000']) {
+        for (const scene of scenes) {
             const target = state.sceneStyle + '_' + scene, route = routes[target];
             const resolved = resolveJpxScene(state.sceneStyle, scene, routes, native);
             const row = el('article', undefined, 'jpx-scene-row'); row.dataset.scene = scene;
@@ -15711,17 +15781,24 @@ function applyJpxLoadoutBinding(context, force = false, notify = true) {
     if (!context || context.world !== jpxConfigWorld() || jpxLoadoutPending || jpxLoadoutBusy ||
         log || document.querySelector('#textlog, #battle_main, #riddlemaster')) return false;
     const library = getJpxConfigLibrary();
-    if (!library.hasBinding(context.world, context.personaId, context.setId)) return false;
+    if (!library.needsLoadoutSync(context.world, context)) return false;
     const state = library.readState();
     const binding = state.bindings?.find(item => jpxLoadoutSame(item, context));
-    if (!binding) return false;
-    const entry = state.entries.find(item => item.id === binding.id);
+    const entry = binding && state.entries.find(item => item.id === binding.id);
     // A later imported update cannot acquire permission to run custom code.
-    if (!entry || jpxConfigContainsCode(entry.envelope) && binding.trustedRevision !== entry.revision) return false;
+    if (!entry || jpxConfigContainsCode(entry.envelope) && binding.trustedRevision !== entry.revision) {
+        const previous = state.applied[context.world]?.[state.active?.[context.world]]?.loadout;
+        if (!previous || jpxLoadoutSame(previous, context)) return false;
+        library.clearSelection(context.world);
+        syncJpxSceneRuntime();
+        if (notify) window.dispatchEvent(new Event('jpx:config-library'));
+        return true;
+    }
     const applied = state.applied[context.world]?.[entry.id];
     if (!force && state.active?.[context.world] === entry.id && applied?.revision === entry.revision &&
+        (entry.envelope.kind !== 'battle-mode' || jpxLoadoutSame(applied.loadout, context)) &&
         applied.scopes.every(scope => JSON.stringify(cfgBattle[scope]) === JSON.stringify(applied.config[scope]))) return false;
-    commitJpxConfigEntry(entry, context.world);
+    commitJpxConfigEntry(entry, context.world, undefined, context);
     if (notify) window.dispatchEvent(new Event('jpx:config-library'));
     return true;
 }
@@ -15729,11 +15806,19 @@ function applyJpxLoadoutBinding(context, force = false, notify = true) {
 function confirmJpxLoadout(current, catalog, livePage = false) {
     if (jpxLoadoutBusy || log || document.querySelector('#textlog, #battle_main, #riddlemaster') || current.world !== jpxConfigWorld()) return;
     const previous = readJpxLoadoutCatalog().current;
+    if (jpxShared.enabled) {
+        const raw = readJpxSharedEquipment(), shared = parseJpxSharedEquipment(raw);
+        // The other host may already have verified this set while our catalog was stale.
+        if (shared ? !jpxLoadoutSame(shared, current) : raw === null && previous && !jpxLoadoutSame(previous, current))
+            invalidateJpxSharedEquipment();
+    }
     const pending = jpxLoadoutPending;
     let applied = false;
     jpxLoadoutPending = false;
     try {
-        if (!jpxLoadoutSame(previous, current)) applied = applyJpxLoadoutBinding(current, false, false);
+        // A different host may have selected a bound mode since this host last saw this same set.
+        if (!jpxLoadoutSame(previous, current) || !jpxLoadoutConfirmed && getJpxConfigLibrary().needsLoadoutSync(current.world, current, true))
+            applied = applyJpxLoadoutBinding(current, false, false);
     } catch (error) { jpxLoadoutPending = pending; throw error; }
     const persona = catalog.personas.find(item => item.id === current.personaId);
     if (!livePage && !jpxLoadoutSame(previous, current)) {
@@ -15793,6 +15878,7 @@ function initJpxLoadoutBindings() {
     const unavailable = () => !!log || !!document.querySelector('#textlog, #battle_main, #riddlemaster');
     if (unavailable()) return;
     const invalidate = () => {
+        invalidateJpxSharedEquipment();
         jpxLoadoutPending = true; jpxLoadoutConfirmed = null;
         jpxDetectionGeneration++; jpxDetectionRetryAt = 0;
         jpxDetectionSourceIgnored = true;
@@ -15885,7 +15971,7 @@ function initJpxLoadoutBindings() {
     window.addEventListener('pagehide', () => clearTimeout(refreshTimer));
     try {
         rememberJpxLoadout();
-        if (!hvutPending && !jpxLoadoutConfirmed && getJpxConfigLibrary().hasBinding(jpxConfigWorld())) ensureJpxModeDetection(true);
+        if (!hvutPending && !jpxLoadoutConfirmed && getJpxConfigLibrary().needsLoadoutSync(jpxConfigWorld())) ensureJpxModeDetection(true);
     } catch (error) { console.warn('JPX-PLUS loadout binding could not be read.', error); }
 }
 

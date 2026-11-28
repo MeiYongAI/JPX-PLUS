@@ -163,6 +163,12 @@ test('fixed rules return to automatic selection and referenced configs can be de
     const entry=await addMode(page,'Pinned Item','OneHanded_Item');
     await apply(page,entry,labels);
     assert.match(await page.locator('.jpx-config-selection').textContent(),/Fixed rules/);
+    await page.getByRole('button',{name:'Battle strategies',exact:true}).click();
+    assert.equal(await page.locator('[data-scene-style]').inputValue(),'Staff');
+    const summary=await page.locator('.jpx-scene-executing').textContent();
+    assert.match(summary,/Current style · Staff/);
+    assert.match(summary,/Pinned Item/);
+    await page.locator('.jpx-config-back').click();
     await page.getByRole('button',{name:'Switch to auto',exact:true}).click();
     assert.equal((await snapshot(page)).selected,'');
     assert.equal((await snapshot(page)).mode,'Staff_Arena');
@@ -195,6 +201,9 @@ test('scene panel assigns snapshots, inherits General, isolates worlds and pause
     await assign('General',general);await assign('Arena',arena);
     assert.equal((await page.evaluate(()=>__selection.runtime())).rules.rules[0].customMessage,'My Staff Arena');
     assert.equal((await snapshot(page)).native,original,'assignments do not overwrite native settings');
+    await page.evaluate(()=>__selection.setBattleType('Colosseum'));
+    assert.match(await page.locator('.jpx-scene-executing').textContent(), /My Staff General/);
+    await page.evaluate(()=>__selection.setBattleType('Arena'));
     await page.locator('[data-scene-style]').selectOption('OneHanded');
     assert.equal((await page.evaluate(()=>__selection.runtime())).rules.rules[0].customMessage,'My Staff Arena');
     await page.locator('[data-scene-style]').selectOption('Staff');

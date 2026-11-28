@@ -74,17 +74,24 @@ function applyJpxLoadoutBinding(context, force = false, notify = true) {
     if (!context || context.world !== jpxConfigWorld() || jpxLoadoutPending || jpxLoadoutBusy ||
         log || document.querySelector('#textlog, #battle_main, #riddlemaster')) return false;
     const library = getJpxConfigLibrary();
-    if (!library.hasBinding(context.world, context.personaId, context.setId)) return false;
+    if (!library.needsLoadoutSync(context.world, context)) return false;
     const state = library.readState();
     const binding = state.bindings?.find(item => jpxLoadoutSame(item, context));
-    if (!binding) return false;
-    const entry = state.entries.find(item => item.id === binding.id);
+    const entry = binding && state.entries.find(item => item.id === binding.id);
     // A later imported update cannot acquire permission to run custom code.
-    if (!entry || jpxConfigContainsCode(entry.envelope) && binding.trustedRevision !== entry.revision) return false;
+    if (!entry || jpxConfigContainsCode(entry.envelope) && binding.trustedRevision !== entry.revision) {
+        const previous = state.applied[context.world]?.[state.active?.[context.world]]?.loadout;
+        if (!previous || jpxLoadoutSame(previous, context)) return false;
+        library.clearSelection(context.world);
+        syncJpxSceneRuntime();
+        if (notify) window.dispatchEvent(new Event('jpx:config-library'));
+        return true;
+    }
     const applied = state.applied[context.world]?.[entry.id];
     if (!force && state.active?.[context.world] === entry.id && applied?.revision === entry.revision &&
+        (entry.envelope.kind !== 'battle-mode' || jpxLoadoutSame(applied.loadout, context)) &&
         applied.scopes.every(scope => JSON.stringify(cfgBattle[scope]) === JSON.stringify(applied.config[scope]))) return false;
-    commitJpxConfigEntry(entry, context.world);
+    commitJpxConfigEntry(entry, context.world, undefined, context);
     if (notify) window.dispatchEvent(new Event('jpx:config-library'));
     return true;
 }
@@ -92,11 +99,19 @@ function applyJpxLoadoutBinding(context, force = false, notify = true) {
 function confirmJpxLoadout(current, catalog, livePage = false) {
     if (jpxLoadoutBusy || log || document.querySelector('#textlog, #battle_main, #riddlemaster') || current.world !== jpxConfigWorld()) return;
     const previous = readJpxLoadoutCatalog().current;
+    if (jpxShared.enabled) {
+        const raw = readJpxSharedEquipment(), shared = parseJpxSharedEquipment(raw);
+        // The other host may already have verified this set while our catalog was stale.
+        if (shared ? !jpxLoadoutSame(shared, current) : raw === null && previous && !jpxLoadoutSame(previous, current))
+            invalidateJpxSharedEquipment();
+    }
     const pending = jpxLoadoutPending;
     let applied = false;
     jpxLoadoutPending = false;
     try {
-        if (!jpxLoadoutSame(previous, current)) applied = applyJpxLoadoutBinding(current, false, false);
+        // A different host may have selected a bound mode since this host last saw this same set.
+        if (!jpxLoadoutSame(previous, current) || !jpxLoadoutConfirmed && getJpxConfigLibrary().needsLoadoutSync(current.world, current, true))
+            applied = applyJpxLoadoutBinding(current, false, false);
     } catch (error) { jpxLoadoutPending = pending; throw error; }
     const persona = catalog.personas.find(item => item.id === current.personaId);
     if (!livePage && !jpxLoadoutSame(previous, current)) {
@@ -156,6 +171,7 @@ function initJpxLoadoutBindings() {
     const unavailable = () => !!log || !!document.querySelector('#textlog, #battle_main, #riddlemaster');
     if (unavailable()) return;
     const invalidate = () => {
+        invalidateJpxSharedEquipment();
         jpxLoadoutPending = true; jpxLoadoutConfirmed = null;
         jpxDetectionGeneration++; jpxDetectionRetryAt = 0;
         jpxDetectionSourceIgnored = true;
@@ -248,6 +264,6 @@ function initJpxLoadoutBindings() {
     window.addEventListener('pagehide', () => clearTimeout(refreshTimer));
     try {
         rememberJpxLoadout();
-        if (!hvutPending && !jpxLoadoutConfirmed && getJpxConfigLibrary().hasBinding(jpxConfigWorld())) ensureJpxModeDetection(true);
+        if (!hvutPending && !jpxLoadoutConfirmed && getJpxConfigLibrary().needsLoadoutSync(jpxConfigWorld())) ensureJpxModeDetection(true);
     } catch (error) { console.warn('JPX-PLUS loadout binding could not be read.', error); }
 }

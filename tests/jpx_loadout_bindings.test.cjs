@@ -75,6 +75,63 @@ for(const world of ['Persistent','Isekai'])test(world+': confirmed tuples apply 
     assert.deepEqual(f.requests,[]);assert.deepEqual(f.errors,[]);
 });
 
+test('the same rules can be owned by two sets, then explicitly pinned by the player',async t=>{
+    const {page}=await fixture(t);
+    const entry=await add(page,'Niten rules','NI_Mage_General');
+    await bind(page,entry.id,'1','2');
+    await bind(page,entry.id,'1','3');
+    await page.evaluate(()=>__binding.init());
+    const source=async()=> (await state(page)).applied.Persistent[entry.id].loadout;
+    await remember(page,'1','2');
+    await remember(page,'1','3');
+    assert.deepEqual(await source(),{world:'Persistent',personaId:'1',setId:'3'});
+    await remember(page,'1','1');
+    assert.equal(await page.evaluate(()=>__binding.selected()),'');
+    await remember(page,'1','2');
+    await page.evaluate(id=>__binding.apply(id),entry.id);
+    assert.equal(await source(),undefined);
+    await remember(page,'1','1');
+    assert.equal(await page.evaluate(()=>__binding.selected()),'NI_Mage_General');
+});
+
+test('a fresh document releases a different set’s shared selection even when its local set looks unchanged',async t=>{
+    const f=await fixture(t),{page}=f;
+    const entry=await add(page,'Niten rules','NI_Mage_General');
+    await bind(page,entry.id,'1','2');
+    await page.evaluate(()=>__binding.init());
+    const staffCatalog=await page.evaluate(()=>localStorage.getItem('jpx_loadouts_v1'));
+    await remember(page,'1','2');
+    assert.equal(await active(page),entry.id);
+    // Both hosts share the selection. Each host keeps its own last observed set.
+    await page.evaluate(catalog=>localStorage.setItem('jpx_loadouts_v1',catalog),staffCatalog);
+    await page.reload();await f.boot();await page.evaluate(()=>__binding.init());
+    assert.equal(await active(page),undefined);
+    assert.equal(await page.evaluate(()=>__binding.selected()),'');
+    assert.equal((await state(page)).bindings[0].id,entry.id);
+    assert.deepEqual(f.errors,[]);
+});
+
+test('legacy fixed rules stay selected until reentering the bound set establishes their source',async t=>{
+    const f=await fixture(t),{page}=f;
+    const entry=await add(page,'Niten rules','NI_Mage_General');
+    await bind(page,entry.id,'1','2');
+    await page.evaluate(()=>__binding.init());
+    await remember(page,'1','2');
+    await page.evaluate(id=>{
+        const key='jpx_configLibrary_v1',saved=JSON.parse(localStorage.getItem(key));
+        delete saved.applied.Persistent[id].loadout;
+        localStorage.setItem(key,JSON.stringify(saved));
+    },entry.id);
+    await page.reload();await f.boot();await page.evaluate(()=>__binding.init());
+    assert.equal(await page.evaluate(()=>__binding.selected()),'NI_Mage_General');
+    assert.equal((await state(page)).applied.Persistent[entry.id].loadout,undefined);
+    await remember(page,'1','2');
+    assert.deepEqual((await state(page)).applied.Persistent[entry.id].loadout,{world:'Persistent',personaId:'1',setId:'2'});
+    await remember(page,'1','1');
+    assert.equal(await page.evaluate(()=>__binding.selected()),'');
+    assert.deepEqual(f.errors,[]);
+});
+
 test('native reload observes a changed set while a pending dropdown never applies early',async t=>{
     const f=await fixture(t),{page}=f,a=await add(page,'A'),b=await add(page,'B','TwoHanded_General');
     await bind(page,a.id,'1','1');await bind(page,b.id,'2','2');await page.evaluate(()=>__binding.init());

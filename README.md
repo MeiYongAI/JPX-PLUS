@@ -10,7 +10,7 @@ An enhanced JPX userscript for HentaiVerse: manage multiple configs, edit battle
 
 **[Install JPX-PLUS](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[Interactive preview](https://meiyongai.github.io/JPX-PLUS/?lang=en&page=configs)** · [What's changed](CHANGELOG.md)
 
-**2026.11.27** After switching from a battlemage set back to a staff on the same persona, automatic selection now uses the assigned Staff rules for the next Arena or Encounter battle. [Battle strategies](docs/scene-strategies.md) · [Upgrade guide](docs/upgrading.md).
+**2026.11.28** When Set 2 activates a single set of rules through a loadout binding, switching back to an unbound staff set now restores automatic selection for the current battle. [Battle strategies](docs/scene-strategies.md) · [Upgrade guide](docs/upgrading.md).
 
 ## Install
 
@@ -40,7 +40,7 @@ Keep several setups for the same style, battle and world. **My configs** handles
 
 - **Apply** uses the selected rule set immediately. **In use** marks the applied copy; **Current style** separately marks the detected equipment style. Applying during battle pauses automatic actions.
 - **Save** in the editor updates your saved copy. Use **Update & apply** when you want the edited rules to take effect.
-- **More → Link loadout** links a config to a world's persona and equipment set. Switching to that combination applies its saved rules. One config can serve several sets; unbound sets keep the current rules.
+- **More → Link loadout** links a config to a world's persona and equipment set. Switching to that combination applies its saved rules. One config can serve several sets. Switching from a linked single-group config to an unbound set restores automatic selection. A group chosen manually with **Apply** stays fixed on unbound sets.
 - Colored tags identify styles, worlds, battle types and elements consistently in both themes. Tags come from the config's rule groups. Filter by world, style, battle or type; search by name and tags. Sort by type, update time, name, or drag configs into a manual order.
 - **More → Delete** lists a config's references. Confirm **Detach and delete** to remove the references and saved copy.
 - Import original JPX files. Export the rules **In use**, the **Full config**, or **Choose rules**. Scene assignments stay in the PLUS library and are not included in native JPX exports.
