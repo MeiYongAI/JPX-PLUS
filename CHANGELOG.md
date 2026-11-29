@@ -2,11 +2,13 @@
 
 ## 2026.11.29.1
 
+- **Battle strategies** now lists equipment sets under each persona in the selected world. Expand a persona to see which config each set uses, then click a set to edit its link below the list. The style selector below lets you edit the scene rules shared by sets of that style.
 - **Apply** uses the selected General group in the current mode. In automatic mode it becomes the default for its style. In fixed mode it becomes the fixed group. The row checks the assigned version, so an older fixed copy no longer keeps **Update & apply** visible.
 - Updating rules in Persistent or Isekai clears the prompt for that world. Updating the active scene in automatic mode keeps it in automatic mode.
 
 ### 简体中文
 
+- **场景策略**现在按所选世界的人格列出装备套装。展开人格可看到每套绑定的配置，点一套即可在列表下方修改。再往下选流派，可以调整该流派各套装共用的场景规则。
 - **应用**只作用于所选通用规则。自动模式下，它成为该流派的默认规则。固定模式下，它成为新的固定规则。列表会核对实际分配的版本，曾经固定过旧版也能正确清除**更新并应用**提示。
 - 主世界和异世界分别判断是否需要更新。在自动模式更新当前场景的规则后，仍按流派和场景选择规则。
 

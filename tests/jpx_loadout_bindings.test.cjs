@@ -13,8 +13,8 @@ function expose(){
         native:()=>JSON.parse(localStorage.getItem(prefix+'cfgBattle'+isekaiSuffix)||'null'),
         selected:()=>getJpxSelectedBattleMode(),apply:id=>commitJpxConfigEntry(getJpxConfigLibrary().get(id),jpxConfigWorld()),
         theme:toggleJpxTheme,
-        save(title,mode='OneHanded_General',id){
-            return getJpxConfigLibrary().save({schemaVersion:1,kind:'battle-mode',title,description:'',world:jpxConfigWorld(),mode,
+        save(title,mode='OneHanded_General',id,world=jpxConfigWorld()){
+            return getJpxConfigLibrary().save({schemaVersion:1,kind:'battle-mode',title,description:'',world,mode,
                 config:{battleVersion:defaultCfgBattle.battleVersion,[mode]:{supports:[{type:'stop',customMessage:title,conditions:[]}],attacks:[{type:'normalAttack'}]}}},id?{id}:{});
         },
         bind:(id,personaId,setId,world=jpxConfigWorld())=>{const lib=getJpxConfigLibrary(),entry=lib.get(id);return lib.setBinding({world,personaId,setId},id,entry.revision);},
@@ -60,6 +60,132 @@ const active=async(page,world='Persistent')=>(await state(page)).active?.[world]
 const add=(page,title,mode)=>page.evaluate(({title,mode})=>__binding.save(title,mode),{title,mode});
 const bind=(page,id,personaId,setId,world)=>page.evaluate(args=>__binding.bind(...args),[id,personaId,setId,world]);
 const remember=(page,p,s)=>page.evaluate(([p,s])=>__binding.remember(p,s),[p,s]);
+
+async function openSceneLoadouts(page) {
+    await page.evaluate(() => __binding.open());
+    const configTab = page.locator('#tab_configManager');
+    if (!await configTab.isVisible()) await page.locator('#jpx-settings-menu-button').click();
+    await configTab.click();
+    await page.locator('.jpx-scene-open').click();
+}
+
+test('scene page browses other sets without equipping them and shares bindings with the existing dialog', async t => {
+    const {page, requests, errors} = await fixture(t);
+    const current = await add(page, 'Equipped shield'), next = await add(page, 'Tower build', 'TwoHanded_General');
+    await bind(page, current.id, '1', '1');
+    await page.evaluate(() => __binding.init());
+    await openSceneLoadouts(page);
+    const before = await state(page), equipped = await page.evaluate(() => __binding.confirmed());
+    const group = page.locator('details[data-persona-id="2"]'), other = group.locator('button[data-set-id="3"]');
+    const picker = page.locator('[data-loadout-config]'), save = page.locator('[data-loadout-save]');
+    assert.match(await page.locator('button[aria-pressed="true"][data-set-id]').textContent(), /Equipped shield/);
+    assert.equal(await group.locator('summary').innerText(), 'Build B');
+    await group.locator('summary').click();
+    assert.equal(await group.locator('button[data-set-id]').count(), 3, 'unvisited persona can use the legacy world set list');
+    await other.click();
+    assert.equal(await other.getAttribute('aria-pressed'), 'true');
+    assert.equal(await picker.inputValue(), '');
+    await picker.selectOption(next.id);
+    await page.locator('.jpx-loadout-editor').getByRole('button', {name:'Cancel', exact:true}).click();
+    assert.equal(await picker.inputValue(), '');
+    assert.deepEqual(await state(page), before);
+    await picker.selectOption(next.id);
+    await save.click();
+    assert.match(await other.textContent(), /Tower build/);
+    assert.equal(await active(page), current.id);
+    assert.deepEqual(await page.evaluate(() => __binding.confirmed()), equipped);
+    await page.locator('.jpx-config-back').click();
+    const row = page.locator('.jpx-config-row[data-config-id="' + next.id + '"]');
+    assert.match(await row.locator('.jpx-config-binding').textContent(), /Build B.*Set 3/);
+    await row.locator('.jpx-config-more').click();
+    await page.getByRole('button', {name:await page.evaluate(() => __binding.label('bind')), exact:true}).click();
+    const dialog = page.locator('.jpx-config-confirm');
+    assert.match(await dialog.locator('.jpx-config-binding-item').textContent(), /Build B.*Set 3/);
+    await dialog.getByRole('button', {name:'Close', exact:true}).click();
+    await remember(page, '2', '3');
+    assert.equal(await active(page), next.id);
+    await page.locator('.jpx-scene-open').click();
+    await other.click();
+    await picker.selectOption('');
+    await save.click();
+    assert.equal(await active(page), undefined, 'unlinking the equipped set releases the selection it owns');
+    assert.equal(await page.evaluate(() => __binding.selected()), '');
+    assert.deepEqual((await state(page)).bindings.map(binding => binding.id), [current.id]);
+    assert.ok(requests.every(request => request.method === 'GET'));
+    assert.deepEqual(errors, []);
+});
+
+test('scene page finds bindings missing from the catalog, keeps worlds separate and confirms custom code', async t => {
+    const {page, errors} = await fixture(t);
+    const normal = await add(page, 'Shield'), custom = await add(page, 'Scripted');
+    const away = await page.evaluate(() => __binding.save('Tower', 'TwoHanded_General', undefined, 'Isekai'));
+    await page.evaluate(id => __binding.custom(id), custom.id);
+    await bind(page, normal.id, '8', '6');
+    await bind(page, away.id, '8', '6', 'Isekai');
+    await page.evaluate(() => __binding.init());
+    await openSceneLoadouts(page);
+    const world = page.locator('[data-scene-world]');
+    const group = page.locator('details[data-persona-id="8"]'), row = group.locator('button[data-set-id="6"]');
+    const picker = page.locator('[data-loadout-config]'), save = page.locator('[data-loadout-save]');
+    await group.locator('summary').click();
+    await row.click();
+    assert.equal(await picker.inputValue(), normal.id);
+    assert.equal(await picker.locator('option[value="' + away.id + '"]').count(), 0);
+    await picker.selectOption(custom.id);
+    await save.click();
+    const dialog = page.locator('.jpx-config-confirm');
+    await dialog.getByRole('button', {name:'Cancel', exact:true}).click();
+    assert.equal((await state(page)).bindings.find(item => item.world === 'Persistent').id, normal.id);
+    await save.click();
+    await dialog.getByRole('button', {name:'Save', exact:true}).click();
+    assert.equal((await state(page)).bindings.find(item => item.world === 'Persistent').trustedRevision, 2);
+    assert.equal(await page.evaluate(() => window.__mustNotRun), undefined);
+    await world.selectOption('Isekai');
+    assert.equal(await page.locator('details[data-persona-id]').count(), 1);
+    assert.equal(await picker.inputValue(), away.id);
+    assert.equal(await picker.locator('option[value="' + normal.id + '"]').count(), 0);
+    await picker.selectOption('');
+    await save.click();
+    assert.deepEqual((await state(page)).bindings.map(item => [item.world, item.id]), [['Persistent', custom.id]]);
+    assert.equal(await page.locator('[data-loadout-config]').count(), 0);
+    await world.selectOption('Persistent');
+    assert.match(await row.textContent(), /Scripted/);
+    assert.deepEqual(errors, []);
+});
+
+for (const width of [1360, 320]) test('Chinese scene loadout overview and editor fit ' + width + 'px', async t => {
+    const {page, errors} = await fixture(t, {width, zh:true});
+    const shield = await add(page, '单手日常'), mage = await add(page, '圣法爬塔', 'Staff_General');
+    await bind(page, shield.id, '1', '2');
+    await bind(page, mage.id, '2', '1');
+    await page.evaluate(() => {
+        localStorage.setItem('hvut_persona', JSON.stringify({pset:1, eset:1,
+            1:{name:'日常', 1:{name:'盾装'}, 2:{name:'道具界'}, 3:{}}, 2:{name:'法师', 1:{name:'爬塔'}, 2:{}, 3:{}}}));
+        __binding.init();
+    });
+    await openSceneLoadouts(page);
+    await page.locator('button[data-persona-id="1"][data-set-id="2"]').click();
+    const editor = page.locator('.jpx-loadout-editor'), picker = editor.locator('select');
+    assert.equal(await picker.inputValue(), shield.id);
+    assert.match(await page.locator('.jpx-loadout-editor label').textContent(), /日常.*道具界/);
+    assert.ok(await picker.evaluate(node => node.labels.length > 0));
+    const bounds = await page.locator('.jpx-scenes-body,.jpx-loadout-groups,.jpx-loadout-editor,.jpx-loadout-editor select').evaluateAll(nodes =>
+        nodes.map(node => ({left:node.getBoundingClientRect().left, right:node.getBoundingClientRect().right,
+            viewport:visualViewport.width, scroll:node.scrollWidth, client:node.clientWidth})));
+    for (const rect of bounds) {
+        assert.ok(rect.left >= -1 && rect.right <= rect.viewport + 1, JSON.stringify(rect));
+        assert.ok(rect.scroll <= rect.client + 1, JSON.stringify(rect));
+    }
+    const out = path.join(root, '.test-output', 'scene-loadouts');
+    fs.mkdirSync(out, {recursive:true});
+    for (const dark of [false, true]) {
+        if (dark) await page.evaluate(() => __binding.theme());
+        await page.locator('.jpx-scenes-body').evaluate(node => { node.scrollTop = 0; });
+        await page.mouse.move(1, 1);
+        await page.locator('#settings-container').screenshot({path:path.join(out, (width === 320 ? 'mobile' : 'desktop') + (dark ? '-dark' : '') + '.png')});
+    }
+    assert.deepEqual(errors, []);
+});
 
 for(const world of ['Persistent','Isekai'])test(world+': confirmed tuples apply exact local rules; manual choices persist until the tuple changes',async t=>{
     const f=await fixture(t,{world}),{page}=f,a=await add(page,'A'),b=await add(page,'B','TwoHanded_General');

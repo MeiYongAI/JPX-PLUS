@@ -36,6 +36,16 @@ function boot(){
       const key='OneHanded_'+scene,entry=lib.save({schemaVersion:1,kind:'battle-mode',title:english?en:zh,description:'',world:'Persistent',mode:key,config:{battleVersion:defaultCfgBattle.battleVersion,[key]:mode('OneHanded_General')}});
       lib.assignScene('Persistent',key,entry.id,key,entry.revision);
     }
+    const current={world:'Persistent',personaId:'1',setId:'1'};
+    const mage=lib.list().find(entry=>entry.envelope.mode==='Staff_General' && entry.envelope.world==='Any');
+    const setNames=english?['Shield','Staff']:['单手盾','法杖'];
+    const sets=setNames.map((name,index)=>({id:String(index+1),name}));
+    localStorage.setItem(jpxLoadoutKey(),JSON.stringify({version:1,current,sets:['1','2'],personas:[
+      {id:'1',name:english?'Daily battles':'日常战斗',sets,lastSetId:'1'},
+      {id:'2',name:english?'Tower':'爬塔',sets:[{id:'1',name:''}]}
+    ]}));
+    lib.setBinding({...current,setId:'2'},mage.id,mage.revision);
+    jpxLoadoutConfirmed=current;
     battleType='Arena';refreshJpxSelectedConfig();window.dispatchEvent(new Event('jpx:config-library'));
   }};
 }
@@ -91,6 +101,12 @@ async function capture(browser,english,mobile){
       await page.evaluate(()=>__shots.theme());
     };
     await tab('configManager');await page.locator('.jpx-config-row').first().waitFor();
+    const captureScenes=async()=>{
+      await page.evaluate(english=>__shots.scenes(english),english);
+      await page.locator('.jpx-scene-open').click();
+      await page.locator('[data-loadout-config]').waitFor();await pair('scenes');
+    };
+    if(process.argv.includes('--scenes')){await captureScenes();assert.deepEqual(errors,[]);return;}
     const applied=page.locator('[data-config-id="native-Persistent-OneHanded_General"]');
     const apply=applied.getByRole('button',{name:await label('cM.apply'),exact:true});
     if(await apply.count()){await apply.click();await applied.locator('.jpx-config-status').waitFor();}
@@ -134,8 +150,7 @@ async function capture(browser,english,mobile){
     await page.locator('.jpx-config-confirm').waitFor();await pair('signout');
     await page.locator('.jpx-config-confirm').getByRole('button',{name:await label('cM.cancel'),exact:true}).click();
     await page.locator('.jpx-config-nav').getByRole('button',{name:await label('cM.mine'),exact:true}).click();
-    await page.evaluate(english=>__shots.scenes(english),english);
-    await page.locator('.jpx-scene-open').click();await page.locator('.jpx-scenes-table').waitFor();await pair('scenes');
+    await captureScenes();
     await tab('battle');await page.locator('#export-button').click();await page.locator('#jpx-battle-export').waitFor();await pair('export');
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({language:english?'en':'zh-CN',device:mobile?'mobile':'desktop',scenes:10,themes:2,errors}));

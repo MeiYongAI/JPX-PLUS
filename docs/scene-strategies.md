@@ -1,6 +1,8 @@
 # Battle strategies
 
-Open **Configs → Battle strategies**. Select a world and one of the ten styles to inspect its assignments. Browsing these selectors does not change the active style, world, or rules.
+Open **Configs → Battle strategies** and select a world. Expand a persona to see its equipment sets. Each row shows the linked config or **Use style and scene rules**. Click a set to open its editor below the list. Choose a config and click **Save**, or choose **Use style and scene rules** and save to remove the link. Equipping a linked set in the game activates its config.
+
+Below the set editor, choose a style to see its scene assignments. In automatic mode, unbound sets of that style share these assignments within the selected world. For example, choose one config for Arena and another for Item World to use different rules with the same set.
 
 Persistent shows General, Arena, Item World, Encounter, and Grindfest. Ring of Blood uses the detected style’s native Colosseum rules if present, then its General rules. Isekai shows General, Arena, Item World, Tower, and Grindfest. Each picker lists saved rules for that style and world, including groups from multi-mode files.
 
@@ -27,7 +29,11 @@ Scene assignments belong to the PLUS library. Native JPX exports omit assignment
 
 ## 简体中文
 
-进入**配置管理 → 场景策略**，选择世界和流派。浏览不会切换当前执行状态。主世界显示通用、竞技场、道具界、遭遇战和压榨界。浴血擂台（RB）先用当前流派的原生浴血擂台规则，缺少时使用该流派的通用规则。异世界的场景列表以爬塔替代遭遇战。
+进入**配置管理 → 场景策略**，选好世界，展开人格即可看到每套装备绑定的配置。未绑定的套装显示**按流派和场景选择**。点一套，在列表下方选配置并点**保存**。要解除绑定，选**按流派和场景选择**再保存。在游戏里换上已绑定的套装时，就会应用对应配置。
+
+在套装编辑区下方选流派，可以分别为竞技场和道具界选一份配置。自动模式下，同世界、同流派的未绑定套装共用这些场景分配。
+
+主世界显示通用、竞技场、道具界、遭遇战和压榨界。浴血擂台（RB）先用当前流派的原生浴血擂台规则，缺少时使用该流派的通用规则。异世界的场景列表以爬塔替代遭遇战。
 
 自动选择按当前世界和识别到的流派，先用当前场景的规则，没有再用同流派的通用规则。其他流派配置中的设置不会覆盖识别结果。每个世界、流派、场景只能分配一份；新增、保存或排序其他副本不会改变分配。
 

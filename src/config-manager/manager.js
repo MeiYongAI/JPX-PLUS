@@ -602,7 +602,11 @@ function renderJpxConfigManager(parent, hooks = {}) {
         if (selected) summary.append(el('span', jpxConfigModeLabel(selected), 'jpx-selection-name'));
         else summary.append(el('span', t('cB.' + jpxConfigWorld()), 'jpx-selection-world'));
         const actions = div('jpx-selection-actions');
-        if (state.page !== 'scenes') actions.append(button(tr('sceneAssignments'), () => { captureList(); showScenes(); }, 'jpx-scene-open'));
+        if (state.page !== 'scenes') actions.append(button(tr('sceneAssignments'), () => {
+            captureList(); showScenes();
+            if (!jpxLoadoutConfirmed && state.sceneWorld === jpxConfigWorld() && !getJpxLoadoutCatalog().personas.length)
+                ensureJpxModeDetection(true).catch(error);
+        }, 'jpx-scene-open'));
         if (selected) actions.append(button(tr('restoreAutomatic'), () => { restoreJpxAutomaticSelection(); state.page === 'scenes' ? showScenes() : showMine(); }));
         selection.append(summary, actions); return selection;
     }
@@ -616,13 +620,20 @@ function renderJpxConfigManager(parent, hooks = {}) {
         const controls = div('jpx-config-form jpx-scene-context');
         const world = select(worlds.slice(0, 2), state.sceneWorld), style = select(nativeChoices(BATTLE_STYLES), state.sceneStyle);
         world.dataset.sceneWorld = ''; style.dataset.sceneStyle = '';
-        controls.append(field(tr('world'), world), field(tr('style'), style));
-        world.addEventListener('change', () => { state.sceneWorld = world.value; showScenes(); });
+        controls.append(field(tr('world'), world));
+        world.addEventListener('change', () => {
+            state.sceneWorld = world.value; state.sceneLoadout = null; state.expandedPersonas = null;
+            showScenes(); root.querySelector('[data-scene-world]').focus({ preventScroll: true });
+        });
         style.addEventListener('change', () => { state.sceneStyle = style.value; showScenes(); });
         const content = div('jpx-config-body jpx-scenes-body');
         root.append(top); if (selectedMode) root.append(renderSelection());
         content.append(controls); root.append(notice, content);
         const application = appliedContext(), routes = application.state.scenes?.[state.sceneWorld] || {}, native = application.native[state.sceneWorld] || {};
+        renderSceneLoadouts(content, application);
+        const styleControls = div('jpx-config-form jpx-scene-context');
+        styleControls.append(field(tr('style'), style));
+        content.append(el('h3', tr('styleSceneRules'), 'jpx-style-scene-heading'), styleControls);
         const detected = getDetectedJpxBattleStyle();
         const execution = selectedMode ? { mode: selectedMode, id: application.state.active?.[jpxConfigWorld()] } : resolveJpxScene(detected, battleType);
         const entryById = id => application.state.entries.find(entry => entry.id === id);
@@ -691,6 +702,106 @@ function renderJpxConfigManager(parent, hooks = {}) {
             picker.addEventListener('change', updatePending); updatePending();
             const actions = div('jpx-scene-controls'); actions.append(picker, pending); row.append(info, actions); table.append(row);
         }
+    }
+    function renderSceneLoadouts(content, application) {
+        const world = state.sceneWorld, catalog = getJpxLoadoutCatalog(world);
+        const bindings = (application.state.bindings || []).filter(binding => binding.world === world);
+        const entries = new Map(application.state.entries.map(entry => [entry.id, entry]));
+        // Old catalogs recorded the available set numbers only at world level.
+        const personas = new Map(catalog.personas.map(persona => [persona.id, {
+            name:persona.name, sets:new Map((persona.sets.length ? persona.sets : catalog.sets.map(id => ({id})))
+                .map(set => [set.id, set.name || '']))
+        }]));
+        const bySet = new Map();
+        for (const binding of bindings) {
+            if (!personas.has(binding.personaId)) personas.set(binding.personaId, {name:'', sets:new Map()});
+            const {sets} = personas.get(binding.personaId);
+            if (!sets.has(binding.setId)) sets.set(binding.setId, '');
+            bySet.set(binding.personaId + '/' + binding.setId, binding);
+        }
+        if (![...personas.values()].some(persona => persona.sets.size)) {
+            content.append(el('p', tr('noLoadouts'), 'jpx-loadout-empty')); return;
+        }
+        const equipped = jpxLoadoutConfirmed?.world === world ? jpxLoadoutConfirmed : null;
+        const known = ctx => ctx?.world === world && personas.get(ctx.personaId)?.sets.has(ctx.setId);
+        const initial = [state.sceneLoadout, equipped, catalog.current].find(known);
+        const first = [...personas].find(([, persona]) => persona.sets.size);
+        const selected = initial || {world, personaId:first[0], setId:first[1].sets.keys().next().value};
+        state.sceneLoadout = selected;
+        state.expandedPersonas ||= new Set([selected.personaId]);
+        const groups = div('jpx-loadout-groups'), editor = div('jpx-loadout-editor');
+        const personaLabel = id => personas.get(id).name || tr('personaNumber', {id});
+        const setLabel = (p, id) => {
+            const name = personas.get(p).sets.get(id), number = tr('setNumber', {id});
+            return name && name !== number ? number + ' · ' + name : number;
+        };
+        const rows = [];
+        function edit(context, moveFocus) {
+            state.sceneLoadout = context;
+            for (const row of rows) row.setAttribute('aria-pressed', String(row.dataset.personaId === context.personaId && row.dataset.setId === context.setId));
+            const binding = bySet.get(context.personaId + '/' + context.setId);
+            const title = personaLabel(context.personaId) + ' / ' + setLabel(context.personaId, context.setId);
+            const choices = [['', tr('byStyleScene')]];
+            for (const entry of application.state.entries) {
+                if (entry.envelope.kind === 'stats') continue;
+                if (entry.id !== binding?.id && (!['Any', world].includes(entry.envelope.world) || !visibleSavedEntry(entry, application))) continue;
+                choices.push([entry.id, entry.envelope.title + (entry.envelope.mode ? ' · ' + jpxConfigModeLabel(entry.envelope.mode) : '')]);
+            }
+            const picker = select(choices, binding?.id || ''); picker.dataset.loadoutConfig = '';
+            const label = el('label', tr('loadoutStrategy') + ' · ' + title);
+            picker.id = getUniqueId('loadout-config'); label.htmlFor = picker.id;
+            const save = button(tr('save'), async () => {
+                const entry = entries.get(picker.value);
+                if (entry) {
+                    const warning = entry.envelope.kind === 'battle' || jpxConfigContainsCode(entry.envelope);
+                    if (warning) {
+                        const details = div();
+                        if (entry.envelope.kind === 'battle') details.append(el('p', tr('applyAll')));
+                        if (jpxConfigContainsCode(entry.envelope)) details.append(el('p', tr('customCode')));
+                        if (!await confirmed(title, tr('save'), details)) return;
+                    }
+                    saveLoadoutBinding(context, entry, binding);
+                } else if (binding) removeLoadoutBinding(context, binding.id);
+                const scrollTop = content.scrollTop;
+                announceJpxConfigLibrary(); notify(tr('saved'));
+                const next = root.querySelector('.jpx-scenes-body');
+                next.scrollTop = scrollTop; next.querySelector('[data-loadout-config]')?.focus({preventScroll:true});
+            }, 'jpx-config-primary');
+            save.dataset.loadoutSave = '';
+            const cancel = button(tr('cancel'), () => { picker.value = binding?.id || ''; changed(); picker.focus(); });
+            const actions = div('jpx-scene-pending'); actions.append(cancel, save);
+            function changed() {
+                const entry = entries.get(picker.value);
+                const needsTrust = binding && entry?.id === binding.id && binding.trustedRevision !== entry.revision && jpxConfigContainsCode(entry.envelope);
+                actions.hidden = picker.value === (binding?.id || '') && !needsTrust;
+            }
+            picker.addEventListener('change', changed); changed();
+            editor.replaceChildren(label, picker, actions);
+            if (moveFocus) picker.focus();
+        }
+        const sortedIds = map => [...map.keys()].sort((a,b) => Number(a) - Number(b));
+        for (const personaId of sortedIds(personas)) {
+            const {sets} = personas.get(personaId);
+            if (!sets.size) continue;
+            const group = el('details'), summary = el('summary', personaLabel(personaId));
+            group.dataset.personaId = personaId; group.open = state.expandedPersonas.has(personaId);
+            group.addEventListener('toggle', () => {
+                if (!group.isConnected) return;
+                if (group.open) state.expandedPersonas.add(personaId); else state.expandedPersonas.delete(personaId);
+            });
+            group.append(summary);
+            for (const setId of sortedIds(sets)) {
+                const context = {world, personaId, setId}, binding = bySet.get(personaId + '/' + setId);
+                const row = button('', () => edit(context, true), 'jpx-loadout-row');
+                row.dataset.personaId = personaId; row.dataset.setId = setId;
+                const setName = el('span', setLabel(personaId, setId));
+                if (jpxLoadoutSame(equipped, context)) setName.append(el('span', tr('inUse'), 'jpx-scene-badge'));
+                row.append(setName, el('span', entries.get(binding?.id)?.envelope.title || tr('byStyleScene')));
+                rows.push(row); group.append(row);
+            }
+            groups.append(group);
+        }
+        content.append(groups, editor); edit(selected, false);
     }
     const sceneAssigned = (entry, application) => Object.values(application.state.scenes || {}).some(routes => Object.values(routes).some(route => route?.id === entry.id));
     function visibleSavedEntry(entry, application = appliedContext()) {
@@ -1009,6 +1120,14 @@ function renderJpxConfigManager(parent, hooks = {}) {
         return [t('cB.' + binding.world), persona?.name || tr('personaNumber', { id: binding.personaId }),
             set?.name || tr('setNumber', { id: binding.setId })].join(' · ');
     }
+    function saveLoadoutBinding(context, entry, previous) {
+        library.setBinding(context, entry.id, entry.revision, previous?.id || null);
+        if (jpxLoadoutSame(jpxLoadoutConfirmed, context)) applyJpxLoadoutBinding(context, true);
+    }
+    function removeLoadoutBinding(context, id) {
+        library.removeBinding(context, id);
+        if (context.world === jpxConfigWorld()) syncJpxSceneRuntime();
+    }
     async function showBindings(entry) {
         if (stale(entry)) throw jpxConfigError('libraryChanged');
         initJpxLoadoutBindings();
@@ -1044,7 +1163,7 @@ function renderJpxConfigManager(parent, hooks = {}) {
             for (const binding of library.readState().bindings?.filter(item => item.id === entry.id) || []) {
                 const row = div('jpx-config-binding-item');
                 row.append(el('span', bindingLabel(binding)), button(tr('unbind'), () => {
-                    library.removeBinding(binding, entry.id); drawAssignments();
+                    removeLoadoutBinding(binding, entry.id); drawAssignments();
                     (assignments.querySelector('button') || (persona.disabled ? world : persona)).focus({ preventScroll: true });
                     announceJpxConfigLibrary();
                 })); assignments.append(row);
@@ -1068,8 +1187,7 @@ function renderJpxConfigManager(parent, hooks = {}) {
             const previousName = library.get(previous.id)?.envelope.title || '';
             if (!await confirmed(tr('replaceBinding', { name: previousName }), tr('bind'))) return;
         }
-        library.setBinding(context, entry.id, entry.revision, previous?.id || null);
-        if (jpxLoadoutSame(jpxLoadoutConfirmed, context)) applyJpxLoadoutBinding(context, true);
+        saveLoadoutBinding(context, entry, previous);
         announceJpxConfigLibrary(); notify(tr('bound'));
     }
     async function applyEntry(entry, world, pin = false) {

@@ -408,7 +408,13 @@ function createJpxConfigLibrary({ storage, key, modes, battleVersion, statsVersi
         const state = readState(), index = state.bindings?.findIndex(binding => sameBinding(binding, context)) ?? -1;
         if (index < 0) return false;
         if (state.bindings[index].id !== id) fail('libraryChanged');
-        state.bindings.splice(index, 1); write(state); return true;
+        state.bindings.splice(index, 1);
+        const loadout = state.applied[context.world]?.[id]?.loadout;
+        if (state.active?.[context.world] === id && loadout && sameBinding(loadout, context)) {
+            delete state.active[context.world];
+            pruneActive(state);
+        }
+        write(state); return true;
     }
     function backup() {
         readValidatedState(); // Never replace or hide a corrupt source with an apparently valid backup.

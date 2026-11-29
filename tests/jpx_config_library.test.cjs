@@ -106,6 +106,42 @@ test('bindings isolate world, persona and set without touching native exports or
     assert.deepEqual(library.readState().bindings, []);
 });
 
+test('removing a binding clears only the selection activated by that binding and retains its applied snapshot', () => {
+    const {library, values, denyWrites} = setup();
+    const slot = {world:'Persistent', personaId:'1', setId:'1'};
+    const otherSet = {...slot, setId:'2'}, otherWorld = {...slot, world:'Isekai'};
+    const entry = library.save(envelope({world:'Any'})), other = library.save(envelope({title:'Alternative'}));
+    const activate = (item, world, loadout) => library.setApplied(world, snapshot(item, {
+        mode:item.envelope.mode, ...(loadout && {loadout})
+    }), {activate:true});
+    activate(entry, otherWorld.world, otherWorld);
+
+    // A manual choice, a choice made by another Set, or a different entry takes precedence.
+    for (const [selected, loadout] of [[entry, undefined], [entry, otherSet], [other, slot]]) {
+        library.setBinding(slot, entry.id, entry.revision);
+        activate(selected, slot.world, loadout);
+        const previous = library.readSelection(slot.world);
+        assert.equal(library.removeBinding(slot, entry.id), true);
+        assert.deepEqual(library.readSelection(slot.world), previous);
+    }
+
+    library.setBinding(slot, entry.id, entry.revision);
+    activate(entry, slot.world, slot);
+    const before = library.readState();
+    library.removeBinding(slot, entry.id);
+    assert.equal(library.readSelection(slot.world), null);
+    assert.deepEqual(library.readState().applied, before.applied);
+    assert.deepEqual(library.readState().active, {Isekai:entry.id});
+    assert.equal(library.removeBinding(slot, entry.id), false);
+
+    library.setBinding(slot, entry.id, entry.revision);
+    activate(entry, slot.world, slot);
+    const raw = values.get('library');
+    denyWrites();
+    assert.throws(() => library.removeBinding(slot, entry.id), isCode('storageError'));
+    assert.equal(values.get('library'), raw);
+});
+
 test('binding trust survives rename but not rule edits; invalid and corrupt bindings are rejected', () => {
     const { library, values } = setup(), entry = library.save(envelope());
     const slot = { world: 'Persistent', personaId: '1', setId: '2' };
