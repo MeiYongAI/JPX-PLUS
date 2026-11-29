@@ -27,7 +27,7 @@ async function lobby(t,cfg){
     const page=await context.newPage(),errors=[];page.on('pageerror',error=>errors.push(error.message));
     await page.goto('https://hentaiverse.org/?s=Character&ss=eq');
     await page.addScriptTag({content:harness});
-    await page.waitForFunction(()=>__startup.checks>0,null,{timeout:8000});
+    await page.waitForFunction(()=>window.__startup?.checks>0,null,{timeout:8000});
     return {page,startup:await page.evaluate(()=>__startup),errors};
 }
 
