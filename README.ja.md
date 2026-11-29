@@ -10,7 +10,7 @@ HentaiVerse 向けの JPX 拡張ユーザースクリプトです。複数の設
 
 **[JPX-PLUS をインストール](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[プレビューを試す](https://meiyongai.github.io/JPX-PLUS/?lang=en&page=configs)** · [更新履歴](CHANGELOG.md)
 
-**2026.11.29.1** 複数のスタイルの汎用ルールをインポートしたら、**スタイル別に使う**を選んでください。ペルソナや装備セットを切り替えると、検出したスタイルのルールを使用します。 [戦闘ルールの割り当て](docs/scene-strategies.md) · [更新ガイド](docs/upgrading.md)。
+**2026.11.29.1** 自動モードでは、各スタイルで使いたい共通ルールの **適用** を押してください。ペルソナや装備セットを切り替えると、検出したスタイルのルールを使用します。 [戦闘ルールの割り当て](docs/scene-strategies.md) · [更新ガイド](docs/upgrading.md)。
 
 ## インストール
 
@@ -38,7 +38,7 @@ HentaiVerse 向けの JPX 拡張ユーザースクリプトです。複数の設
 <tr><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=en&amp;page=configs&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-configs-dark-en.png"><img src="docs/images/desktop-configs-en.png" width="100%" alt="マイ設定"></picture></a></td><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=en&amp;page=rules&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-rules-dark-en.png"><img src="docs/images/desktop-rules-en.png" width="100%" alt="ルール編集"></picture></a></td></tr>
 </table>
 
-- 共通ルールの**スタイル別に使う**を選ぶと、装備に応じてルールが切り替わります。すべてのスタイルで同じルールを使うには、**その他 → このルールに固定**を選びます。**使用中**は現在有効なルール、**現在のスタイル**は装備のスタイルに合う設定を示します。
+- 自動モードで **適用** を押すと、選んだ共通ルールがそのスタイルの既定になります。固定モードでは、選んだルールが全スタイルに適用されます。装備に応じて切り替えるには **自動選択に戻す** を押します。**使用中**は現在有効なルール、**現在のスタイル**は装備のスタイルに合う設定を示します。
 - 編集画面の**保存**は、保存済みの設定を更新するだけです。変更をすぐに使うには、**更新して適用**を選んでください。
 - **その他**メニューから、設定を特定のワールド・ペルソナ・装備セットに連携できます。その組み合わせに切り替えると、保存したルールが適用されます。1つの設定を複数のセットに連携できます。セットとの連携で単一グループが適用された場合、未連携のセットに替えるとシーン別の自動選択に戻ります。手動で固定したグループは未連携のセットでも引き続き使われます。
 - 設定内のルールグループから、スタイル・ワールド・戦闘タイプ・属性の色付きタグを表示します。ライト・ダーク両テーマに対応。ワールド、スタイル、戦闘、タイプで絞り込めるほか、名前やタグでも検索できます。タイプ順、更新順、名前順、ドラッグでの手動並べ替えに対応しています。

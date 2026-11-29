@@ -2,12 +2,12 @@
 
 ## 2026.11.29.1
 
-- **Use by style** now takes effect in one click for a single General group in the current world. After assignment, the row checks that style’s saved revision. **Update & apply** clears even if an older fixed copy still exists.
+- **Apply** uses the selected General group in the current mode. In automatic mode it becomes the default for its style. In fixed mode it becomes the fixed group. The row checks the assigned version, so an older fixed copy no longer keeps **Update & apply** visible.
 - Updating rules in Persistent or Isekai clears the prompt for that world. Updating the active scene in automatic mode keeps it in automatic mode.
 
 ### 简体中文
 
-- 在当前世界分配一组通用规则时，点一次**按流派使用**即可生效。分配后，列表会核对该流派实际使用的版本，即便曾经固定过旧版，也会清除**更新并应用**提示。
+- **应用**只作用于所选通用规则。自动模式下，它成为该流派的默认规则。固定模式下，它成为新的固定规则。列表会核对实际分配的版本，曾经固定过旧版也能正确清除**更新并应用**提示。
 - 主世界和异世界分别判断是否需要更新。在自动模式更新当前场景的规则后，仍按流派和场景选择规则。
 
 ## 2026.11.29

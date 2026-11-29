@@ -179,10 +179,10 @@ for (const samePersona of [false, true]) test('issue 19: imported General rules 
         await (await chooser).setFiles({name:mode + '.json', mimeType:'application/json', buffer:Buffer.from(JSON.stringify(config))});
         await page.locator('.jpx-config-form').getByRole('button', {name:'Save',exact:true}).click();
     }
-    await page.locator('.jpx-config-row').filter({hasText:first.mode}).getByRole('button', {name:'Use by style',exact:true}).click();
-    const choice = page.locator('.jpx-config-confirm');
-    for (const {mode} of builds) assert.ok((await choice.textContent()).includes(mode), mode + ' is listed before use');
-    await choice.getByRole('button', {name:'Use by style',exact:true}).click();
+    for (const {mode} of [first, second]) {
+        await page.locator('.jpx-config-row').filter({hasText:mode}).getByRole('button', {name:'Apply',exact:true}).click();
+        assert.equal(await page.locator('.jpx-config-confirm').count(), 0);
+    }
     async function arena(build) {
         await f.navigate({search:'?s=Battle&ss=ar'});
         const result = await page.evaluate(() => __spellBattle.run());

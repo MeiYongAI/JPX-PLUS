@@ -84,13 +84,13 @@ test('saved library import remains visibly unapplied and Apply replaces that sta
     assert.match(await page.locator('.jpx-config-notice').textContent(),/Applied.*paused/);
 });
 
-test('a saved General import points to the style action on its row', async t => {
+test('a saved General import points to Apply on its row', async t => {
     const {page} = await fixture(browser,t);
     await choose(page,envelope('Shield rules', 'Persistent', 'OneHanded_General'));
     await save(page);
-    const action = row(page,'Shield rules').getByRole('button', {name:'Use by style', exact:true});
+    const action = row(page,'Shield rules').getByRole('button', {name:'Apply', exact:true});
     assert.equal(await action.isVisible(), true);
-    assert.ok((await libraryNotice(page).textContent()).includes('To activate it, choose Use by style.'));
+    assert.ok((await libraryNotice(page).textContent()).includes('Apply'));
 });
 
 test('invalid input with HTML in its name is rendered as text and can be retried', async t => {

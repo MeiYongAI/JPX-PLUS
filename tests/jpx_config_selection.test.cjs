@@ -104,7 +104,7 @@ async function fixture(t, { equipment = true, language = '' } = {}) {
     const page = await context.newPage();
     await page.goto('https://hentaiverse.org/?s=Character');
     await initialize(page, { seed: true, equipment, language });
-    const labels = await page.evaluate(() => Object.fromEntries(['apply', 'edit', 'save', 'updateApply', 'applied', 'currentStyle', 'generalApplyFixed', 'generalApplyAuto'].map(key => [key, __selection.label(key)])));
+    const labels = await page.evaluate(() => Object.fromEntries(['apply', 'edit', 'save', 'updateApply', 'applied', 'currentStyle', 'generalApplyFixed'].map(key => [key, __selection.label(key)])));
     return { page, context, errors, requests, labels, equipment };
 }
 
@@ -196,60 +196,73 @@ test('fixed rules return to automatic selection and referenced configs can be de
     assertClean(f);
 });
 
-test('a pinned General can switch to automatic by style after reload; cancelling keeps the pin', async t => {
+test('Apply and Update & apply keep fixed mode when a General is selected after reload', async t => {
     const f = await fixture(t, {language:'ZhCN'}), {page, labels} = f;
+    const fixed = await addMode(page, '固定双手', 'TwoHanded_General');
     const staff = await addMode(page, '日常杖法', 'Staff_General');
-    await apply(page, staff, labels);
+    await addMode(page, '日常双持', 'DualWielding_General');
+    await apply(page, fixed, labels);
     await page.reload();
     await initialize(page, {language:'ZhCN'});
-    await addMode(page, '日常双持', 'DualWielding_General');
-    const before = await library(page), native = (await snapshot(page)).native;
+    assert.equal((await snapshot(page)).selected, 'TwoHanded_General');
+    await row(page, staff.id).getByRole('button', {name:labels.apply, exact:true}).click();
+    assert.equal(await page.locator('.jpx-config-confirm').count(), 0);
     assert.equal((await snapshot(page)).selected, 'Staff_General');
-
-    await chooseMore(page, staff, labels.generalApplyAuto);
-    const dialog = page.locator('.jpx-config-confirm');
-    await dialog.getByRole('button', {name:'取消', exact:true}).click();
-    assert.deepEqual(await library(page), before);
-    assert.equal((await snapshot(page)).native, native);
+    await editFirstRule(page, staff, labels);
+    await row(page, staff.id).getByRole('button', {name:labels.updateApply, exact:true}).click();
+    const state = await library(page);
     assert.equal((await snapshot(page)).selected, 'Staff_General');
-
-    await chooseMore(page, staff, labels.generalApplyAuto);
-    await dialog.getByRole('button', {name:'按流派使用', exact:true}).click();
-    const after = await snapshot(page);
-    assert.equal(after.selected, '');
-    assert.equal(after.mode, 'Staff_Arena', 'the existing scene-specific rules retain priority');
-    assert.equal(after.native, native);
-    assert.equal((await library(page)).scenes.Persistent.Staff_General.id, staff.id);
+    assert.equal(state.applied.Persistent[staff.id].revision, staff.revision + 1);
+    assert.equal((await page.evaluate(() => __selection.runtime())).rules.rules[0].disabled, true);
+    assert.equal(state.scenes?.Persistent, undefined);
+    assert.equal(await row(page, staff.id).locator('.jpx-config-primary').count(), 0);
     assertClean(f);
 });
 
-test('choosing a world previews and assigns only its General rules', async t => {
+test('Apply confirms the world for a shared General without selecting another group', async t => {
     const f = await fixture(t), {page, labels} = f;
     const shared = await page.evaluate(data => __selection.add({schemaVersion:1, kind:'battle-mode',
         title:'Shared staff', world:'Any', mode:'Staff_General', config:{battleVersion:20251216, Staff_General:data}}), rules('Shared staff'));
-    await addMode(page, 'Persistent DW only', 'DW_Mage_General');
+    const pinned = await addMode(page, 'Persistent DW only', 'DW_Mage_General');
+    await apply(page, pinned, labels);
     const dialog = page.locator('.jpx-config-confirm');
-    await row(page, shared.id).getByRole('button', {name:labels.generalApplyAuto, exact:true}).click();
-    assert.match(await dialog.textContent(), /Persistent DW only/);
+    const button = row(page, shared.id).getByRole('button', {name:labels.apply, exact:true});
+    await button.click();
     await dialog.getByRole('combobox').selectOption('Isekai');
-    assert.doesNotMatch(await dialog.textContent(), /Persistent DW only/);
-    await dialog.getByRole('button', {name:'Use by style', exact:true}).click();
+    const before = await library(page);
+    await dialog.getByRole('button', {name:'Cancel', exact:true}).click();
+    assert.deepEqual(await library(page), before);
+    await button.click();
+    await dialog.getByRole('combobox').selectOption('Isekai');
+    await dialog.getByRole('button', {name:labels.apply, exact:true}).click();
     const state = await library(page);
     assert.equal(state.scenes.Isekai.Staff_General.id, shared.id);
     assert.equal(state.scenes.Isekai.DW_Mage_General, undefined);
     assert.equal(state.scenes.Persistent, undefined);
-    assert.equal((await snapshot(page)).mode, 'Staff_Arena');
+    assert.equal((await snapshot(page)).selected, 'DW_Mage_General');
+    assert.equal(state.active.Persistent, pinned.id);
+    assert.equal(state.active.Isekai, undefined, 'the selected world is in automatic mode');
     assertClean(f);
 });
 
-test('Use by style directly assigns one local General and shows an update only after editing it', async t => {
+test('Apply directly assigns one local General and shows an update only after editing it', async t => {
     const f = await fixture(t), {page, labels} = f;
     const staff = await addMode(page, 'General staff rules', 'Staff_General');
+    const dw = await addMode(page, 'Saved DW rules', 'DW_Mage_General');
+    await row(page, staff.id).locator('.jpx-config-more').click();
+    const menu = page.locator('.jpx-config-menu');
+    assert.equal(await menu.getByRole('button', {name:'Use by style', exact:true}).count(), 0);
+    assert.equal(await menu.getByRole('button', {name:labels.apply, exact:true}).count(), 0);
+    assert.equal(await menu.getByRole('button', {name:labels.generalApplyFixed, exact:true}).count(), 1);
+    await page.keyboard.press('Escape');
     const primary = row(page, staff.id).locator('.jpx-config-primary');
-    assert.equal(await primary.textContent(), labels.generalApplyAuto);
+    assert.equal(await primary.textContent(), labels.apply);
     await primary.click();
     assert.equal(await page.locator('.jpx-config-confirm').count(), 0);
-    assert.equal((await library(page)).scenes.Persistent.Staff_General.revision, staff.revision);
+    const routes = (await library(page)).scenes.Persistent;
+    assert.equal(routes.Staff_General.revision, staff.revision);
+    assert.equal(routes.DW_Mage_General, undefined, 'Apply touches only the clicked strategy');
+    assert.equal(await row(page, dw.id).getByRole('button', {name:labels.apply, exact:true}).count(), 1);
     assert.equal(await primary.count(), 0, 'the assigned group needs no repeated action');
 
     await editFirstRule(page, staff, labels);
@@ -261,7 +274,7 @@ test('Use by style directly assigns one local General and shows an update only a
     assertClean(f);
 });
 
-test('Use by style clears Update & apply after editing a previously fixed General', async t => {
+test('Update & apply clears after editing a previously fixed General', async t => {
     const f = await fixture(t), {page, labels} = f;
     const staff = await addMode(page, '杖法 · AR', 'Staff_General');
     await addMode(page, '杖法 · AR', 'Staff_Arena');
@@ -270,14 +283,15 @@ test('Use by style clears Update & apply after editing a previously fixed Genera
     await editFirstRule(page, staff, labels);
     const update = row(page, staff.id).getByRole('button', {name:labels.updateApply, exact:true});
     assert.equal(await update.count(), 1, 'the fixed snapshot really is stale before switching');
-    await chooseMore(page, staff, labels.generalApplyAuto);
+    await page.getByRole('button', {name:'Switch to auto', exact:true}).click();
+    await row(page, staff.id).locator('.jpx-config-primary').click();
     assert.equal(await page.locator('.jpx-config-confirm').count(), 0, 'one local group needs no preview');
     const state = await library(page), route = state.scenes.Persistent.Staff_General;
     assert.equal(route.id, staff.id);
     assert.equal(route.revision, staff.revision + 1);
     assert.equal((await snapshot(page)).selected, '');
     assert.equal((await page.evaluate(() => __selection.runtime())).rules.rules[0].disabled, true);
-    assert.equal(await update.count(), 0, 'the assigned revision is current after Use by style');
+    assert.equal(await update.count(), 0, 'the assigned revision is current after applying the update');
     await page.reload(); await initialize(page);
     assert.equal(await update.count(), 0, 'reopening preserves the current revision status');
     assertClean(f);
@@ -306,6 +320,27 @@ test('Update & apply clears for the current world even with an older Arena copy 
     await isekaiUpdate.click();
     assert.equal((await library(page)).applied.Isekai[arena.id].revision, arena.revision + 1);
     assert.equal(await isekaiUpdate.count(), 0, 'the other world clears its own update once applied there');
+    assertClean(f);
+});
+
+test('a General previously fixed in another world applies to its declared world in automatic mode', async t => {
+    const f = await fixture(t), {page, context, labels} = f;
+    const staff = await addMode(page, 'Persistent staff', 'Staff_General');
+    const isekai = await context.newPage();
+    await isekai.goto('https://hentaiverse.org/isekai/?s=Character');
+    await initialize(isekai);
+    await chooseMore(isekai, staff, labels.generalApplyFixed);
+    const dialog = isekai.locator('.jpx-config-confirm');
+    await dialog.getByRole('combobox').selectOption('Isekai');
+    await dialog.getByRole('button', {name:labels.apply, exact:true}).click();
+    await isekai.getByRole('button', {name:'Switch to auto', exact:true}).click();
+    await isekai.evaluate(() => __selection.setBattleType('General'));
+    await row(isekai, staff.id).getByRole('button', {name:labels.apply, exact:true}).click();
+    assert.match(await dialog.textContent(), /Persistent/);
+    await dialog.getByRole('button', {name:labels.apply, exact:true}).click();
+    const state = await library(page);
+    assert.equal(state.scenes.Persistent.Staff_General.id, staff.id);
+    assert.equal(state.scenes.Isekai?.Staff_General, undefined);
     assertClean(f);
 });
 

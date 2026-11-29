@@ -10,7 +10,7 @@ HentaiVerse용 JPX 확장 유저스크립트입니다. 여러 설정을 저장�
 
 **[JPX-PLUS 설치](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[미리보기](https://meiyongai.github.io/JPX-PLUS/?lang=en&page=configs)** · [변경 내역](CHANGELOG.md)
 
-**2026.11.29.1** 여러 빌드의 일반 규칙을 가져온 뒤 **빌드별로 사용**을 선택하세요. 페르소나나 장비 세트를 바꾸면 감지된 빌드에 맞는 규칙을 사용합니다. [전투 전략 설정](docs/scene-strategies.md) · [업데이트 안내](docs/upgrading.md).
+**2026.11.29.1** 자동 모드에서 각 빌드에 쓸 공통 규칙 옆의 **적용**을 누르세요. 페르소나나 장비 세트를 바꾸면 감지된 빌드에 맞는 규칙을 사용합니다. [전투 전략 설정](docs/scene-strategies.md) · [업데이트 안내](docs/upgrading.md).
 
 ## 설치
 
@@ -38,7 +38,7 @@ HentaiVerse용 JPX 확장 유저스크립트입니다. 여러 설정을 저장�
 <tr><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=en&amp;page=configs&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-configs-dark-en.png"><img src="docs/images/desktop-configs-en.png" width="100%" alt="내 설정"></picture></a></td><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=en&amp;page=rules&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-rules-dark-en.png"><img src="docs/images/desktop-rules-en.png" width="100%" alt="규칙 편집"></picture></a></td></tr>
 </table>
 
-- 공통 규칙 옆의 **빌드별로 사용**을 선택하면 장비에 맞춰 규칙이 바뀝니다. 모든 빌드에서 같은 규칙을 쓰려면 **더 보기 → 이 규칙으로 고정**을 선택하세요. **사용 중**은 현재 적용된 규칙을, **현재 스타일**은 장비의 빌드와 일치하는 설정을 표시합니다.
+- 자동 모드에서 **적용**을 누르면 선택한 공통 규칙이 그 빌드의 기본 규칙이 됩니다. 고정 모드에서 **적용**을 누르면 선택한 규칙을 모든 빌드에서 사용합니다. 장비에 따라 규칙을 전환하려면 **자동 선택으로 돌아가기**를 누르세요. **사용 중**은 현재 적용된 규칙을, **현재 스타일**은 장비의 빌드와 일치하는 설정을 표시합니다.
 - 편집 화면의 **저장**은 저장된 사본만 갱신합니다. 수정한 규칙을 바로 사용하려면 **수정 후 적용**을 눌러 주세요.
 - **더 보기** 메뉴에서 설정을 특정 월드의 페르소나·장비 세트에 연결할 수 있습니다. 해당 조합으로 바꾸면 저장된 규칙이 적용됩니다. 설정 하나를 여러 세트에 연결할 수 있습니다. 세트 연결로 단일 그룹을 적용한 뒤 연결되지 않은 세트로 바꾸면 전투별 자동 선택으로 돌아갑니다. 직접 고정한 그룹은 연결되지 않은 세트에서도 계속 사용합니다.
 - 설정의 규칙 그룹을 바탕으로 빌드, 월드, 전투 유형, 속성을 색상 태그로 표시합니다. 밝은 테마와 어두운 테마 모두에 맞춰 표시됩니다. 월드·빌드·전투·유형으로 필터링하거나 이름과 태그로 검색할 수 있습니다. 유형순, 수정일순, 이름순 정렬과 드래그를 통한 직접 정렬을 지원합니다.

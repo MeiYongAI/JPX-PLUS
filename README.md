@@ -10,7 +10,7 @@ An enhanced JPX userscript for HentaiVerse: manage multiple configs, edit battle
 
 **[Install JPX-PLUS](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[Interactive preview](https://meiyongai.github.io/JPX-PLUS/?lang=en&page=configs)** · [What's changed](CHANGELOG.md)
 
-**2026.11.29.1** After importing General rules for different styles, choose **Use by style**. Changing persona or equipment set then uses the rules for the detected style. [Battle strategies](docs/scene-strategies.md) · [Upgrade guide](docs/upgrading.md).
+**2026.11.29.1** In automatic mode, click **Apply** on the General group you want for each style. Changing persona or equipment set then selects rules for the detected style. [Battle strategies](docs/scene-strategies.md) · [Upgrade guide](docs/upgrading.md).
 
 ## Install
 
@@ -38,7 +38,7 @@ Keep several setups for the same style, battle and world. **My configs** handles
 <tr><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=en&amp;page=configs&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-configs-dark-en.png"><img src="docs/images/desktop-configs-en.png" width="100%" alt="My configs"></picture></a></td><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=en&amp;page=rules&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-rules-dark-en.png"><img src="docs/images/desktop-rules-en.png" width="100%" alt="Rule editor"></picture></a></td></tr>
 </table>
 
-- On a General group, **Use by style** follows your equipment. To use the same group for every style, choose **More → Fix this group**. **In use** marks the current rules. **Current style** marks configs that match your equipment.
+- In automatic mode, **Apply** sets a General group as the default for its style. In fixed mode, **Apply** selects the group to use across styles. **Switch to auto** returns to equipment-based selection. **In use** marks the current rules. **Current style** marks configs that match your equipment.
 - **Save** in the editor updates your saved copy. Use **Update & apply** when you want the edited rules to take effect.
 - **More → Link loadout** links a config to a world's persona and equipment set. Switching to that combination applies its saved rules. One config can serve several sets. Switching from a linked single-group config to an unbound set restores automatic selection. A manually fixed group also takes effect on unbound sets.
 - Colored tags identify styles, worlds, battle types and elements consistently in both themes. Tags come from the config's rule groups. Filter by world, style, battle or type; search by name and tags. Sort by type, update time, name, or drag configs into a manual order.
