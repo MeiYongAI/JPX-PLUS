@@ -1,13 +1,23 @@
 # Changelog
 
+## 2026.11.29.1
+
+- **Use by style** now takes effect in one click for a single General group in the current world. After assignment, the row checks that style’s saved revision. **Update & apply** clears even if an older fixed copy still exists.
+- Updating rules in Persistent or Isekai clears the prompt for that world. Updating the active scene in automatic mode keeps it in automatic mode.
+
+### 简体中文
+
+- 在当前世界分配一组通用规则时，点一次**按流派使用**即可生效。分配后，列表会核对该流派实际使用的版本，即便曾经固定过旧版，也会清除**更新并应用**提示。
+- 主世界和异世界分别判断是否需要更新。在自动模式更新当前场景的规则后，仍按流派和场景选择规则。
+
 ## 2026.11.29
 
-- #19. Applying a single General group previously pinned its rules across equipment changes, even after JPX-PLUS detected the new style. Choose **Apply → Use by style** to review the saved General groups and assign them to their styles. **Fix this group** keeps one group active across styles and scenes.
+- #19. Applying a single General group previously pinned its rules across equipment changes, even after JPX-PLUS detected the new style. General rules can be assigned to their respective styles or fixed across styles and scenes.
 - Offline Chrome tests checked the spell cast in AR30 after switching from dual-wield mage to staff across personas, and from staff to dual-wield mage across sets on one persona.
 
 ### 简体中文
 
-- #19。旧版手动应用一组通用规则后会固定该组。即使已经识别到新装备的流派，战斗仍使用之前的规则。现在选择**应用 → 按流派使用**可核对并分配各流派的通用规则。要在不同流派和场景都使用同一组，可选**固定这组规则**。
+- #19。旧版手动应用一组通用规则后会固定该组。即使已经识别到新装备的流派，战斗仍使用之前的规则。通用规则可按流派分配，也可固定一组供所有流派和场景使用。
 - 离线 Chrome 回归检查了两种换装后 AR30 实际施放的法术，分别是跨人格从双持战法切到杖法，以及同人格换套从杖法切回双持战法。
 
 ## 2026.11.28

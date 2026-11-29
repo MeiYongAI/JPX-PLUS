@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         JPX-PLUS Traditional Chinese (Hong Kong) Language Pack
 // @namespace    ijpx
-// @version      2026.11.29
+// @version      2026.11.29.1
 // @description  JPX-PLUS 繁體中文（香港）語言包；請只啟用一個 JPX-PLUS 語言包。
 // @run-at       document-start
 // @match        *://*.hentaiverse.org/*
@@ -1221,7 +1221,7 @@
         "importReady": "請確認名稱及世界，再按「儲存」。目前尚未儲存或套用。",
         "importDraft": "「${name}」已匯入目前設定，尚未儲存。請檢查修改後按「儲存」。",
         "importPaused": "自動戰鬥已暫停。",
-        "importAdded": "已將「${name}」加入我的設定，按「套用」後使用。",
+        "importAdded": "已將「${name}」加入我的設定，按「${action}」後使用。",
         "importFailed": "尚未完成匯入：「${name}」。${reason}",
         "importReadError": "檔案讀取失敗，請重新選擇檔案後再試。",
         "importCancelled": "已取消匯入，未授權使用自訂程式碼。",
@@ -1235,11 +1235,10 @@
         "assigned": "已分配",
         "executing": "目前策略",
         "assignmentOlder": "副本已更新，請重新分配到場景。",
-        "generalApplyTitle": "套用通用規則",
-        "generalApplyHint": "按流派使用時，換裝後會選用對應流派的規則。固定這組規則後，目前世界的所有戰鬥都會使用所選的規則。",
+        "generalApplyTitle": "分配通用規則",
+        "generalApplyHint": "識別到此流派時，使用這組通用規則。",
         "generalApplyAuto": "按流派使用",
         "generalApplyFixed": "固定這組規則",
-        "generalApplyList": "各流派的通用規則",
         "fixedMode": "固定規則",
         "automaticMode": "按場景自動選擇",
         "restoreAutomatic": "恢復自動選擇",

@@ -477,10 +477,11 @@ function renderJpxConfigManager(parent, hooks = {}) {
         contextVersion = version;
         return cachedContext = { state, native, active, saved };
     }
-    const currentApplied = (entry, context = appliedContext()) => worldIds.flatMap(world => {
-        const saved = context.state.applied[world]?.[entry.id];
-        return matchesApplied(saved, context.native[world]) ? [{ ...saved, world }] : [];
-    });
+    const applicationWorld = envelope => envelope.kind === 'stats' ? 'Any' : envelope.world === 'Any' ? jpxConfigWorld() : envelope.world;
+    function matchingApplication(context, world, id) {
+        const record = context.state.applied[world]?.[id];
+        return matchesApplied(record, context.native[world]) ? record : null;
+    }
     function resetPage(page) {
         importGeneration++;
         cancelListDrag?.(); cancelListDrag = null;
@@ -738,15 +739,33 @@ function renderJpxConfigManager(parent, hooks = {}) {
         });
         const routedStyle = getManagedBattleStyle(battleStyle || detectedStyle), sceneSelection = resolveJpxScene(routedStyle, battleType);
         const fixedMode = getJpxSelectedBattleMode();
+        const here = jpxConfigWorld();
         const hasSceneRoute = [routedStyle + '_' + battleType, routedStyle + '_General'].some(mode => Object.hasOwn(jpxSceneRuntime.scenes, mode));
         for (const entry of entries) {
             const row = el('article', undefined, 'jpx-config-row'); row.dataset.configId = entry.id;
-            const applied = currentApplied(entry, application), current = entry.envelope.kind !== 'stats' && !fixedMode && hasSceneRoute && (sceneSelection.id || !sceneSelection.rules) ? sceneSelection.id === entry.id : applied.some(item => {
-                if (item.world !== 'Any' && item.world !== jpxConfigWorld()) return false;
-                const selected = item.world === 'Any' || fixedMode || !hasSceneRoute ? application.active[item.world] : null;
-                return selected ? selected === entry.id : item.world === 'Any' || !!detectedMode && item.scopes.includes(detectedMode);
-            }),
-                outdated = applied.some(item => item.revision !== entry.revision);
+            const {envelope} = entry, stats = envelope.kind === 'stats';
+            const localWorld = stats ? 'Any' : here;
+            const localRecord = matchingApplication(application, localWorld, entry.id);
+            const selectedId = stats || fixedMode || !hasSceneRoute ? application.active[localWorld] : null;
+            const current = !stats && !fixedMode && hasSceneRoute && (sceneSelection.id || !sceneSelection.rules)
+                ? sceneSelection.id === entry.id
+                : !!localRecord &&
+                    (selectedId ? selectedId === entry.id : stats || localRecord.scopes.includes(detectedMode));
+            // An action updates one world's snapshot. Old fixed copies and copies in
+            // other worlds can legitimately be at a different revision.
+            const world = current ? localWorld : applicationWorld(envelope), routes = application.state.scenes?.[world];
+            const applied = world === localWorld ? localRecord : matchingApplication(application, world, entry.id);
+            const general = jpxCanAssignGeneral(envelope);
+            const activeId = application.active[world];
+            const fixed = application.state.applied[world]?.[activeId]?.mode;
+            const byStyle = general && !(fixed && activeId === entry.id);
+            const styleRoute = byStyle && routes?.[envelope.mode];
+            const assigned = styleRoute?.id === entry.id;
+            const sceneRoute = !stats && !fixedMode && sceneSelection.id === entry.id && routes?.[sceneSelection.mode];
+            const currentScene = sceneRoute?.id === entry.id;
+            const route = currentScene ? sceneRoute : assigned ? styleRoute : null;
+            const revision = route?.revision ?? applied?.revision;
+            const outdated = revision !== undefined && revision !== entry.revision;
             row.dataset.active = String(current);
             const info = div('jpx-config-info'), title = div('jpx-config-title');
             if (state.sort === 'manual') {
@@ -773,10 +792,16 @@ function renderJpxConfigManager(parent, hooks = {}) {
                 bound.title = tr('bind') + ': ' + label; info.append(bound);
             }
             const actions = div('jpx-config-actions');
-            const general = jpxCanAssignGeneral(entry.envelope);
-            if (!current || outdated || general || entry.envelope.kind === 'battle-mode' && !fixedMode && sceneSelection.id === entry.id) {
-                const apply = button(tr(outdated ? 'updateApply' : 'apply'), () => applyEntry(entry), 'jpx-config-primary');
-                if (entry.envelope.kind === 'battle-mode') apply.title = tr(general ? 'generalApplyHint' : 'fixedHint');
+            const showAction = byStyle ? !assigned || !!fixed : !current || envelope.kind === 'battle-mode' && currentScene;
+            if (outdated || showAction) {
+                const label = outdated ? 'updateApply' : byStyle ? 'generalApplyAuto' : 'apply';
+                const refreshScene = outdated && currentScene;
+                const apply = button(tr(label), () => {
+                    if (refreshScene) return updateAssignedScene(entry, world, sceneSelection.mode, route);
+                    if (byStyle) return useGeneralByStyle(entry);
+                    return applyEntry(entry, world);
+                }, 'jpx-config-primary');
+                if (envelope.kind === 'battle-mode' && !refreshScene) apply.title = tr(byStyle ? 'generalApplyHint' : 'fixedHint');
                 actions.append(apply);
             }
             actions.append(button(tr('edit'), () => { captureList(); chooseEditor(entry); }));
@@ -814,6 +839,10 @@ function renderJpxConfigManager(parent, hooks = {}) {
                 add('cGen.' + label, () => moveEntry(entry.id, destination), destination < 0 || destination >= rows.length || destination === index);
         }
         add('rename', () => renameEntry(entry, anchor));
+        if (jpxCanAssignGeneral(entry.envelope)) {
+            add('generalApplyAuto', () => useGeneralByStyle(entry));
+            add('generalApplyFixed', () => applyEntry(entry));
+        }
         if (entry.envelope.kind !== 'stats') add('bind', () => showBindings(entry));
         add('settings', () => { captureList(); showSettings(entry); });
         add('duplicate', () => { const envelope = jpxConfigClone(entry.envelope); envelope.title = (envelope.title + ' · ' + tr('copySuffix')).slice(0,100); library.save(envelope, { source: entry.source }); showMine(); });
@@ -928,8 +957,10 @@ function renderJpxConfigManager(parent, hooks = {}) {
                 const saved = library.save(next, entry ? { id:entry.id, source:entry.source } : {});
                 if (!entry && !imported) chooseEditor(saved); else {
                     showMine();
-                    if (imported) importFeedback.show(tr('importAdded', { name: jpxImportDisplayName(saved.envelope.title) }), 'success', saved.envelope.title);
-                    else notify(tr('saved'));
+                    if (imported) {
+                        const action = tr(jpxCanAssignGeneral(saved.envelope) ? 'generalApplyAuto' : 'apply');
+                        importFeedback.show(tr('importAdded', { name: jpxImportDisplayName(saved.envelope.title), action }), 'success', saved.envelope.title);
+                    } else notify(tr('saved'));
                 }
             } catch (cause) {
                 if (imported) importFeedback.show(tr(messageKey(cause, 'storageError')), 'error');
@@ -1045,55 +1076,58 @@ function renderJpxConfigManager(parent, hooks = {}) {
         if (jpxLoadoutSame(jpxLoadoutConfirmed, context)) applyJpxLoadoutBinding(context, true);
         announceJpxConfigLibrary(); notify(tr('bound'));
     }
-    async function applyEntry(entry) {
+    async function applyEntry(entry, world = applicationWorld(entry.envelope)) {
         if (stale(entry)) { notify(tr('libraryChanged'), true); return; }
         const envelope = entry.envelope, stats = envelope.kind === 'stats';
         if (envelope.kind === 'battle-mode' && !jpxConfigHasRules(envelope.config[envelope.mode])) throw jpxConfigError('invalidConfig');
-        let world = stats ? 'Any' : envelope.world === 'Any' ? jpxConfigWorld() : envelope.world;
         const content = el('div');
-        let target;
         if (envelope.kind === 'battle') content.append(el('p', tr('applyAll')));
         if (!stats) {
-            target = select(worlds.slice(0,2),world); content.append(field(tr('applyWorld'),target));
+            const target = select(worlds.slice(0,2),world); content.append(field(tr('applyWorld'),target));
             target.addEventListener('change',()=>{world=target.value;});
         }
         const custom = jpxConfigContainsCode(envelope);
         if(custom) content.append(el('p',tr('customCode')));
-        if (jpxCanAssignGeneral(envelope)) {
-            content.className = 'jpx-general-assignments';
-            const list = el('ul');
-            content.append(el('p', tr('generalApplyHint')), el('strong', tr('generalApplyList')), list);
-            let plan;
-            const updatePlan = () => {
-                const compatible = envelope.world === 'Any' || envelope.world === world;
-                plan = compatible ? library.planGeneralAssignments(world, entry.id) : null;
-                list.replaceChildren();
-                if (plan) {
-                    for (const {mode, title} of plan.assignments) {
-                        list.append(el('li', jpxConfigModeLabel(mode) + ' · ' + title));
-                    }
-                } else list.append(el('li', tr('worldMismatch')));
-                const auto = content.closest('[role="dialog"]')?.querySelector('.jpx-config-primary');
-                if (auto) auto.disabled = !plan;
-            };
-            updatePlan();
-            target.addEventListener('change', updatePlan);
-            const choice = await confirmAction(tr('generalApplyTitle'), [
-                ['cancel', tr('cancel')], ['fixed', tr('generalApplyFixed')], ['auto', tr('generalApplyAuto'), true]
-            ], content);
-            if (choice !== 'auto' && choice !== 'fixed') return;
-            if (choice === 'auto') {
-                if (stale(entry)) throw jpxConfigError('libraryChanged');
-                library.applyGeneralAssignments(world, entry.id, plan);
-                if (world === jpxConfigWorld()) syncJpxSceneRuntime();
-                announceJpxConfigLibrary();
-                captureList(); showMine(); notify(tr('assigned'));
-                return;
-            }
-        } else if ((envelope.kind==='battle'||envelope.world==='Any'||world!==jpxConfigWorld()||custom) && !await confirmed(tr('applyScope'),tr('apply'),content)) return;
+        if ((envelope.kind==='battle'||envelope.world==='Any'||world!==jpxConfigWorld()||custom) && !await confirmed(tr('applyScope'),tr('apply'),content)) return;
         if (stale(entry)) { notify(tr('libraryChanged'), true); return; }
         const paused = commitJpxConfigEntry(entry, world, hooks.onApplied);
         captureList();showMine();notify(tr(paused?'applyPaused':'applied'));
+    }
+    async function useGeneralByStyle(entry) {
+        const {envelope} = entry;
+        let world = applicationWorld(envelope), plan = library.planGeneralAssignments(world, entry.id);
+        const custom = jpxConfigContainsCode(envelope);
+        if (plan.assignments.length > 1 || custom || envelope.world === 'Any' || world !== jpxConfigWorld()) {
+            const content = div('jpx-general-assignments'), list = el('ul');
+            if (envelope.world === 'Any') {
+                const target = select(worlds.slice(0,2), world);
+                content.append(field(tr('applyWorld'), target));
+                target.addEventListener('change', () => {
+                    world = target.value;
+                    plan = library.planGeneralAssignments(world, entry.id);
+                    renderAssignments();
+                });
+            } else content.append(el('strong', worldLabel(world)));
+            function renderAssignments() {
+                list.replaceChildren(...plan.assignments.map(({mode,title}) => el('li', jpxConfigModeLabel(mode) + ' · ' + title)));
+            }
+            renderAssignments(); content.append(list);
+            if (custom) content.append(el('p', tr('customCode')));
+            if (!await confirmed(tr('generalApplyTitle'), tr('generalApplyAuto'), content)) return;
+        }
+        if (stale(entry)) throw jpxConfigError('libraryChanged');
+        library.applyGeneralAssignments(world, entry.id, plan);
+        if (world === jpxConfigWorld()) syncJpxSceneRuntime();
+        announceJpxConfigLibrary();
+        captureList(); showMine(); notify(tr('assigned'));
+    }
+    async function updateAssignedScene(entry, world, target, route) {
+        if (jpxConfigContainsCode(entry.envelope) && !await confirmed(tr('customCode'), tr('updateApply'))) return;
+        library.assignScene(world, target, entry.id, route.mode, entry.revision, route);
+        if (world === jpxConfigWorld()) syncJpxSceneRuntime();
+        signalJpxConfigWorld(world);
+        announceJpxConfigLibrary();
+        captureList(); showMine(); notify(tr('assigned'));
     }
     function chooseEditor(entry) {
         // A detached schema editor uses the same fields without touching live cfgStats.

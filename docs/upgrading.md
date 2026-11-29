@@ -16,7 +16,7 @@ The Simplified Chinese pack is named JPX-PLUS-ZhCN.user.js. The old ZhTrans file
 
 Export the settings and records you want to keep, then disable the old main script and its language pack. Install JPX-PLUS and, if needed, one matching language pack.
 
-Import and save battle configs under **Configs → My configs → Import**. To switch between imported General groups when you change equipment, click **Apply** on one General group and choose **Use by style** after reviewing the list. **Fix this group** uses that group across styles and scenes in this world, including after reload. Use **Battle strategies** to choose between multiple copies or assign scene-specific rules. A complete file stays one item and updates native settings. See [selection behavior](scene-strategies.md).
+Import and save battle configs under **Configs → My configs → Import**. To switch between imported General groups when you change equipment, choose **Use by style** on one General group. If several groups will be assigned, confirm the list. **More → Fix this group** uses that group across styles and scenes in this world, including after reload. Use **Battle strategies** to choose between multiple copies or assign scene-specific rules. A complete file stays one item and updates native settings. See [selection behavior](scene-strategies.md).
 
 Statistics and historical records retain their own import/export controls. The local library is separate from the native battle settings. Original JPX files remain supported; PLUS-specific options are not a promise of lossless export back to original JPX.
 
@@ -34,7 +34,9 @@ In **My configs → More → Link loadout**, choose a world, persona and equipme
 | Battle strategies → Assign | Save a scene snapshot; unassigned scenes inherit General |
 | Switch to auto | Exit fixed single-group mode without deleting saved rules |
 | Detach and delete | List and remove references, then delete the saved copy |
-| Apply / Update & apply | Write those rules to the selected world and use them; pause automatic battle actions if running |
+| Use by style | Assign General rules to their styles and resume automatic selection |
+| More → Fix this group | Use one General group for all styles and scenes in that world |
+| Update & apply | Use the saved revision for the current assignment or fixed selection |
 | Store → Save | Add a local copy without applying it |
 | Store → Update saved copy | Replace that local copy after your confirmation; apply it separately |
 | Shared → Update | Submit a revision to the same public listing |
@@ -55,7 +57,7 @@ In **My configs → More → Link loadout**, choose a world, persona and equipme
 
 先导出需要保留的配置与记录，再停用旧主脚本及其语言包，安装 JPX-PLUS 和一个所需语言包。
 
-在**配置管理 → 我的配置 → 导入**添加并保存战斗配置。要让已导入的通用规则跟着装备切换，在其中一组点**应用**，核对列表后选**按流派使用**。选**固定这组规则**会让本世界所有流派和场景都使用这一组，刷新后仍生效。可在**场景策略**中选择同流派的其他副本或分配场景专用规则。完整配置保留为一个条目并更新原生设置。详见[选择规则](scene-strategies.md#简体中文)。
+在**配置管理 → 我的配置 → 导入**添加并保存战斗配置。要让已导入的通用规则跟着装备切换，在其中一组点**按流派使用**。如果将一次分配多组规则，先核对列表再确认。选**更多 → 固定这组规则**会让本世界所有流派和场景都使用这一组，刷新后仍生效。可在**场景策略**中选择同流派的其他副本或分配场景专用规则。完整配置保留为一个条目并更新原生设置。详见[选择规则](scene-strategies.md#简体中文)。
 
 统计设置与历史记录仍使用各自的导入导出入口。本地配置库和原生战斗设置分别保存；支持导入原版 JPX 文件，但 PLUS 特有选项不保证降级到原版后完全保留。
 
@@ -67,6 +69,6 @@ In **My configs → More → Link loadout**, choose a world, persona and equipme
 
 在**我的配置 → 更多 → 绑定套装**选择世界、人格和装备套装。切换到已绑定组合后自动应用对应规则；同一配置可绑定多个组合，每个组合对应一份配置。绑定仅保存在本地，不进入原版 JPX 导出文件。由绑定启用的单组规则在换到未绑定套装后自动解除固定，恢复按场景选择。手动固定的规则会在未绑定套装上继续使用。如果升级后仍停在旧版固定的规则，点一次**恢复自动选择**即可。现有绑定会在下次换到对应套装时生效。修改已绑定副本后，下次切换时使用新版；后续更新加入自定义代码时需重新确认绑定。
 
-编辑页**保存**更新本地副本，**应用 / 更新并应用**才让规则生效；从商店保存或更新副本同样不会自动应用。**已分享 → 更新**修改同一投稿，审核期间保留已通过的旧版。撤下不删除他人的本地副本，移除记录也不会删除自己的规则或 GitHub 历史。
+编辑页**保存**更新本地副本。要让修改生效，在已分配或已应用的副本旁点**更新并应用**；从商店保存或更新副本同样不会自动应用。**已分享 → 更新**修改同一投稿，审核期间保留已通过的旧版。撤下不删除他人的本地副本，移除记录也不会删除自己的规则或 GitHub 历史。
 
 **场景策略 → 分配**保存该场景要用的规则，**恢复自动选择**退出固定规则。删除正在使用的副本时，先查看使用位置，再选择**清除关联并删除**。

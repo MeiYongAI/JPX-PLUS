@@ -179,7 +179,7 @@ for (const samePersona of [false, true]) test('issue 19: imported General rules 
         await (await chooser).setFiles({name:mode + '.json', mimeType:'application/json', buffer:Buffer.from(JSON.stringify(config))});
         await page.locator('.jpx-config-form').getByRole('button', {name:'Save',exact:true}).click();
     }
-    await page.locator('.jpx-config-row').filter({hasText:first.mode}).getByRole('button', {name:'Apply',exact:true}).click();
+    await page.locator('.jpx-config-row').filter({hasText:first.mode}).getByRole('button', {name:'Use by style',exact:true}).click();
     const choice = page.locator('.jpx-config-confirm');
     for (const {mode} of builds) assert.ok((await choice.textContent()).includes(mode), mode + ' is listed before use');
     await choice.getByRole('button', {name:'Use by style',exact:true}).click();
@@ -361,8 +361,14 @@ for (const fixed of [false, true]) test('manual two-handed application after los
     const id = await f.page.evaluate(fixed => __spellBattle.saveManualRules(fixed), fixed);
     await f.page.evaluate(() => __reload.open());
     await f.page.locator('#tab_configManager').click();
-    await f.page.locator('[data-config-id="' + id + '"]').getByRole('button',{name:'Apply',exact:true}).click();
-    await f.page.locator('.jpx-config-confirm').getByRole('button',{name:fixed?'Fix this group':'Apply',exact:true}).click();
+    const row = f.page.locator('[data-config-id="' + id + '"]');
+    if (fixed) {
+        await row.locator('.jpx-config-more').click();
+        await f.page.locator('.jpx-config-menu').getByRole('button',{name:'Fix this group',exact:true}).click();
+    } else {
+        await row.getByRole('button',{name:'Apply',exact:true}).click();
+        await f.page.locator('.jpx-config-confirm').getByRole('button',{name:'Apply',exact:true}).click();
+    }
     await f.page.evaluate(() => document.getElementById('settings-container').close());
     const result = await f.page.evaluate(() => __spellBattle.run());
     if (fixed) {

@@ -32,7 +32,7 @@ for (const isekai of [false, true]) for (const status of ['lobby', 'running', 'p
         const saved = await page.evaluate(() => __imports.library().entries.find(entry => entry.envelope.title === 'Import case'));
         assert.deepEqual(saved.envelope.config, normalized(value).config);
         assert.equal(saved.envelope.world, world);
-        assert.match(await page.locator('.jpx-config-manager .jpx-import-feedback').textContent(), /“Import case” is in My configs.*Choose Apply to use it/s);
+        assert.match(await page.locator('.jpx-config-manager .jpx-import-feedback').textContent(), /“Import case” is in My configs.*To activate it, choose Apply/s);
     });
 }
 

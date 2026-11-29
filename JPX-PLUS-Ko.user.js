@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         JPX-PLUS Korean Language Pack
 // @namespace    ijpx
-// @version      2026.11.29
+// @version      2026.11.29.1
 // @description  JPX-PLUS 한국어 언어 팩
 // @run-at       document-start
 // @match        *://*.hentaiverse.org/*
@@ -1222,7 +1222,7 @@
         "importReady": "이름과 월드를 확인한 뒤 저장을 눌러 주세요. 아직 저장하거나 적용하지 않았어요.",
         "importDraft": "“${name}”을 현재 설정으로 불러왔어요. 아직 저장하지 않았어요. 변경 내용을 확인한 뒤 저장을 눌러 주세요.",
         "importPaused": "자동 전투가 일시 정지되었어요.",
-        "importAdded": "“${name}”을 내 설정에 추가했어요. 적용을 누르면 사용할 수 있어요.",
+        "importAdded": "내 설정에 ‘${name}’ 설정을 추가했어요. 사용하려면 ‘${action}’ 버튼을 누르세요.",
         "importFailed": "가져오기를 완료하지 못했어요: “${name}”. ${reason}",
         "importReadError": "파일을 읽지 못했어요. 파일을 다시 선택하고 재시도해 주세요.",
         "importCancelled": "사용자 지정 코드를 허용하지 않아 가져오기를 취소했어요.",
@@ -1237,11 +1237,10 @@
         "executing": "현재 전략",
         "assignmentOlder": "저장한 변경 사항을 쓰려면 다시 지정해 주세요.",
         "fixedMode": "규칙 고정",
-        "generalApplyTitle": "공통 규칙 적용",
-        "generalApplyHint": "장비로 판별한 빌드에 따라 목록의 규칙을 사용해요. 선택한 규칙을 고정하면 이 월드의 모든 전투에서 해당 규칙을 사용해요.",
+        "generalApplyTitle": "공통 규칙 배정",
+        "generalApplyHint": "이 빌드가 감지되면 해당 공통 규칙을 사용해요.",
         "generalApplyAuto": "빌드별로 사용",
         "generalApplyFixed": "이 규칙으로 고정",
-        "generalApplyList": "빌드별 공통 규칙",
         "automaticMode": "전투별 자동 선택",
         "restoreAutomatic": "자동 선택으로 돌아가기",
         "detach": "연결 해제",

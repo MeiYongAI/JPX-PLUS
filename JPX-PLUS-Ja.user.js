@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         JPX-PLUS Japanese Language Pack
 // @namespace    ijpx
-// @version      2026.11.29
+// @version      2026.11.29.1
 // @description  JPX-PLUS 日本語言語パック
 // @run-at       document-start
 // @match        *://*.hentaiverse.org/*
@@ -1222,7 +1222,7 @@
         "importReady": "名前とワールドを確認して「保存」を押してください。まだ保存・適用されていません。",
         "importDraft": "「${name}」を現在の設定に読み込みました。まだ保存されていません。変更を確認して「保存」を押してください。",
         "importPaused": "自動戦闘を一時停止しました。",
-        "importAdded": "「${name}」をマイ設定に追加しました。「適用」を押すと使えます。",
+        "importAdded": "「${name}」をマイ設定に追加しました。「${action}」を押すと使えます。",
         "importFailed": "インポートは完了していません：「${name}」。${reason}",
         "importReadError": "ファイルを読み込めませんでした。選び直して再試行してください。",
         "importCancelled": "カスタムコードが許可されなかったため、インポートをキャンセルしました。",
@@ -1237,11 +1237,10 @@
         "executing": "現在の戦略",
         "assignmentOlder": "保存した変更を使うには、もう一度割り当ててください。",
         "fixedMode": "ルールを固定",
-        "generalApplyTitle": "共通ルールを適用",
-        "generalApplyHint": "装備から判定したスタイルに応じて一覧のルールを使います。選択中のルールを固定すると、このワールドのすべての戦闘でそのルールを使います。",
+        "generalApplyTitle": "共通ルールの割り当て",
+        "generalApplyHint": "このスタイルが検出されたときに使う共通ルールです。",
         "generalApplyAuto": "スタイル別に使う",
         "generalApplyFixed": "このルールに固定",
-        "generalApplyList": "スタイル別の共通ルール",
         "automaticMode": "戦闘別に自動選択",
         "restoreAutomatic": "自動選択に戻す",
         "detach": "連携を解除",

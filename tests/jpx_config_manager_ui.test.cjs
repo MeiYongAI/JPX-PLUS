@@ -108,6 +108,10 @@ const rowByTitle = (f, title) => manager(f).locator('.jpx-config-row').filter({ 
 const nativeSnapshot = f => f.page.evaluate(() => ({ runtime: __manager.config(), stored: __manager.native() }));
 const savedEntry = (f, id) => f.page.evaluate(id => __manager.library().entries.find(entry => entry.id === id), id);
 async function openNative(f) { await nativeRow(f).getByRole('button', { name: f.labels.edit, exact: true }).click(); await editor(f).waitFor(); }
+async function pinNative(f) {
+    await nativeRow(f).locator('.jpx-config-more').click();
+    await manager(f).locator('.jpx-config-menu').getByRole('button', { name: f.labels.generalApplyFixed, exact: true }).click();
+}
 async function toggleFirstRule(f) { await editor(f).locator('#jpx-rule-panel-rules .jpx-rule-state-toggle').first().click(); }
 async function footerAction(f, key) { await editor(f).locator('.jpx-config-editor-footer').getByRole('button', { name: f.labels[key], exact: true }).click(); }
 async function settle(page) { await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))); }
@@ -157,8 +161,7 @@ test('editing and undo stay detached; explicit application changes only the chos
     assert.deepEqual(await nativeSnapshot(f), original, 'save only updates the library');
     await nativeRow(f).getByRole('button', { name: f.labels.updateApply, exact: true }).waitFor();
     await f.page.evaluate(() => __manager.beginBattle());
-    await nativeRow(f).getByRole('button', { name: f.labels.updateApply, exact: true }).click();
-    await f.page.locator('.jpx-config-confirm').getByRole('button', { name: f.labels.generalApplyFixed, exact: true }).click();
+    await pinNative(f);
     await nativeRow(f).locator('.jpx-config-status').waitFor();
     assert.equal(await f.page.evaluate(() => __manager.running()), false, 'auto-battle stops before applying');
     const applied = await nativeSnapshot(f), expected = clone(original.runtime);
@@ -752,8 +755,7 @@ for (const mobile of [false, true]) test(`more menu toggles and dismisses withou
 
 test('menu rename preserves active rules and list state; blank, unchanged, cancelled and stale names do not overwrite', { timeout: 60000 }, async t => {
     const f = await fixture(t), id = 'native-Persistent-OneHanded_General';
-    await nativeRow(f).getByRole('button', { name: f.labels.apply, exact: true }).click();
-    await f.page.locator('.jpx-config-confirm').getByRole('button', { name: f.labels.generalApplyFixed, exact: true }).click();
+    await pinNative(f);
     const original = await nativeSnapshot(f), before = await savedEntry(f, id);
     const archive = () => f.page.evaluate(() => localStorage.getItem('jpx_configLibrary_v1'));
     const raw = await archive();
