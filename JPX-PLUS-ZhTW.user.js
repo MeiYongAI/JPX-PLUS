@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         JPX-PLUS Traditional Chinese (Taiwan) Language Pack
 // @namespace    ijpx
-// @version      2026.11.28
+// @version      2026.11.29
 // @description  JPX-PLUS 繁體中文（台灣）語言包；請只啟用一個 JPX-PLUS 語言包。
 // @run-at       document-start
 // @match        *://*.hentaiverse.org/*
@@ -1235,6 +1235,11 @@
         "assigned": "已分配",
         "executing": "目前策略",
         "assignmentOlder": "副本已更新，請重新分配到場景。",
+        "generalApplyTitle": "套用通用規則",
+        "generalApplyHint": "依流派使用時，換裝後會選用對應流派的規則。固定這組規則後，此世界的所有戰鬥都會使用目前選取的規則。",
+        "generalApplyAuto": "依流派使用",
+        "generalApplyFixed": "固定這組規則",
+        "generalApplyList": "各流派的通用規則",
         "fixedMode": "固定規則",
         "automaticMode": "依場景自動選擇",
         "restoreAutomatic": "恢復自動選擇",

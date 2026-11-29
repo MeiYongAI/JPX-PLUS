@@ -10,7 +10,7 @@ HentaiVerse용 JPX 확장 유저스크립트입니다. 여러 설정을 저장�
 
 **[JPX-PLUS 설치](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[미리보기](https://meiyongai.github.io/JPX-PLUS/?lang=en&page=configs)** · [변경 내역](CHANGELOG.md)
 
-**2026.11.28** 장비 세트 2에 연결된 단일 규칙 그룹을 사용하다가 연결된 규칙이 없는 지팡이 세트로 돌아오면, 현재 전투에 맞는 지팡이 규칙이 자동으로 선택됩니다. [전투 전략 설정](docs/scene-strategies.md) · [업데이트 안내](docs/upgrading.md).
+**2026.11.29** 여러 빌드의 일반 규칙을 가져온 뒤 **적용 → 빌드별로 사용**을 선택하세요. 페르소나나 장비 세트를 바꾸면 감지된 빌드에 맞는 규칙을 사용합니다. [전투 전략 설정](docs/scene-strategies.md) · [업데이트 안내](docs/upgrading.md).
 
 ## 설치
 
@@ -38,9 +38,9 @@ HentaiVerse용 JPX 확장 유저스크립트입니다. 여러 설정을 저장�
 <tr><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=en&amp;page=configs&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-configs-dark-en.png"><img src="docs/images/desktop-configs-en.png" width="100%" alt="내 설정"></picture></a></td><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=en&amp;page=rules&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-rules-dark-en.png"><img src="docs/images/desktop-rules-en.png" width="100%" alt="규칙 편집"></picture></a></td></tr>
 </table>
 
-- **적용**을 누르면 선택한 규칙을 바로 사용합니다. **사용 중**은 적용된 설정을, **현재 스타일**은 장비를 기준으로 판별한 빌드를 표시합니다. 전투 중 적용하면 자동 동작은 일시정지됩니다.
+- 공통 규칙을 적용할 때 **빌드별로 사용**을 선택하면 장비에 맞춰 규칙이 바뀝니다. 모든 빌드에서 같은 규칙을 쓰려면 **이 규칙으로 고정**을 선택하세요. **사용 중**은 적용된 설정을, **현재 스타일**은 장비를 기준으로 판별한 빌드를 표시합니다. 전투 중 적용하면 자동 동작은 일시정지됩니다.
 - 편집 화면의 **저장**은 저장된 사본만 갱신합니다. 수정한 규칙을 바로 사용하려면 **수정 후 적용**을 눌러 주세요.
-- **더 보기** 메뉴에서 설정을 특정 월드의 페르소나·장비 세트에 연결할 수 있습니다. 해당 조합으로 바꾸면 저장된 규칙이 적용됩니다. 설정 하나를 여러 세트에 연결할 수 있습니다. 세트 연결로 단일 그룹을 적용한 뒤 연결되지 않은 세트로 바꾸면 전투별 자동 선택으로 돌아갑니다. **적용**을 눌러 직접 고정한 그룹은 연결되지 않은 세트에서도 계속 사용합니다.
+- **더 보기** 메뉴에서 설정을 특정 월드의 페르소나·장비 세트에 연결할 수 있습니다. 해당 조합으로 바꾸면 저장된 규칙이 적용됩니다. 설정 하나를 여러 세트에 연결할 수 있습니다. 세트 연결로 단일 그룹을 적용한 뒤 연결되지 않은 세트로 바꾸면 전투별 자동 선택으로 돌아갑니다. 직접 고정한 그룹은 연결되지 않은 세트에서도 계속 사용합니다.
 - 설정의 규칙 그룹을 바탕으로 빌드, 월드, 전투 유형, 속성을 색상 태그로 표시합니다. 밝은 테마와 어두운 테마 모두에 맞춰 표시됩니다. 월드·빌드·전투·유형으로 필터링하거나 이름과 태그로 검색할 수 있습니다. 유형순, 수정일순, 이름순 정렬과 드래그를 통한 직접 정렬을 지원합니다.
 - **더 보기 → 삭제**에서 사용 중인 위치를 확인하고, **연결 해제 후 삭제**를 선택하면 연결과 저장된 설정을 삭제할 수 있습니다.
 - 원본 JPX 설정 파일도 가져올 수 있습니다. 내보낼 때는 **사용 중**, **전체 설정**, **규칙 선택** 중에서 고르면 됩니다. 전투별로 지정한 규칙은 PLUS 설정 라이브러리에 저장되며 원본 JPX 형식으로 내보낼 때는 포함되지 않습니다.

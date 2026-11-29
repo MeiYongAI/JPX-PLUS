@@ -27,6 +27,19 @@ function normalizeJpxBattleMode(mode) {
     return true;
 }
 
+function jpxRulesContainCode(mode) {
+    return Object.entries(mode || {}).some(([key, rules]) =>
+        (key === 'rules' || key === 'supports' || key === 'attacks' || key.startsWith('kb_')) &&
+        Array.isArray(rules) && rules.some(rule => rule.type === 'kamisamaniNattaHi'));
+}
+
+function jpxCanAssignGeneral(envelope) {
+    if (envelope.kind !== 'battle-mode' || !envelope.mode.endsWith('_General')) return false;
+    // Library envelopes have already been normalized to the ordered rules format.
+    return Object.entries(envelope.config[envelope.mode]).some(([key, rules]) =>
+        (key === 'rules' || key.startsWith('kb_')) && Array.isArray(rules) && rules.length);
+}
+
 function createJpxConfigLibrary({ storage, key, modes, battleVersion, statsVersion }) {
     const MAX_JSON = 8 * 1024 * 1024;
     const MAX_ENVELOPE = 2 * 1024 * 1024;
@@ -302,6 +315,53 @@ function createJpxConfigLibrary({ storage, key, modes, battleVersion, statsVersi
         }
         write(state); return clone(routes[target]);
     }
+    function generalAssignmentPlan(state, world, id) {
+        if (!['Persistent', 'Isekai'].includes(world)) fail('invalidConfig');
+        const selected = state.entries.find(entry => entry.id === id);
+        if (!selected) fail('notFound');
+        const eligible = ({envelope}) => [world, 'Any'].includes(envelope.world) && jpxCanAssignGeneral(envelope);
+        if (!eligible(selected)) fail('invalidConfig');
+
+        const routes = state.scenes?.[world] || {}, applied = state.applied[world] || {};
+        const occupied = new Set(Object.keys(routes));
+        const candidates = new Map();
+        for (const entry of state.entries) {
+            const {envelope} = entry;
+            // A duplicate of a native entry also carries its source tag but gets a new ID.
+            const native = entry.source?.type === 'native' && entry.id === 'native-' + envelope.world + '-' + envelope.mode;
+            const record = applied[entry.id];
+            if (record && (!native || record.mode)) for (const scope of record.scopes) occupied.add(scope);
+            if (native || !eligible(entry) || envelope.mode === selected.envelope.mode) continue;
+            // Ambiguous groups stay unassigned even if only one of them contains custom code.
+            candidates.set(envelope.mode, candidates.has(envelope.mode) ? null : entry);
+        }
+        const reference = ({id, revision, envelope}) => ({id, mode:envelope.mode, revision, title:envelope.title});
+        const assignments = [reference(selected)];
+        for (const mode of modeSet) {
+            const candidate = candidates.get(mode);
+            if (candidate && !occupied.has(mode) && !occupied.has('*') && !jpxRulesContainCode(candidate.envelope.config[mode]))
+                assignments.push(reference(candidate));
+        }
+        const route = routes[selected.envelope.mode], active = applied[state.active?.[world]];
+        return {assignments,
+            ...(Object.hasOwn(routes, selected.envelope.mode) ? {previousRoute:route && {id:route.id, mode:route.mode, revision:route.revision}} : {}),
+            previousSelection:active ? {id:active.id, revision:active.revision, loadout:active.loadout || null} : null};
+    }
+    function planGeneralAssignments(world, id) {
+        return copyValidated(generalAssignmentPlan(readValidatedState(), world, id));
+    }
+    function applyGeneralAssignments(world, id, expectedPlan) {
+        const state = readState(), plan = generalAssignmentPlan(state, world, id);
+        if (JSON.stringify(plan) !== JSON.stringify(expectedPlan)) fail('libraryChanged');
+        const routes = (state.scenes ||= {})[world] ||= {};
+        for (const {id, mode, revision} of plan.assignments) {
+            const entry = state.entries.find(entry => entry.id === id);
+            routes[mode] = {id, mode, revision, rules:copyValidated(entry.envelope.config[mode])};
+        }
+        if (state.active) delete state.active[world];
+        pruneActive(state);
+        write(state);
+    }
     function write(state) { putRaw(key, encode(state)); }
     function newId(state) {
         let id;
@@ -526,6 +586,7 @@ function createJpxConfigLibrary({ storage, key, modes, battleVersion, statsVersi
     return Object.freeze({
         list: () => copyValidated(readValidatedState().entries),
         get: id => copyValidated(readValidatedState().entries.find(entry => entry.id === id) || null),
-        save, rename, reorder, remove, migrate, backup, readState, hasBinding, needsLoadoutSync, readSelection, setApplied, clearApplied, setBinding, removeBinding, clearSelection, references, detach, readRuntime, assignScene
+        save, rename, reorder, remove, migrate, backup, readState, hasBinding, needsLoadoutSync, readSelection, setApplied, clearApplied, setBinding, removeBinding, clearSelection, references, detach, readRuntime, assignScene,
+        planGeneralAssignments, applyGeneralAssignments
     });
 }

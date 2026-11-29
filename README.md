@@ -10,7 +10,7 @@ An enhanced JPX userscript for HentaiVerse: manage multiple configs, edit battle
 
 **[Install JPX-PLUS](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[Interactive preview](https://meiyongai.github.io/JPX-PLUS/?lang=en&page=configs)** · [What's changed](CHANGELOG.md)
 
-**2026.11.28** When Set 2 activates a single set of rules through a loadout binding, switching back to an unbound staff set now restores automatic selection for the current battle. [Battle strategies](docs/scene-strategies.md) · [Upgrade guide](docs/upgrading.md).
+**2026.11.29** After importing General rules for different styles, choose **Apply → Use by style**. Changing persona or equipment set then uses the rules for the detected style. [Battle strategies](docs/scene-strategies.md) · [Upgrade guide](docs/upgrading.md).
 
 ## Install
 
@@ -38,9 +38,9 @@ Keep several setups for the same style, battle and world. **My configs** handles
 <tr><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=en&amp;page=configs&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-configs-dark-en.png"><img src="docs/images/desktop-configs-en.png" width="100%" alt="My configs"></picture></a></td><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=en&amp;page=rules&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-rules-dark-en.png"><img src="docs/images/desktop-rules-en.png" width="100%" alt="Rule editor"></picture></a></td></tr>
 </table>
 
-- **Apply** uses the selected rule set immediately. **In use** marks the applied copy; **Current style** separately marks the detected equipment style. Applying during battle pauses automatic actions.
+- When applying a General group, choose **Use by style** to switch rules with your equipment or **Fix this group** to use one group across styles. **In use** marks the applied copy; **Current style** separately marks the detected equipment style. Applying during battle pauses automatic actions.
 - **Save** in the editor updates your saved copy. Use **Update & apply** when you want the edited rules to take effect.
-- **More → Link loadout** links a config to a world's persona and equipment set. Switching to that combination applies its saved rules. One config can serve several sets. Switching from a linked single-group config to an unbound set restores automatic selection. A group chosen manually with **Apply** stays fixed on unbound sets.
+- **More → Link loadout** links a config to a world's persona and equipment set. Switching to that combination applies its saved rules. One config can serve several sets. Switching from a linked single-group config to an unbound set restores automatic selection. A manually fixed group also takes effect on unbound sets.
 - Colored tags identify styles, worlds, battle types and elements consistently in both themes. Tags come from the config's rule groups. Filter by world, style, battle or type; search by name and tags. Sort by type, update time, name, or drag configs into a manual order.
 - **More → Delete** lists a config's references. Confirm **Detach and delete** to remove the references and saved copy.
 - Import original JPX files. Export the rules **In use**, the **Full config**, or **Choose rules**. Scene assignments stay in the PLUS library and are not included in native JPX exports.

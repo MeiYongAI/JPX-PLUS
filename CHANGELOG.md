@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026.11.29
+
+- #19. Applying a single General group previously pinned its rules across equipment changes, even after JPX-PLUS detected the new style. Choose **Apply → Use by style** to review the saved General groups and assign them to their styles. **Fix this group** keeps one group active across styles and scenes.
+- Offline Chrome tests checked the spell cast in AR30 after switching from dual-wield mage to staff across personas, and from staff to dual-wield mage across sets on one persona.
+
+### 简体中文
+
+- #19。旧版手动应用一组通用规则后会固定该组。即使已经识别到新装备的流派，战斗仍使用之前的规则。现在选择**应用 → 按流派使用**可核对并分配各流派的通用规则。要在不同流派和场景都使用同一组，可选**固定这组规则**。
+- 离线 Chrome 回归检查了两种换装后 AR30 实际施放的法术，分别是跨人格从双持战法切到杖法，以及同人格换套从杖法切回双持战法。
+
 ## 2026.11.28
 
 - Switching from a set with a linked single strategy to an unlinked set now restores scene selection. A strategy pinned manually stays active on unlinked sets. If an older selection stays pinned after upgrading, choose **Switch to auto** once.

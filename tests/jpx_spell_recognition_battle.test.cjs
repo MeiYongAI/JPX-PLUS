@@ -145,6 +145,67 @@ async function sceneJourney(t, {isekai = false, bindNiten = false} = {}) {
     return {equip,fight};
 }
 
+for (const samePersona of [false, true]) test('issue 19: imported General rules follow an HVUT ' +
+    (samePersona ? 'set switch from Staff to DW' : 'persona switch from DW to Staff'), async t => {
+    const builds = [
+        {family:'DualWielding', mode:'DW_Mage_General', element:'holy', spell:'Smite'},
+        {family:'Staff', mode:'Staff_General', element:'wind', spell:'Gale'}
+    ];
+    const [first, second] = samePersona ? [...builds].reverse() : builds;
+    let gear = {...first, persona:'1', set:'1'};
+    const lobby = '<div id="hvut-top"><div><span>Build 1 [1]</span></div></div>';
+    const f = await fixture(browser, t, {
+        source:input, observedEquipment:false, pageOptions:{page:'lobby'},
+        transform(value, options) {
+            if (options.page === 'lobby') return '<!doctype html><div id="csp"><div id="navbar"></div>' + lobby + '</div>';
+            return markup(value, gear).replace('Initializing The Tower (Floor 1) (Round 1 / 100) ...',
+                'Initializing arena challenge #30 (Round 1 / 30) ...');
+        },
+        respond(url) {
+            if (url.searchParams.get('s') === 'Character') return markup('', {...gear, personaName:'Build ' + gear.persona,
+                page:url.searchParams.get('ss') === 'ch' ? 'character' : 'equipment'});
+        }
+    });
+    const {page} = f;
+    t.after(() => { assert.deepEqual(f.errors, []); assert.deepEqual(f.combatRequests, []); });
+    await page.waitForFunction(style => __spellBattle.info().detected === style, families[first.family][3]);
+    await page.evaluate(() => __reload.open());
+    await page.locator('#tab_configManager').click();
+    for (const {mode, element} of builds) {
+        const config = {battleVersion:20251216, [mode]:{jpxPlusExecution:{element},
+            rules:[{type:'target',priorityRule:'Top Down',conditions:[]},{type:'spellDamage',name:'T1',conditions:[]}]}};
+        const chooser = page.waitForEvent('filechooser');
+        await page.locator('.jpx-config-toolbar').getByRole('button', {name:'Import',exact:true}).click();
+        await (await chooser).setFiles({name:mode + '.json', mimeType:'application/json', buffer:Buffer.from(JSON.stringify(config))});
+        await page.locator('.jpx-config-form').getByRole('button', {name:'Save',exact:true}).click();
+    }
+    await page.locator('.jpx-config-row').filter({hasText:first.mode}).getByRole('button', {name:'Apply',exact:true}).click();
+    const choice = page.locator('.jpx-config-confirm');
+    for (const {mode} of builds) assert.ok((await choice.textContent()).includes(mode), mode + ' is listed before use');
+    await choice.getByRole('button', {name:'Use by style',exact:true}).click();
+    async function arena(build) {
+        await f.navigate({search:'?s=Battle&ss=ar'});
+        const result = await page.evaluate(() => __spellBattle.run());
+        const [scene, style, mode, fixed] = await page.evaluate(() => __spellBattle.selection());
+        assert.deepEqual({scene, style, mode, fixed, spell:result.clicks.at(-1)},
+            {scene:'Arena', style:families[build.family][3], mode:build.mode, fixed:'', spell:build.spell});
+    }
+    await arena(first);
+    await f.navigate({page:'lobby'});
+    await page.waitForFunction(style => __spellBattle.info().detected === style, families[first.family][3]);
+    gear = {...second, persona:samePersona ? '1' : '2', set:samePersona ? '2' : '1'};
+    // Replay the completion signal from the top-right HVUT switcher.
+    await page.evaluate(({persona, set}) => {
+        const label = document.querySelector('#hvut-top span');
+        label.textContent = '(E...)';
+        localStorage.setItem('hvut_persona', JSON.stringify({pset:persona, eset:set,
+            [persona]:{name:'Build ' + persona, [set]:{name:''}}}));
+        label.textContent = 'Build ' + persona + ' [' + set + ']';
+    }, gear);
+    await page.waitForFunction(style => __spellBattle.info().detected === style, families[second.family][3]);
+    await arena(second);
+});
+
 for (const bindNiten of [false, true]) test('Staff AR → Niten mage GF → Staff RE → Staff RB, set 2 bound: ' + bindNiten, async t => {
     const {equip,fight} = await sceneJourney(t, {bindNiten});
     await equip('1','Staff','wind');
@@ -301,7 +362,7 @@ for (const fixed of [false, true]) test('manual two-handed application after los
     await f.page.evaluate(() => __reload.open());
     await f.page.locator('#tab_configManager').click();
     await f.page.locator('[data-config-id="' + id + '"]').getByRole('button',{name:'Apply',exact:true}).click();
-    if (!fixed) await f.page.locator('.jpx-config-confirm').getByRole('button',{name:'Apply',exact:true}).click();
+    await f.page.locator('.jpx-config-confirm').getByRole('button',{name:fixed?'Fix this group':'Apply',exact:true}).click();
     await f.page.evaluate(() => document.getElementById('settings-container').close());
     const result = await f.page.evaluate(() => __spellBattle.run());
     if (fixed) {

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         JPX-PLUS Korean Language Pack
 // @namespace    ijpx
-// @version      2026.11.28
+// @version      2026.11.29
 // @description  JPX-PLUS 한국어 언어 팩
 // @run-at       document-start
 // @match        *://*.hentaiverse.org/*
@@ -1237,6 +1237,11 @@
         "executing": "현재 전략",
         "assignmentOlder": "저장한 변경 사항을 쓰려면 다시 지정해 주세요.",
         "fixedMode": "규칙 고정",
+        "generalApplyTitle": "공통 규칙 적용",
+        "generalApplyHint": "장비로 판별한 빌드에 따라 목록의 규칙을 사용해요. 선택한 규칙을 고정하면 이 월드의 모든 전투에서 해당 규칙을 사용해요.",
+        "generalApplyAuto": "빌드별로 사용",
+        "generalApplyFixed": "이 규칙으로 고정",
+        "generalApplyList": "빌드별 공통 규칙",
         "automaticMode": "전투별 자동 선택",
         "restoreAutomatic": "자동 선택으로 돌아가기",
         "detach": "연결 해제",

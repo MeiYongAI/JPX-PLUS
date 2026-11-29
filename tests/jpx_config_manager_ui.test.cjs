@@ -92,7 +92,7 @@ async function fixture(t, { mobile = false, language = 'en', dark = false } = {}
     if (dark) await page.evaluate(() => __manager.theme());
     await selectTab(page, 'configManager');
     await page.locator('.jpx-config-row').first().waitFor();
-    const labels = await page.evaluate(() => Object.fromEntries(['name','mine','store','new','import','apply','edit','inUse','updateApply','title','style','element','world','scenario','create','cancel','back','save','undo','redo','keepEditing','discard','applyScope'].map(key => [key, __manager.label(key)])));
+    const labels = await page.evaluate(() => Object.fromEntries(['name','mine','store','new','import','apply','edit','inUse','updateApply','title','style','element','world','scenario','create','cancel','back','save','undo','redo','keepEditing','discard','applyScope','generalApplyFixed'].map(key => [key, __manager.label(key)])));
     return { page, context, errors, requests, labels, mobile, language, dark };
 }
 
@@ -158,6 +158,7 @@ test('editing and undo stay detached; explicit application changes only the chos
     await nativeRow(f).getByRole('button', { name: f.labels.updateApply, exact: true }).waitFor();
     await f.page.evaluate(() => __manager.beginBattle());
     await nativeRow(f).getByRole('button', { name: f.labels.updateApply, exact: true }).click();
+    await f.page.locator('.jpx-config-confirm').getByRole('button', { name: f.labels.generalApplyFixed, exact: true }).click();
     await nativeRow(f).locator('.jpx-config-status').waitFor();
     assert.equal(await f.page.evaluate(() => __manager.running()), false, 'auto-battle stops before applying');
     const applied = await nativeSnapshot(f), expected = clone(original.runtime);
@@ -752,6 +753,7 @@ for (const mobile of [false, true]) test(`more menu toggles and dismisses withou
 test('menu rename preserves active rules and list state; blank, unchanged, cancelled and stale names do not overwrite', { timeout: 60000 }, async t => {
     const f = await fixture(t), id = 'native-Persistent-OneHanded_General';
     await nativeRow(f).getByRole('button', { name: f.labels.apply, exact: true }).click();
+    await f.page.locator('.jpx-config-confirm').getByRole('button', { name: f.labels.generalApplyFixed, exact: true }).click();
     const original = await nativeSnapshot(f), before = await savedEntry(f, id);
     const archive = () => f.page.evaluate(() => localStorage.getItem('jpx_configLibrary_v1'));
     const raw = await archive();

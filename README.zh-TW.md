@@ -10,7 +10,7 @@
 
 **[安裝 JPX-PLUS](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[互動預覽](https://meiyongai.github.io/JPX-PLUS/?lang=zh-CN&page=configs)** · [更新內容](CHANGELOG.md#简体中文)
 
-**2026.11.28** 如果 Set 2 透過套裝綁定啟用了單組規則，切回未綁定的杖裝後，腳本會自動套用目前戰場的杖法規則。[場景策略](docs/scene-strategies.md#简体中文) · [升級說明](docs/upgrading.md#简体中文)。
+**2026.11.29** 匯入不同流派的通用規則後，選擇**套用 → 依流派使用**。切換人格或裝備套裝後，腳本會依辨識到的流派選擇策略。 [場景策略](docs/scene-strategies.md#简体中文) · [升級說明](docs/upgrading.md#简体中文)。
 
 ## 安裝
 
@@ -38,9 +38,9 @@
 <tr><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=zh-CN&amp;page=configs&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-configs-dark.png"><img src="docs/images/desktop-configs.png" width="100%" alt="我的設定"></picture></a></td><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=zh-CN&amp;page=rules&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-rules-dark.png"><img src="docs/images/desktop-rules.png" width="100%" alt="規則編輯"></picture></a></td></tr>
 </table>
 
-- **套用**會立即使用所選規則。**使用中**標示已套用的設定，**目前流派**則另外標示依裝備辨識出的流派。在戰鬥中套用時，自動操作會暫停。
+- 套用一組通用規則時，選擇**依流派使用**可隨裝備切換策略，選擇**固定這組規則**可讓所有流派都使用這一組。**使用中**標示已套用的設定，**目前流派**則另外標示依裝備辨識出的流派。在戰鬥中套用時，自動操作會暫停。
 - 編輯頁的**儲存**只會更新已儲存的副本。要讓修改立即生效，請使用**更新並套用**。
-- 在**更多**選單綁定套裝，將設定連結至指定世界的人格與裝備套裝。切換到該組合時，便會套用其儲存的規則。同一份設定可綁定多套裝備。由套裝綁定啟用的單組規則，換成未綁定的套裝後會恢復依場景自動選擇。手動按**套用**固定的規則會在未綁定的套裝上繼續使用。
+- 在**更多**選單綁定套裝，將設定連結至指定世界的人格與裝備套裝。切換到該組合時，便會套用其儲存的規則。同一份設定可綁定多套裝備。由套裝綁定啟用的單組規則，換成未綁定的套裝後會恢復依場景自動選擇。手動固定的規則會在未綁定的套裝上繼續使用。
 - 彩色標籤依設定中的規則群組產生，用來區分流派、世界、戰鬥類型與屬性，淺色及深色主題都有對應配色。可依世界、流派、場景或類型篩選，也能用名稱與標籤搜尋。支援依類型、更新時間、名稱排序，或拖曳調整順序。
 - **更多 → 刪除**會先顯示哪些地方正在使用這份設定，選擇**清除關聯並刪除**後，清除關聯並刪除已儲存的副本。
 - 支援匯入原版 JPX 設定檔。匯出可選擇**目前使用**、**完整設定**或**自選規則**。場景分配保存在 PLUS 設定庫中，不包含於原版 JPX 匯出檔。

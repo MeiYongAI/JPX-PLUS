@@ -170,7 +170,8 @@ html[data-jpx-theme=dark] #settings-container .jpx-config-tag{--jpx-tag-bg:hsl(v
 #settings-container .jpx-config-confirm p{margin:0 0 16px}
 #settings-container .jpx-config-confirm .jpx-config-actions{justify-content:flex-end;flex-wrap:wrap}
 #settings-container .jpx-config-confirm label{display:flex;gap:12px;align-items:center;margin-bottom:16px}
-#settings-container .jpx-config-confirm:has(.jpx-config-bindings){max-height:100%;overflow:auto}
+#settings-container .jpx-config-confirm:has(.jpx-config-bindings,.jpx-general-assignments){max-height:100%;min-height:0;overflow:auto}
+#settings-container .jpx-general-assignments li{overflow-wrap:anywhere}
 #settings-container .jpx-config-binding-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
 #settings-container .jpx-config-binding-fields label{display:grid;gap:6px;margin:0;min-width:0}
 #settings-container .jpx-config-binding-fields label:first-child{grid-column:1/-1}

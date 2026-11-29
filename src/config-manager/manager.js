@@ -773,9 +773,10 @@ function renderJpxConfigManager(parent, hooks = {}) {
                 bound.title = tr('bind') + ': ' + label; info.append(bound);
             }
             const actions = div('jpx-config-actions');
-            if (!current || outdated || entry.envelope.kind === 'battle-mode' && !fixedMode && sceneSelection.id === entry.id) {
+            const general = jpxCanAssignGeneral(entry.envelope);
+            if (!current || outdated || general || entry.envelope.kind === 'battle-mode' && !fixedMode && sceneSelection.id === entry.id) {
                 const apply = button(tr(outdated ? 'updateApply' : 'apply'), () => applyEntry(entry), 'jpx-config-primary');
-                if (entry.envelope.kind === 'battle-mode') apply.title = tr('fixedHint');
+                if (entry.envelope.kind === 'battle-mode') apply.title = tr(general ? 'generalApplyHint' : 'fixedHint');
                 actions.append(apply);
             }
             actions.append(button(tr('edit'), () => { captureList(); chooseEditor(entry); }));
@@ -1050,14 +1051,46 @@ function renderJpxConfigManager(parent, hooks = {}) {
         if (envelope.kind === 'battle-mode' && !jpxConfigHasRules(envelope.config[envelope.mode])) throw jpxConfigError('invalidConfig');
         let world = stats ? 'Any' : envelope.world === 'Any' ? jpxConfigWorld() : envelope.world;
         const content = el('div');
+        let target;
         if (envelope.kind === 'battle') content.append(el('p', tr('applyAll')));
         if (!stats) {
-            const target = select(worlds.slice(0,2),world); content.append(field(tr('applyWorld'),target));
+            target = select(worlds.slice(0,2),world); content.append(field(tr('applyWorld'),target));
             target.addEventListener('change',()=>{world=target.value;});
         }
         const custom = jpxConfigContainsCode(envelope);
         if(custom) content.append(el('p',tr('customCode')));
-        if ((envelope.kind==='battle'||envelope.world==='Any'||world!==jpxConfigWorld()||custom) && !await confirmed(tr('applyScope'),tr('apply'),content)) return;
+        if (jpxCanAssignGeneral(envelope)) {
+            content.className = 'jpx-general-assignments';
+            const list = el('ul');
+            content.append(el('p', tr('generalApplyHint')), el('strong', tr('generalApplyList')), list);
+            let plan;
+            const updatePlan = () => {
+                const compatible = envelope.world === 'Any' || envelope.world === world;
+                plan = compatible ? library.planGeneralAssignments(world, entry.id) : null;
+                list.replaceChildren();
+                if (plan) {
+                    for (const {mode, title} of plan.assignments) {
+                        list.append(el('li', jpxConfigModeLabel(mode) + ' · ' + title));
+                    }
+                } else list.append(el('li', tr('worldMismatch')));
+                const auto = content.closest('[role="dialog"]')?.querySelector('.jpx-config-primary');
+                if (auto) auto.disabled = !plan;
+            };
+            updatePlan();
+            target.addEventListener('change', updatePlan);
+            const choice = await confirmAction(tr('generalApplyTitle'), [
+                ['cancel', tr('cancel')], ['fixed', tr('generalApplyFixed')], ['auto', tr('generalApplyAuto'), true]
+            ], content);
+            if (choice !== 'auto' && choice !== 'fixed') return;
+            if (choice === 'auto') {
+                if (stale(entry)) throw jpxConfigError('libraryChanged');
+                library.applyGeneralAssignments(world, entry.id, plan);
+                if (world === jpxConfigWorld()) syncJpxSceneRuntime();
+                announceJpxConfigLibrary();
+                captureList(); showMine(); notify(tr('assigned'));
+                return;
+            }
+        } else if ((envelope.kind==='battle'||envelope.world==='Any'||world!==jpxConfigWorld()||custom) && !await confirmed(tr('applyScope'),tr('apply'),content)) return;
         if (stale(entry)) { notify(tr('libraryChanged'), true); return; }
         const paused = commitJpxConfigEntry(entry, world, hooks.onApplied);
         captureList();showMine();notify(tr(paused?'applyPaused':'applied'));

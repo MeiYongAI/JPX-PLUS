@@ -10,7 +10,7 @@ HentaiVerse 向けの JPX 拡張ユーザースクリプトです。複数の設
 
 **[JPX-PLUS をインストール](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[プレビューを試す](https://meiyongai.github.io/JPX-PLUS/?lang=en&page=configs)** · [更新履歴](CHANGELOG.md)
 
-**2026.11.28** 装備セット 2 に紐付けたルールを使用中に、紐付けのない杖のセットに戻すと、戦闘の種類に応じて杖用のルールが自動で選ばれます。[戦闘ルールの割り当て](docs/scene-strategies.md) · [更新ガイド](docs/upgrading.md)。
+**2026.11.29** 複数のスタイルの汎用ルールをインポートしたら、**適用 → スタイル別に使う**を選んでください。ペルソナや装備セットを切り替えると、検出したスタイルのルールを使用します。 [戦闘ルールの割り当て](docs/scene-strategies.md) · [更新ガイド](docs/upgrading.md)。
 
 ## インストール
 
@@ -38,9 +38,9 @@ HentaiVerse 向けの JPX 拡張ユーザースクリプトです。複数の設
 <tr><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=en&amp;page=configs&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-configs-dark-en.png"><img src="docs/images/desktop-configs-en.png" width="100%" alt="マイ設定"></picture></a></td><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=en&amp;page=rules&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-rules-dark-en.png"><img src="docs/images/desktop-rules-en.png" width="100%" alt="ルール編集"></picture></a></td></tr>
 </table>
 
-- **適用**を押すと、選んだルールがすぐに使われます。**使用中**は適用済みの設定、**現在のスタイル**は装備から判定したスタイルを示します。戦闘中に適用すると、自動操作は一時停止します。
+- 共通ルールの適用時に**スタイル別に使う**を選ぶと、装備に応じてルールが切り替わります。すべてのスタイルで同じルールを使うには、**このルールに固定**を選びます。**使用中**は適用済みの設定、**現在のスタイル**は装備から判定したスタイルを示します。戦闘中に適用すると、自動操作は一時停止します。
 - 編集画面の**保存**は、保存済みの設定を更新するだけです。変更をすぐに使うには、**更新して適用**を選んでください。
-- **その他**メニューから、設定を特定のワールド・ペルソナ・装備セットに連携できます。その組み合わせに切り替えると、保存したルールが適用されます。1つの設定を複数のセットに連携できます。セットとの連携で単一グループが適用された場合、未連携のセットに替えるとシーン別の自動選択に戻ります。手動で**適用**したグループは未連携のセットでも引き続き使われます。
+- **その他**メニューから、設定を特定のワールド・ペルソナ・装備セットに連携できます。その組み合わせに切り替えると、保存したルールが適用されます。1つの設定を複数のセットに連携できます。セットとの連携で単一グループが適用された場合、未連携のセットに替えるとシーン別の自動選択に戻ります。手動で固定したグループは未連携のセットでも引き続き使われます。
 - 設定内のルールグループから、スタイル・ワールド・戦闘タイプ・属性の色付きタグを表示します。ライト・ダーク両テーマに対応。ワールド、スタイル、戦闘、タイプで絞り込めるほか、名前やタグでも検索できます。タイプ順、更新順、名前順、ドラッグでの手動並べ替えに対応しています。
 - **その他 → 削除**で使用先を確認し、**連携を解除して削除**を選ぶと連携と保存済みの設定を削除できます。
 - 元の JPX の設定ファイルも読み込めます。書き出しは**使用中**・**設定一式**・**ルールを選ぶ**の3通り。戦闘ごとの割り当ては PLUS の設定ライブラリに保存され、元の JPX 形式の書き出しには含まれません。

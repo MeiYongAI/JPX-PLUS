@@ -16,7 +16,7 @@ The Simplified Chinese pack is named JPX-PLUS-ZhCN.user.js. The old ZhTrans file
 
 Export the settings and records you want to keep, then disable the old main script and its language pack. Install JPX-PLUS and, if needed, one matching language pack.
 
-Import battle configs under **Configs → My configs → Import**. Imported rules are saved first. **Battle strategies** assigns saved rules by world, style and scene, with General inheritance. **Apply** on one mode fixes that ruleset across scenes and reloads; **Switch to auto** exits fixed mode. A complete file stays one item and updates native settings; explicit scene assignments remain in place. See [selection behavior](scene-strategies.md).
+Import and save battle configs under **Configs → My configs → Import**. To switch between imported General groups when you change equipment, click **Apply** on one General group and choose **Use by style** after reviewing the list. **Fix this group** uses that group across styles and scenes in this world, including after reload. Use **Battle strategies** to choose between multiple copies or assign scene-specific rules. A complete file stays one item and updates native settings. See [selection behavior](scene-strategies.md).
 
 Statistics and historical records retain their own import/export controls. The local library is separate from the native battle settings. Original JPX files remain supported; PLUS-specific options are not a promise of lossless export back to original JPX.
 
@@ -26,7 +26,7 @@ The standalone script is no longer distributed. Use **Configs → My configs / S
 
 ## Save, apply and update
 
-In **My configs → More → Link loadout**, choose a world, persona and equipment set. A confirmed switch applies the matching saved config. Bindings stay local and are not included in native JPX exports. One config can bind to several combinations; each combination selects one config. Switching from a linked single-group config to an unbound set restores automatic selection. A group you fixed manually with **Apply** stays selected on unbound sets. If a group fixed by an older version is still selected after switching back, choose **Switch to auto** once. Existing bindings can then take effect on the next matching switch. Editing a bound copy affects the next matching switch; code added by a later update requires binding confirmation again.
+In **My configs → More → Link loadout**, choose a world, persona and equipment set. A confirmed switch applies the matching saved config. Bindings stay local and are not included in native JPX exports. One config can bind to several combinations; each combination selects one config. Switching from a linked single-group config to an unbound set restores automatic selection. A manually fixed group stays selected on unbound sets. If a group fixed by an older version is still selected after switching back, choose **Switch to auto** once. Existing bindings can then take effect on the next matching switch. Editing a bound copy affects the next matching switch; code added by a later update requires binding confirmation again.
 
 | Action | Result |
 | --- | --- |
@@ -55,7 +55,7 @@ In **My configs → More → Link loadout**, choose a world, persona and equipme
 
 先导出需要保留的配置与记录，再停用旧主脚本及其语言包，安装 JPX-PLUS 和一个所需语言包。
 
-在**配置管理 → 我的配置 → 导入**添加战斗配置，导入后先保存为副本。**场景策略**按世界、流派、场景分配规则，未单独分配时使用通用规则。单组**应用**会跨场景固定使用，刷新后仍保留；点击**恢复自动选择**退出。完整配置保留为一个条目并更新原生设置，独立的场景分配仍然保留。详见[选择规则](scene-strategies.md#简体中文)。
+在**配置管理 → 我的配置 → 导入**添加并保存战斗配置。要让已导入的通用规则跟着装备切换，在其中一组点**应用**，核对列表后选**按流派使用**。选**固定这组规则**会让本世界所有流派和场景都使用这一组，刷新后仍生效。可在**场景策略**中选择同流派的其他副本或分配场景专用规则。完整配置保留为一个条目并更新原生设置。详见[选择规则](scene-strategies.md#简体中文)。
 
 统计设置与历史记录仍使用各自的导入导出入口。本地配置库和原生战斗设置分别保存；支持导入原版 JPX 文件，但 PLUS 特有选项不保证降级到原版后完全保留。
 
@@ -65,7 +65,7 @@ In **My configs → More → Link loadout**, choose a world, persona and equipme
 
 ### 保存、应用与更新
 
-在**我的配置 → 更多 → 绑定套装**选择世界、人格和装备套装。切换到已绑定组合后自动应用对应规则；同一配置可绑定多个组合，每个组合对应一份配置。绑定仅保存在本地，不进入原版 JPX 导出文件。由绑定启用的单组规则在换到未绑定套装后自动解除固定，恢复按场景选择。手动点**应用**固定的规则会在未绑定套装上继续使用。如果升级后仍停在旧版固定的规则，点一次**恢复自动选择**即可。现有绑定会在下次换到对应套装时生效。修改已绑定副本后，下次切换时使用新版；后续更新加入自定义代码时需重新确认绑定。
+在**我的配置 → 更多 → 绑定套装**选择世界、人格和装备套装。切换到已绑定组合后自动应用对应规则；同一配置可绑定多个组合，每个组合对应一份配置。绑定仅保存在本地，不进入原版 JPX 导出文件。由绑定启用的单组规则在换到未绑定套装后自动解除固定，恢复按场景选择。手动固定的规则会在未绑定套装上继续使用。如果升级后仍停在旧版固定的规则，点一次**恢复自动选择**即可。现有绑定会在下次换到对应套装时生效。修改已绑定副本后，下次切换时使用新版；后续更新加入自定义代码时需重新确认绑定。
 
 编辑页**保存**更新本地副本，**应用 / 更新并应用**才让规则生效；从商店保存或更新副本同样不会自动应用。**已分享 → 更新**修改同一投稿，审核期间保留已通过的旧版。撤下不删除他人的本地副本，移除记录也不会删除自己的规则或 GitHub 历史。
 

@@ -22,6 +22,82 @@ const isCode = code => error => error.code === code;
 const snapshot = (entry, extra = {}) => ({ id: entry.id, revision: entry.revision,
     scopes: [entry.envelope.mode], config: entry.envelope.config, ...extra });
 
+function single(mode, rules = {rules:[{type:'normalAttack'}]}, world = 'Persistent') {
+    return envelope({mode, world, config:{battleVersion:20251216, [mode]:rules}});
+}
+
+test('General preview is read-only; confirmation snapshots rules and releases only the selected world', () => {
+    const {library, values} = setup(), world = 'Persistent';
+    const first = library.save(single('OneHanded_General', undefined, 'Any'));
+    library.save(single('OneHanded_General')); // The explicit choice wins for its own style.
+    const second = library.save(single('TwoHanded_General', {rules:[], kb_Q:[{type:'normalAttack'}]}));
+    library.save(single('TwoHanded_General', undefined, 'Isekai'));
+    library.migrate([{id:'native-Persistent-TwoHanded_General', source:{type:'native'}, envelope:second.envelope}],
+        'native-configs-v1:Persistent', {applied:[{id:'native-Persistent-TwoHanded_General', world, scopes:['TwoHanded_General']}]});
+    for (const targetWorld of [world, 'Isekai'])
+        library.setApplied(targetWorld, snapshot(first, {mode:first.envelope.mode}), {activate:true});
+    const scene = library.assignScene(world, 'TwoHanded_Arena', second.id, second.envelope.mode, second.revision);
+    const raw = values.get('library'), plan = library.planGeneralAssignments(world, first.id);
+    assert.deepEqual(plan.assignments.map(({id, mode, revision}) => [id,mode,revision]),
+        [[first.id,first.envelope.mode,1], [second.id,second.envelope.mode,1]]);
+    assert.equal(values.get('library'), raw);
+    library.applyGeneralAssignments(world, first.id, plan);
+    const runtime = library.readRuntime(world);
+    assert.equal(runtime.selection, null);
+    assert.equal(library.readSelection('Isekai').id, first.id);
+    assert.deepEqual(runtime.scenes.TwoHanded_Arena, scene);
+    assert.deepEqual(runtime.scenes.TwoHanded_General.rules, second.envelope.config.TwoHanded_General);
+    library.save(single('TwoHanded_General'), {id:second.id});
+    assert.deepEqual(library.readRuntime(world).scenes.TwoHanded_General, runtime.scenes.TwoHanded_General);
+});
+
+test('General preview respects ambiguous, custom, native, cleared and already-applied choices', () => {
+    const {library} = setup(), world = 'Persistent';
+    const first = library.save(single('OneHanded_General'));
+    const codes = {rules:[], kb_Q:[{type:'kamisamaniNattaHi', code:'void 0'}]};
+    const custom = library.save(single('TwoHanded_General', codes));
+    const ids = () => library.planGeneralAssignments(world, first.id).assignments.map(item => item.id);
+    assert.deepEqual(ids(), [first.id]);
+    assert.equal(library.planGeneralAssignments(world, custom.id).assignments[0].id, custom.id);
+    const candidate = library.save(single('TwoHanded_General'));
+    assert.deepEqual(ids(), [first.id], 'a safe and a custom-code candidate are still ambiguous');
+    library.remove(custom.id);
+    assert.deepEqual(ids(), [first.id, candidate.id]);
+    library.setApplied(world, snapshot(candidate));
+    assert.deepEqual(ids(), [first.id]);
+    library.clearApplied(world, candidate.id);
+    library.assignScene(world, 'TwoHanded_General', null);
+    assert.deepEqual(ids(), [first.id]);
+    library.migrate([{id:'native-Persistent-1H_Mage_General', source:{type:'native'}, envelope:single('1H_Mage_General')}], 'native');
+    assert.deepEqual(ids(), [first.id]);
+});
+
+test('General confirmation detects changes to candidates, destination and active selection and writes atomically', () => {
+    const {library, values, denyWrites} = setup(), world = 'Persistent';
+    const first = library.save(single('OneHanded_General'));
+    const second = library.save(single('TwoHanded_General'));
+    const other = library.save(single('OneHanded_General'));
+    const plan = () => library.planGeneralAssignments(world, first.id);
+    const confirm = preview => library.applyGeneralAssignments(world, first.id, preview);
+    for (const change of [
+        () => library.save(single('TwoHanded_General'), {id:second.id}),
+        () => library.assignScene(world, 'OneHanded_General', other.id, other.envelope.mode, other.revision),
+        () => library.setApplied(world, snapshot(other, {mode:other.envelope.mode}), {activate:true}),
+        () => library.save(single('TwoHanded_General'))
+    ]) {
+        const preview = plan();
+        change();
+        const before = values.get('library');
+        assert.throws(() => confirm(preview), isCode('libraryChanged'));
+        assert.equal(values.get('library'), before);
+    }
+    const preview = plan(), before = values.get('library');
+    denyWrites();
+    assert.throws(() => confirm(preview), isCode('storageError'));
+    assert.equal(values.get('library'), before);
+    assert.equal(library.readSelection(world).id, other.id);
+});
+
 test('automatic selection keeps applied rules, and detach removes all references atomically', () => {
     const {library,values}=setup(), entry=library.save(envelope()), slot={world:'Persistent',personaId:'1',setId:'1'};
     library.setApplied('Persistent',snapshot(entry,{mode:entry.envelope.mode}),{activate:true});
