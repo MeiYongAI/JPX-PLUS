@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name       Hentaiverse 汉化
 // @namespace    http://tampermonkey.net/
-// @version     2026.11.20.3
+// @version     2026.12.05.1
 // @description   HentaiVerse 简体中文汉化与装备词缀染色，由 MeiYongAI 基于 mbbdzz 原版维护增强。
 // @author    mbbdzz (original author), MeiYongAI (maintenance and enhancements)
 // @icon      https://hentaiverse.org/y/favicon.png
@@ -3880,7 +3880,7 @@
                 ' of Dampening' : ' 抑制(打减伤+)',
                 ' of Stoneskin' : ' 石肤(斩减伤+)',
                 ' of Deflection' : ' 偏转(刺减伤+)',
-                ' of the Shadowdancer': { replace: ' 影武者(闪避攻暴+)', style: 'background: #708090; color: #f0f8ff; padding: 0 1px;' },
+                ' of the Shadowdancer': { replace: ' 影武者(闪避攻暴+)', style: 'background: #00897b; color: #ffffff; padding: 0 1px;' },
                 ' of the Arcanist': { replace: ' 秘法(智力智慧魔命+)', style: 'background: #9370db; color: #fff; padding: 0 1px;' },
                 ' of the Fleet' : ' 迅捷(闪避+)',
                 ' of Negation' : ' 否定(抵抗+)',
