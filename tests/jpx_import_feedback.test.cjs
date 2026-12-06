@@ -76,7 +76,7 @@ test('file-read errors have a specific reason and the next successful selection 
 
 test('saved library import remains visibly unapplied and Apply replaces that status', async t => {
     const {page}=await fixture(browser,t,{status:'running'});
-    await choose(page,envelope()); await save(page); await page.waitForTimeout(4200);
+    await choose(page,envelope('Import case','Persistent','TwoHanded_General')); await save(page); await page.waitForTimeout(4200);
     assert.match(await libraryNotice(page).textContent(),/To activate it, choose Apply/);
     assert.equal(await page.evaluate(()=>__imports.snapshot().active),true);
     await row(page,'Import case').getByRole('button',{name:'Apply',exact:true}).click();

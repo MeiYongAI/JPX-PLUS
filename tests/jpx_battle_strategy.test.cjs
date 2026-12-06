@@ -73,7 +73,7 @@ function instrument() {
             isActiveBattle = true; monstersObj = { activeMonsters: [] }; goNext();
             await panel.onclick();
         },
-        labels: () => Object.fromEntries(['apply', 'edit', 'save', 'updateApply', 'undo', 'redo'].map(key => [key, t('cM.' + key)]))
+        labels: () => Object.fromEntries(['apply', 'edit', 'save', 'updateApply', 'undo', 'redo', 'generalApplyFixed'].map(key => [key, t('cM.' + key)]))
     };
 }
 let browser;
@@ -92,6 +92,12 @@ const row = (page, id) => page.locator('.jpx-config-row[data-config-id="' + id +
 async function settings(page) { await page.evaluate(() => __strategy.open()); await page.locator('#tab_configManager').click(); }
 async function add(page, mode, data) { return page.evaluate(({ mode, data }) => __strategy.add(mode, data), { mode, data }); }
 async function apply(page, entry, label) { await row(page, entry.id).getByRole('button', { name: label, exact: true }).click(); }
+async function pin(page, entry, labels) {
+    await row(page, entry.id).locator('.jpx-config-more').click();
+    const menu = page.locator('.jpx-config-menu:popover-open');
+    await menu.waitFor();
+    await menu.getByRole('button', { name: labels.generalApplyFixed, exact: true }).click();
+}
 async function close(page) { await page.evaluate(() => document.getElementById('settings-container').close()); await page.locator('#settings-container').waitFor({ state: 'detached' }); }
 async function settle(page) { await page.waitForTimeout(280); }
 
@@ -109,13 +115,13 @@ test('assigned scene rules drive battle actions and manual keys without changing
     assert.deepEqual((await state(page)).targets,['mkey_0','mkey_0']);
 });
 
-test('applying a strategy in a running battle pauses and resumes with the new target exactly once', async t => {
+test('pinning a strategy in a running battle pauses and resumes with the new target exactly once', async t => {
     const { page, labels } = await fixture(t);
     await page.evaluate(() => __strategy.toggle()); await settle(page);
     assert.deepEqual((await state(page)).targets, ['mkey_1']);
     await settings(page);
     const entry = await add(page, 'OneHanded_Item', rules('New mode', true));
-    await apply(page, entry, labels.apply);
+    await pin(page, entry, labels);
     assert.equal((await state(page)).active, false);
     assert.equal((await state(page)).mode, 'OneHanded_Item');
     await page.evaluate(() => __strategy.append()); await settle(page);
@@ -126,11 +132,11 @@ test('applying a strategy in a running battle pauses and resumes with the new ta
     assert.equal((await state(page)).decisions, 2);
 });
 
-test('battle draft editing and saving do not affect execution until Update & apply', async t => {
+test('battle draft editing stays detached until Save, which immediately updates and pauses execution', async t => {
     const { page, labels } = await fixture(t);
     await settings(page);
     const entry = await add(page, 'OneHanded_Item', rules('Before', true));
-    await apply(page, entry, labels.apply);
+    await pin(page, entry, labels);
     await page.evaluate(() => __strategy.toggle()); await settle(page);
     const before = await state(page);
     await row(page, entry.id).getByRole('button', { name: labels.edit, exact: true }).click();
@@ -142,12 +148,12 @@ test('battle draft editing and saving do not affect execution until Update & app
     const footer = editor.locator('.jpx-config-editor-footer');
     await footer.getByRole('button', { name: labels.undo, exact: true }).click();
     await footer.getByRole('button', { name: labels.redo, exact: true }).click();
-    await footer.getByRole('button', { name: labels.save, exact: true }).click();
     assert.deepEqual((await state(page)).config, before.config);
     await page.evaluate(() => __strategy.append()); await settle(page);
     assert.equal((await state(page)).targets.length, before.targets.length + 1);
-    await apply(page, entry, labels.updateApply);
+    await footer.getByRole('button', { name: labels.save, exact: true }).click();
     assert.equal((await state(page)).active, false);
+    assert.equal(await row(page, entry.id).getByRole('button', { name: labels.updateApply, exact: true }).count(), 0);
     await close(page);
     await page.locator('#ctrl-widget .jpx-widget-info').click(); await settle(page);
     assert.equal((await state(page)).ready, 'Stop: Edited during combat');
@@ -160,7 +166,7 @@ test('strategy application clears AJAX hover recovery and preserves its pause', 
     assert.equal((await state(page)).pendingHover, true);
     await settings(page);
     const entry = await add(page, 'OneHanded_Item', rules('Paused after apply', true));
-    await apply(page, entry, labels.apply);
+    await pin(page, entry, labels);
     assert.equal((await state(page)).pendingHover, false);
     await close(page);
     const box = await page.locator('#ctrl-widget .jpx-widget-info').boundingBox();
@@ -199,7 +205,7 @@ test('another tab applies a strategy to the live battle and resume uses its exac
     t.after(() => assert.deepEqual(external.errors, []));
     await settings(external.page);
     const entry = await add(external.page, 'OneHanded_Item', rules('External update', true));
-    await apply(external.page, entry, labels.apply);
+    await pin(external.page, entry, labels);
     await page.waitForFunction(() => __strategy.state().mode === 'OneHanded_Item' && !__strategy.state().active);
     await page.evaluate(() => __strategy.append()); await settle(page);
     assert.deepEqual((await state(page)).targets, ['mkey_1']);
@@ -230,11 +236,11 @@ test('manual pause then immediate resume cannot replay the previous pending deci
     assert.equal((await state(page)).decisions, 1);
 });
 
-test('editing target priority in battle applies without waiting for another log update', async t => {
+test('editing target priority in battle applies on Save without waiting for another log update', async t => {
     const { page, labels } = await fixture(t);
     await settings(page);
     const entry = await add(page, 'OneHanded_Item', rules('Priority edit'));
-    await apply(page, entry, labels.apply);
+    await pin(page, entry, labels);
     await page.evaluate(() => __strategy.toggle()); await settle(page);
     assert.deepEqual((await state(page)).targets, ['mkey_1']);
     await row(page, entry.id).getByRole('button', { name: labels.edit, exact: true }).click();
@@ -243,23 +249,23 @@ test('editing target priority in battle applies without waiting for another log 
     const target = editor.locator('#jpx-rule-panel-rules .jpx-rule-item').nth(1);
     await target.locator(':scope > summary').click();
     await target.locator('[data-field-key=priorityRule] select').selectOption('Bottom Up');
-    await editor.locator('.jpx-config-editor-footer').getByRole('button', { name: labels.save, exact: true }).click();
     assert.equal((await state(page)).config.rules[1].priorityRule, 'Top Down');
-    await apply(page, entry, labels.updateApply);
+    await editor.locator('.jpx-config-editor-footer').getByRole('button', { name: labels.save, exact: true }).click();
+    assert.equal(await row(page, entry.id).getByRole('button', { name: labels.updateApply, exact: true }).count(), 0);
     await close(page);
     await page.locator('#ctrl-widget .jpx-widget-info').click(); await settle(page);
     assert.deepEqual((await state(page)).targets, ['mkey_1', 'mkey_0']);
     assert.equal((await state(page)).processed, 0, 'no battle update was needed for the new priority');
 });
 
-test('edited stop conditions use current battle state after apply, including undo and redo', async t => {
+test('edited stop conditions use current battle state after Save, including undo and redo', async t => {
     const { page, labels } = await fixture(t);
     await settings(page);
     const data = rules('HP threshold');
     data.supports[0].disabled = false;
     data.supports[0].conditions = [{ key: 'pHP', value: [0, 0.2] }];
     const entry = await add(page, 'OneHanded_Item', data);
-    await apply(page, entry, labels.apply);
+    await pin(page, entry, labels);
     await page.evaluate(() => __strategy.toggle()); await settle(page);
     assert.deepEqual((await state(page)).targets, ['mkey_1']);
     await row(page, entry.id).getByRole('button', { name: labels.edit, exact: true }).click();
@@ -272,9 +278,9 @@ test('edited stop conditions use current battle state after apply, including und
     const footer = editor.locator('.jpx-config-editor-footer');
     await footer.getByRole('button', { name: labels.undo, exact: true }).click();
     await footer.getByRole('button', { name: labels.redo, exact: true }).click();
-    await footer.getByRole('button', { name: labels.save, exact: true }).click();
     assert.deepEqual((await state(page)).config.rules[0].conditions[0].value, [0, 0.2]);
-    await apply(page, entry, labels.updateApply);
+    await footer.getByRole('button', { name: labels.save, exact: true }).click();
+    assert.equal(await row(page, entry.id).getByRole('button', { name: labels.updateApply, exact: true }).count(), 0);
     await close(page);
     await page.locator('#ctrl-widget .jpx-widget-info').click(); await settle(page);
     assert.equal((await state(page)).ready, 'Stop: HP threshold');

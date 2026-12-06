@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026.12.06
+
+- Editing and saving an active, native-matching, or scene-assigned strategy now updates and applies it immediately without requiring a separate **Update & apply** step.
+- **Apply** and **Update & apply** on single-group scene strategies in automatic mode now assign or update that scene while staying in automatic selection, instead of switching to fixed rules. Use **More → Fix this group** to pin one strategy across all styles and scenes.
+
+### 简体中文
+
+- 修改并保存正在使用或已分配到场景的策略时，会立即自动更新并应用改动，不再需要在外面手动点击**更新并应用**。
+- 在自动模式下对单组场景策略点击**应用**或**更新并应用**时，会保持自动选择，不再切换到固定规则、也不再需要手动切换回自动选择。如需全局固定单组规则，请点**更多 → 固定这组规则**。
+
 ## 2026.11.29.1
 
 - **Battle strategies** now lists equipment sets under each persona in the selected world. Expand a persona to see which config each set uses, then click a set to edit its link below the list. The style selector below lets you edit the scene rules shared by sets of that style.

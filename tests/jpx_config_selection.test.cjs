@@ -35,6 +35,10 @@ function expose() {
             const entry = getJpxConfigLibrary().save(envelope);
             window.dispatchEvent(new Event('jpx:config-library')); return entry;
         },
+        update(envelope, id) {
+            const entry = getJpxConfigLibrary().save(envelope, { id });
+            window.dispatchEvent(new Event('jpx:config-library')); return entry;
+        },
         oldPlaceholders(entries, missingModes) {
             const stored = JSON.parse(localStorage.getItem(prefix + 'cfgBattle' + isekaiSuffix));
             for (const mode of missingModes) delete stored[mode];
@@ -123,10 +127,12 @@ async function editFirstRule(page, entry, labels) {
 }
 async function chooseMore(page, entry, label) {
     await row(page, entry.id).locator('.jpx-config-more').click();
-    await page.locator('.jpx-config-menu').getByRole('button', {name:label, exact:true}).click();
+    const menu = page.locator('.jpx-config-menu:popover-open');
+    await menu.waitFor();
+    await menu.getByRole('button', {name:label, exact:true}).click();
 }
 async function apply(page, entry, labels, confirm = false) {
-    if (entry.envelope.kind === 'battle-mode' && entry.envelope.mode.endsWith('_General')) {
+    if (entry.envelope.kind === 'battle-mode') {
         await chooseMore(page, entry, labels.generalApplyFixed);
     } else await row(page, entry.id).getByRole('button', { name: labels.apply, exact: true }).click();
     if (confirm) await page.locator('.jpx-config-confirm').getByRole('button', { name: labels.apply, exact: true }).click();
@@ -196,7 +202,7 @@ test('fixed rules return to automatic selection and referenced configs can be de
     assertClean(f);
 });
 
-test('Apply and Update & apply keep fixed mode when a General is selected after reload', async t => {
+test('Apply and Save keep fixed mode when a General is selected after reload', async t => {
     const f = await fixture(t, {language:'ZhCN'}), {page, labels} = f;
     const fixed = await addMode(page, '固定双手', 'TwoHanded_General');
     const staff = await addMode(page, '日常杖法', 'Staff_General');
@@ -209,7 +215,6 @@ test('Apply and Update & apply keep fixed mode when a General is selected after 
     assert.equal(await page.locator('.jpx-config-confirm').count(), 0);
     assert.equal((await snapshot(page)).selected, 'Staff_General');
     await editFirstRule(page, staff, labels);
-    await row(page, staff.id).getByRole('button', {name:labels.updateApply, exact:true}).click();
     const state = await library(page);
     assert.equal((await snapshot(page)).selected, 'Staff_General');
     assert.equal(state.applied.Persistent[staff.id].revision, staff.revision + 1);
@@ -245,12 +250,14 @@ test('Apply confirms the world for a shared General without selecting another gr
     assertClean(f);
 });
 
-test('Apply directly assigns one local General and shows an update only after editing it', async t => {
+test('Apply directly assigns a local General or scene strategy and Save updates it in automatic mode', async t => {
     const f = await fixture(t), {page, labels} = f;
     const staff = await addMode(page, 'General staff rules', 'Staff_General');
     const dw = await addMode(page, 'Saved DW rules', 'DW_Mage_General');
+    const arena = await addMode(page, 'Arena staff rules', 'Staff_Arena');
     await row(page, staff.id).locator('.jpx-config-more').click();
-    const menu = page.locator('.jpx-config-menu');
+    const menu = page.locator('.jpx-config-menu:popover-open');
+    await menu.waitFor();
     assert.equal(await menu.getByRole('button', {name:'Use by style', exact:true}).count(), 0);
     assert.equal(await menu.getByRole('button', {name:labels.apply, exact:true}).count(), 0);
     assert.equal(await menu.getByRole('button', {name:labels.generalApplyFixed, exact:true}).count(), 1);
@@ -259,66 +266,84 @@ test('Apply directly assigns one local General and shows an update only after ed
     assert.equal(await primary.textContent(), labels.apply);
     await primary.click();
     assert.equal(await page.locator('.jpx-config-confirm').count(), 0);
-    const routes = (await library(page)).scenes.Persistent;
+    let routes = (await library(page)).scenes.Persistent;
     assert.equal(routes.Staff_General.revision, staff.revision);
     assert.equal(routes.DW_Mage_General, undefined, 'Apply touches only the clicked strategy');
     assert.equal(await row(page, dw.id).getByRole('button', {name:labels.apply, exact:true}).count(), 1);
     assert.equal(await primary.count(), 0, 'the assigned group needs no repeated action');
 
     await editFirstRule(page, staff, labels);
-    assert.equal(await primary.textContent(), labels.updateApply);
-    await primary.click();
     assert.equal((await library(page)).scenes.Persistent.Staff_General.revision, staff.revision + 1);
+    assert.equal((await snapshot(page)).selected, '', 'saving keeps automatic mode');
+    assert.equal(await primary.count(), 0, 'saving removes any need for Update & apply');
+
+    const arenaPrimary = row(page, arena.id).locator('.jpx-config-primary');
+    await arenaPrimary.click();
+    routes = (await library(page)).scenes.Persistent;
+    assert.equal(routes.Staff_Arena.id, arena.id);
+    assert.equal((await snapshot(page)).selected, '', 'applying a scene-specific strategy stays in automatic mode');
+    assert.equal(await arenaPrimary.count(), 0);
+    await editFirstRule(page, arena, labels);
+    assert.equal((await library(page)).scenes.Persistent.Staff_Arena.revision, arena.revision + 1);
+    assert.equal((await page.evaluate(() => __selection.runtime())).rules.rules[0].disabled, true);
     assert.equal((await snapshot(page)).selected, '');
-    assert.equal(await primary.count(), 0);
+    assert.equal(await arenaPrimary.count(), 0);
     assertClean(f);
 });
 
-test('Update & apply clears after editing a previously fixed General', async t => {
+test('editing a previously fixed General after switching to auto updates immediately without Update & apply', async t => {
     const f = await fixture(t), {page, labels} = f;
     const staff = await addMode(page, '杖法 · AR', 'Staff_General');
     await addMode(page, '杖法 · AR', 'Staff_Arena');
     await page.evaluate(() => __selection.setBattleType('General'));
     await apply(page, staff, labels);
+    await page.getByRole('button', {name:'Switch to auto', exact:true}).click();
     await editFirstRule(page, staff, labels);
     const update = row(page, staff.id).getByRole('button', {name:labels.updateApply, exact:true});
-    assert.equal(await update.count(), 1, 'the fixed snapshot really is stale before switching');
-    await page.getByRole('button', {name:'Switch to auto', exact:true}).click();
-    await row(page, staff.id).locator('.jpx-config-primary').click();
-    assert.equal(await page.locator('.jpx-config-confirm').count(), 0, 'one local group needs no preview');
-    const state = await library(page), route = state.scenes.Persistent.Staff_General;
-    assert.equal(route.id, staff.id);
-    assert.equal(route.revision, staff.revision + 1);
+    assert.equal(await update.count(), 0, 'saving already updated the matching native snapshot');
+    const state = await library(page);
+    assert.equal(state.applied.Persistent[staff.id].revision, staff.revision + 1);
     assert.equal((await snapshot(page)).selected, '');
     assert.equal((await page.evaluate(() => __selection.runtime())).rules.rules[0].disabled, true);
-    assert.equal(await update.count(), 0, 'the assigned revision is current after applying the update');
     await page.reload(); await initialize(page);
     assert.equal(await update.count(), 0, 'reopening preserves the current revision status');
     assertClean(f);
 });
 
-test('Update & apply clears for the current world even with an older Arena copy in the other world', async t => {
+test('Save updates active snapshots in both worlds and external Store updates stay isolated per world', async t => {
     const f = await fixture(t), {page, context, labels} = f;
     const arena = await addMode(page, '杖法 · AR', 'Staff_Arena');
     const isekai = await context.newPage();
     await isekai.goto('https://hentaiverse.org/isekai/?s=Character'); await initialize(isekai);
-    await row(isekai, arena.id).getByRole('button', {name:labels.apply, exact:true}).click();
+    await chooseMore(isekai, arena, labels.generalApplyFixed);
     const dialog = isekai.locator('.jpx-config-confirm');
     await dialog.getByRole('combobox').selectOption('Isekai');
     await dialog.getByRole('button', {name:labels.apply, exact:true}).click();
     await apply(page, arena, labels);
     await editFirstRule(page, arena, labels);
     const update = row(page, arena.id).getByRole('button', {name:labels.updateApply, exact:true});
-    await update.click();
-    const state = await library(page);
+    assert.equal(await update.count(), 0);
+    let state = await library(page);
     assert.equal(state.applied.Persistent[arena.id].revision, arena.revision + 1);
-    assert.equal(state.applied.Isekai[arena.id].revision, arena.revision);
+    assert.equal(state.applied.Isekai[arena.id].revision, arena.revision + 1);
     assert.equal((await page.evaluate(() => __selection.runtime())).rules.rules[0].disabled, true);
+
+    // Programmatic/Store updates still show Update & apply independently per world.
+    await page.evaluate(id => {
+        const entry = __selection.get(id);
+        entry.envelope.config.Staff_Arena.rules[0].disabled = false;
+        __selection.update(entry.envelope, id);
+    }, arena.id);
+    await update.click();
+    state = await library(page);
+    assert.equal(state.applied.Persistent[arena.id].revision, arena.revision + 2);
+    assert.equal(state.applied.Isekai[arena.id].revision, arena.revision + 1);
+    assert.equal((await page.evaluate(() => __selection.runtime())).rules.rules[0].disabled, false);
     assert.equal(await update.count(), 0,
         'a stale Isekai revision cannot keep the Persistent action marked for update');
     const isekaiUpdate = row(isekai, arena.id).getByRole('button', {name:labels.updateApply, exact:true});
     await isekaiUpdate.click();
-    assert.equal((await library(page)).applied.Isekai[arena.id].revision, arena.revision + 1);
+    assert.equal((await library(page)).applied.Isekai[arena.id].revision, arena.revision + 2);
     assert.equal(await isekaiUpdate.count(), 0, 'the other world clears its own update once applied there');
     assertClean(f);
 });
@@ -344,7 +369,7 @@ test('a General previously fixed in another world applies to its declared world 
     assertClean(f);
 });
 
-for (const mode of ['Staff_Arena', 'Staff_General']) test('Update & apply refreshes the current Arena assignment sourced from ' + mode, async t => {
+for (const mode of ['Staff_Arena', 'Staff_General']) test('Save refreshes the current Arena assignment sourced from ' + mode + ' in automatic mode', async t => {
     const f = await fixture(t), {page, labels} = f;
     const entry = await addMode(page, 'Staff rules for Arena', mode);
     await page.getByRole('button', {name:'Battle strategies', exact:true}).click();
@@ -354,15 +379,23 @@ for (const mode of ['Staff_Arena', 'Staff_General']) test('Update & apply refres
     await page.locator('.jpx-config-back').click();
     const before = await snapshot(page);
     await editFirstRule(page, entry, labels);
-    assert.equal((await library(page)).scenes.Persistent.Staff_Arena.revision, entry.revision);
-    const update = row(page, entry.id).getByRole('button', {name:labels.updateApply, exact:true});
-    assert.equal(await update.count(), 1, 'the current automatic Arena assignment is stale');
-    await update.click();
     const state = await library(page), after = await snapshot(page);
     assert.equal(state.scenes.Persistent.Staff_Arena.revision, entry.revision + 1);
     assert.equal((await page.evaluate(() => __selection.runtime())).rules.rules[0].disabled, true);
     assert.equal(after.selected, '');
     assert.equal(after.native, before.native);
+    assert.equal(await row(page, entry.id).getByRole('button', {name:labels.updateApply, exact:true}).count(), 0);
+    // An external/Store update to an assigned scene keeps automatic mode when Update & apply is clicked.
+    await page.evaluate(id => {
+        const current = __selection.get(id);
+        current.envelope.config[current.envelope.mode].rules[0].disabled = false;
+        __selection.update(current.envelope, id);
+    }, entry.id);
+    const update = row(page, entry.id).getByRole('button', {name:labels.updateApply, exact:true});
+    await update.click();
+    assert.equal((await library(page)).scenes.Persistent.Staff_Arena.revision, entry.revision + 2);
+    assert.equal((await page.evaluate(() => __selection.runtime())).rules.rules[0].disabled, false);
+    assert.equal((await snapshot(page)).selected, '');
     assert.equal(await update.count(), 0);
     assertClean(f);
 });
@@ -520,10 +553,11 @@ test('multiple General configs keep their explicit assignment across saves sorti
     const editor = page.locator('.jpx-config-editor');
     await editor.locator('#jpx-rule-panel-rules .jpx-rule-state-toggle').first().click();
     await editor.locator('.jpx-config-editor-footer').getByRole('button', {name:'Save',exact:true}).click();
-    assert.equal((await page.evaluate(() => __selection.runtime())).rules.rules[0].disabled, undefined, 'saved edits do not replace assigned rules');
+    assert.equal((await page.evaluate(() => __selection.runtime())).rules.rules[0].disabled, true, 'saving updates the assigned strategy directly');
     await page.reload(); await initialize(page);
     assert.equal((await snapshot(page)).selected, '');
     assert.equal((await page.evaluate(() => __selection.runtime())).rules.rules[0].customMessage, 'General B');
+    assert.equal((await page.evaluate(() => __selection.runtime())).rules.rules[0].disabled, true);
     assert.equal((await library(page)).scenes.Persistent.Staff_General.id, second.id);
     await page.getByRole('button', {name:'Battle strategies',exact:true}).click();
     await assignGeneral(first);
@@ -735,21 +769,16 @@ test('whole battle packages restore native selection and statistics have an inde
     assertClean(f);
 });
 
-test('saving an active draft retains its applied snapshot until Update & apply is clicked', { timeout: 45000 }, async t => {
+test('saving an active fixed draft updates its applied snapshot immediately without Update & apply', { timeout: 45000 }, async t => {
     const f = await fixture(t), { page, labels } = f;
     const entry = await addMode(page, 'Editable current', 'OneHanded_Item');
     await apply(page, entry, labels);
-    const before = await snapshot(page), previous = await library(page);
     await editFirstRule(page, entry, labels);
-    await row(page, entry.id).getByRole('button', { name: labels.updateApply, exact: true }).waitFor();
+    assert.equal(await row(page, entry.id).getByRole('button', { name: labels.updateApply, exact: true }).count(), 0);
     const state = await library(page), saved = state.entries.find(item => item.id === entry.id);
     assert.equal(saved.revision, entry.revision + 1);
     assert.equal(saved.envelope.config.OneHanded_Item.rules[0].disabled, true);
-    assert.deepEqual(state.applied.Persistent[entry.id], previous.applied.Persistent[entry.id]);
-    assert.deepEqual(await snapshot(page), before, 'saving never mutates the runtime or native storage');
-    await assertCurrentBattle(page, entry.id);
-    await row(page, entry.id).getByRole('button', { name: labels.updateApply, exact: true }).click();
-    await page.waitForFunction(id => __selection.library().applied.Persistent[id].revision === __selection.get(id).revision, entry.id);
+    assert.equal(state.applied.Persistent[entry.id].revision, saved.revision);
     assert.equal((await snapshot(page)).config.OneHanded_Item.rules[0].disabled, true);
     assert.equal((await snapshot(page)).mode, 'OneHanded_Item');
     await assertCurrentBattle(page, entry.id);

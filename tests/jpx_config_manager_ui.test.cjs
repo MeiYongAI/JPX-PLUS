@@ -144,7 +144,7 @@ test('manager seeds native slots without store requests or changes to applied se
     await noErrors(f);
 });
 
-test('editing and undo stay detached; explicit application changes only the chosen slot and pauses battle', { timeout: 60000 }, async t => {
+test('editing and undo stay detached; saving updates matching native slot and explicit pin pauses battle', { timeout: 60000 }, async t => {
     const f = await fixture(t), original = await nativeSnapshot(f);
     const id = 'native-Persistent-OneHanded_General';
     await openNative(f);
@@ -156,14 +156,15 @@ test('editing and undo stay detached; explicit application changes only the chos
     assert.deepEqual(await nativeSnapshot(f), original, 'undo does not rewrite running config');
     await footerAction(f, 'redo');
     assert.equal(await editor(f).locator('#jpx-rule-panel-rules .jpx-rule-state-toggle').first().getAttribute('data-enabled'), 'false');
+    await f.page.evaluate(() => __manager.beginBattle());
     await footerAction(f, 'save');
     assert.equal((await savedEntry(f, id)).envelope.config.OneHanded_General.rules[0].disabled, true);
-    assert.deepEqual(await nativeSnapshot(f), original, 'save only updates the library');
-    await nativeRow(f).getByRole('button', { name: f.labels.updateApply, exact: true }).waitFor();
+    assert.equal(await f.page.evaluate(() => __manager.running()), false, 'saving active native rules pauses auto-battle');
+    assert.equal(await nativeRow(f).getByRole('button', { name: f.labels.updateApply, exact: true }).count(), 0);
     await f.page.evaluate(() => __manager.beginBattle());
     await pinNative(f);
     await nativeRow(f).locator('.jpx-config-status').waitFor();
-    assert.equal(await f.page.evaluate(() => __manager.running()), false, 'auto-battle stops before applying');
+    assert.equal(await f.page.evaluate(() => __manager.running()), false, 'explicit pin also pauses auto-battle');
     const applied = await nativeSnapshot(f), expected = clone(original.runtime);
     expected.battle.OneHanded_General.rules[0].disabled = true;
     expected.battle.OneHanded_General.rules[1].conditions = [];
@@ -233,7 +234,7 @@ test('multi-mode import stays one file, edits one group, and confirms whole-conf
     await noErrors(f);
 });
 
-test('dirty back, section navigation, and close allow keep, discard, or save without applying', { timeout: 60000 }, async t => {
+test('dirty back, section navigation, and close allow keep, discard, or save and sync', { timeout: 60000 }, async t => {
     const f = await fixture(t), original = await nativeSnapshot(f);
     await openNative(f); await toggleFirstRule(f);
     await editor(f).locator('.jpx-config-editor-header').getByRole('button', { name: f.labels.back, exact: true }).click();
@@ -252,23 +253,23 @@ test('dirty back, section navigation, and close allow keep, discard, or save wit
     await f.page.locator('#close-button').click();
     await confirm.getByRole('button', { name: f.labels.save, exact: true }).click();
     await f.page.locator('#settings-container').waitFor({ state: 'detached' });
-    assert.deepEqual(await nativeSnapshot(f), original, 'save-and-close never applies the draft');
+    assert.equal((await nativeSnapshot(f)).runtime.battle.OneHanded_General.rules[0].disabled, true, 'save-and-close updates matching active slot');
     await f.page.evaluate(() => __manager.open()); await selectTab(f.page, 'configManager');
-    await nativeRow(f).getByRole('button', { name: f.labels.updateApply, exact: true }).waitFor();
+    assert.equal(await nativeRow(f).getByRole('button', { name: f.labels.updateApply, exact: true }).count(), 0);
     await noErrors(f);
 });
 
-test('saving in a section-change prompt returns to the requested page without applying', { timeout: 45000 }, async t => {
-    const f = await fixture(t, { language: 'zh' }), original = await nativeSnapshot(f);
+test('saving in a section-change prompt returns to the requested page and updates matching slot', { timeout: 45000 }, async t => {
+    const f = await fixture(t, { language: 'zh' });
     await openNative(f); await toggleFirstRule(f);
     await selectTab(f.page, 'stats');
     const confirm = manager(f).locator('.jpx-config-confirm'); await confirm.waitFor();
     await confirm.getByRole('button', { name: f.labels.save, exact: true }).click();
     await f.page.locator('#panel_stats').waitFor({ state: 'visible' });
     assert.equal((await savedEntry(f, 'native-Persistent-OneHanded_General')).envelope.config.OneHanded_General.rules[0].disabled, true);
-    assert.deepEqual(await nativeSnapshot(f), original, 'save-before-navigation changes the library only');
+    assert.equal((await nativeSnapshot(f)).runtime.battle.OneHanded_General.rules[0].disabled, true, 'save-before-navigation updates matching active slot');
     await selectTab(f.page, 'configManager');
-    await nativeRow(f).getByRole('button', { name: f.labels.updateApply, exact: true }).waitFor();
+    assert.equal(await nativeRow(f).getByRole('button', { name: f.labels.updateApply, exact: true }).count(), 0);
     assert.equal(await editor(f).count(), 0, 'returning to management cannot reopen a stale draft');
     await noErrors(f);
 });

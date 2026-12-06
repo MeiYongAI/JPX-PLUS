@@ -16,6 +16,12 @@ async function imported(page, value = envelope()) {
 }
 const runtime = value => ({ config: value.config, native: value.native, active: value.active, ready: value.ready, mode: value.mode,
     stats: value.stats, storedStats: value.storedStats, otherWorld: value.otherWorld, attacks: value.attacks });
+async function pin(page, title = 'Import case') {
+    await row(page, title).locator('.jpx-config-more').click();
+    const menu = page.locator('.jpx-config-menu:popover-open');
+    await menu.waitFor();
+    await menu.getByRole('button', { name: 'Fix this group', exact: true }).click();
+}
 
 for (const isekai of [false, true]) for (const status of ['lobby', 'running', 'paused', 'stop', 'between', 'puzzle', 'finished']) {
     test('import and save leave ' + status + ' state intact in ' + (isekai ? 'Isekai' : 'Persistent'), async t => {
@@ -89,7 +95,7 @@ for (const key of ['jpx_cfgBattle', 'jpx_configLibrary_v1', 'jpx_configApplySign
     const { page } = await fixture(browser, t, { status: 'running' });
     await imported(page); const before = await snapshot(page);
     await page.evaluate(key => __imports.deny(key), key);
-    await row(page, 'Import case').getByRole('button', { name: 'Apply', exact: true }).click();
+    await pin(page);
     const after = await snapshot(page);
     assert.deepEqual(after.config, before.config); assert.equal(after.native, before.native); assert.equal(after.library, before.library);
     assert.equal(after.active, false); assert.equal(after.attacks, before.attacks);
@@ -151,14 +157,15 @@ test('closing settings during file read cannot affect reopened settings', async 
 
 for (const isekai of [false, true]) test('applying an imported opposite-world config does not pause or alter this battle, ' + isekai, async t => {
     const { page } = await fixture(browser, t, { status: 'running', isekai });
-    const value = envelope('Other world', isekai ? 'Persistent' : 'Isekai');
+    const otherWorld = isekai ? 'Persistent' : 'Isekai';
+    const value = envelope('Other world', otherWorld);
     await imported(page, value); const before = await snapshot(page);
     await row(page, 'Other world').getByRole('button', { name: 'Apply', exact: true }).click();
     await page.locator('.jpx-config-confirm').getByRole('button', { name: 'Apply', exact: true }).click();
-    const after = await snapshot(page);
+    const after = await snapshot(page), state = await page.evaluate(() => __imports.library());
     assert.deepEqual(after.config, before.config); assert.equal(after.native, before.native); assert.equal(after.active, true);
     assert.equal(after.attacks, before.attacks);
-    assert.deepEqual(JSON.parse(after.otherWorld).OneHanded_Item, normalized(value).config.OneHanded_Item);
+    assert.deepEqual(state.scenes[otherWorld].OneHanded_Item.rules, normalized(value).config.OneHanded_Item);
 });
 
 test('world-independent import waits for explicit destination and applies to the chosen world', async t => {
@@ -169,9 +176,9 @@ test('world-independent import waits for explicit destination and applies to the
     assert.deepEqual(await snapshot(page), before);
     await page.locator('.jpx-config-confirm select').selectOption('Isekai');
     await page.locator('.jpx-config-confirm').getByRole('button', { name: 'Apply', exact: true }).click();
-    const after = await snapshot(page);
+    const after = await snapshot(page), state = await page.evaluate(() => __imports.library());
     assert.equal(after.active, true); assert.deepEqual(after.config, before.config);
-    assert.deepEqual(JSON.parse(after.otherWorld).OneHanded_Item, normalized(value).config.OneHanded_Item);
+    assert.deepEqual(state.scenes.Isekai.OneHanded_Item.rules, normalized(value).config.OneHanded_Item);
 });
 
 test('statistics-only import and application do not alter running battle rules', async t => {
@@ -206,7 +213,7 @@ test('custom code remains inert during import, save, and cancelled application',
 for (const status of ['paused', 'stop', 'puzzle', 'between', 'finished']) test('applying imported rules in ' + status + ' state stays stopped without a battle action', async t => {
     const { page } = await fixture(browser, t, { status });
     const value = envelope(); await imported(page, value); const before = await snapshot(page);
-    await row(page, value.title).getByRole('button', { name: 'Apply', exact: true }).click();
+    await pin(page, value.title);
     await page.waitForTimeout(250);
     const after = await snapshot(page);
     assert.equal(after.active, false); assert.equal(after.attacks, before.attacks);
@@ -215,7 +222,7 @@ for (const status of ['paused', 'stop', 'puzzle', 'between', 'finished']) test('
 
 test('mobile import naming, save and application preserve the same battle semantics', async t => {
     const { page } = await fixture(browser, t, { status: 'running', mobile: true });
-    const before = await snapshot(page); const value = envelope(); await imported(page, value);
+    const before = await snapshot(page); const value = envelope('Import case', 'Persistent', 'TwoHanded_General'); await imported(page, value);
     assert.deepEqual(runtime(await snapshot(page)), runtime(before));
     await row(page, value.title).getByRole('button', { name: 'Apply', exact: true }).click();
     assert.equal((await snapshot(page)).active, false);

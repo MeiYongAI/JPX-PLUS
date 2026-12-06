@@ -33,8 +33,15 @@ function jpxRulesContainCode(mode) {
         Array.isArray(rules) && rules.some(rule => rule.type === 'kamisamaniNattaHi'));
 }
 
-function jpxCanAssignGeneral(envelope) {
-    if (envelope.kind !== 'battle-mode' || !envelope.mode.endsWith('_General')) return false;
+function jpxValidScene(world, mode) {
+    if (!['Persistent', 'Isekai'].includes(world) || typeof mode !== 'string') return false;
+    const scene = mode.slice(mode.lastIndexOf('_') + 1);
+    return ['General', 'Arena', 'Item', 'Battle1000', world === 'Isekai' ? 'Tower' : 'Encounter'].includes(scene);
+}
+
+function jpxCanAssignScene(envelope, world) {
+    if (envelope.kind !== 'battle-mode') return false;
+    if (world ? !jpxValidScene(world, envelope.mode) : !jpxValidScene('Persistent', envelope.mode) && !jpxValidScene('Isekai', envelope.mode)) return false;
     // Library envelopes have already been normalized to the ordered rules format.
     return Object.entries(envelope.config[envelope.mode]).some(([key, rules]) =>
         (key === 'rules' || key.startsWith('kb_')) && Array.isArray(rules) && rules.length);
