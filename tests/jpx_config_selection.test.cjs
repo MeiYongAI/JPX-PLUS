@@ -343,6 +343,7 @@ for (const mode of ['Staff_Arena', 'Staff_General']) test('Save refreshes the cu
     assert.equal((await page.evaluate(() => __selection.runtime())).rules.rules[0].disabled, true);
     assert.equal(after.selected, '');
     assert.equal(after.native, before.native);
+    assert.equal(await row(page, entry.id).getByRole('button', {name:labels.apply, exact:true}).count(), 0, 'in-use config in automatic mode must not show Apply');
     assert.equal(await row(page, entry.id).getByRole('button', {name:labels.updateApply, exact:true}).count(), 0);
     // An external/Store update to an assigned scene keeps automatic mode when Update & apply is clicked.
     await page.evaluate(id => {

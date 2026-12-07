@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.07.1
+
+- Hide the **Apply** button on any config that is currently **In use**, in both automatic and fixed selection modes.
+
+### 简体中文
+
+- 无论是自动选择还是固定规则模式，当前**使用中**的配置行不再显示**应用**按钮。
+
 ## 2026.12.07
 
 - Restored **Apply** in **My configs** to manually apply and use the selected config directly, while keeping **Battle strategies** for automatic per-style and per-scene assignments.

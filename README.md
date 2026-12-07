@@ -10,7 +10,7 @@ An enhanced JPX userscript for HentaiVerse: manage multiple configs, edit battle
 
 **[Install JPX-PLUS](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[Interactive preview](https://meiyongai.github.io/JPX-PLUS/?lang=en&page=configs)** · [What's changed](CHANGELOG.md)
 
-**2026.12.07** **Apply** in **My configs** manually applies the selected config, **Battle strategies** manages automatic scene routing, and **Save** immediately applies edits to active or assigned strategies without leaving your current mode. [Battle strategies](docs/scene-strategies.md) · [Upgrade guide](docs/upgrading.md).
+**2026.12.07.1** **Apply** in **My configs** manually applies the selected config, **Battle strategies** manages automatic scene routing, and **Save** immediately applies edits to active or assigned strategies without leaving your current mode. [Battle strategies](docs/scene-strategies.md) · [Upgrade guide](docs/upgrading.md).
 
 ## Install
 

@@ -10,7 +10,7 @@
 
 **[安裝 JPX-PLUS](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[互動預覽](https://meiyongai.github.io/JPX-PLUS/?lang=zh-CN&page=configs)** · [更新內容](CHANGELOG.md#简体中文)
 
-**2026.12.07** **我的配置**中的**套用**用於手動套用／使用所選設定，自動按場景分配在**場景策略**中管理；編輯並儲存正在使用或已分配的策略會自動更新並套用，且保持目前模式。 [場景策略](docs/scene-strategies.md#简体中文) · [升級說明](docs/upgrading.md#简体中文)。
+**2026.12.07.1** **我的配置**中的**套用**用於手動套用／使用所選設定，自動按場景分配在**場景策略**中管理；編輯並儲存正在使用或已分配的策略會自動更新並套用，且保持目前模式。 [場景策略](docs/scene-strategies.md#简体中文) · [升級說明](docs/upgrading.md#简体中文)。
 
 ## 安裝
 

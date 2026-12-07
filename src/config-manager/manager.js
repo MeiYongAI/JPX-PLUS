@@ -904,7 +904,7 @@ function renderJpxConfigManager(parent, hooks = {}) {
                 bound.title = tr('bind') + ': ' + label; info.append(bound);
             }
             const actions = div('jpx-config-actions');
-            const showAction = !current || envelope.kind === 'battle-mode' && !fixedMode && currentScene;
+            const showAction = !current;
             if (outdated || showAction) {
                 const refreshScenes = outdated && !isFixedWorld && (staleRoutes.length > 0 || currentScene);
                 const refreshNativeAuto = outdated && !refreshScenes && !isFixedWorld && !!applied && !currentScene;
