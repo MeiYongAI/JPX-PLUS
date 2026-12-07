@@ -10,7 +10,7 @@
 
 **[安裝 JPX-PLUS](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[互動預覽](https://meiyongai.github.io/JPX-PLUS/?lang=zh-CN&page=configs)** · [更新內容](CHANGELOG.md#简体中文)
 
-**2026.12.07.1** **我的配置**中的**套用**用於手動套用／使用所選設定，自動依場景分配在**場景策略**中管理；編輯並儲存正在使用或已分配的策略會自動更新並套用，且保持目前模式。 [場景策略](docs/scene-strategies.md#简体中文) · [升級說明](docs/upgrading.md#简体中文)。
+**2026.12.07.2** 最佳化戰鬥日誌記錄生命週期：關閉記錄或開啟**自動結束戰鬥**、以及開始新戰鬥時自動清理殘留日誌快取，自動結束模式下跳過無效日誌擷取，並在本地儲存空間配額寫滿時優雅降級以確保基礎統計正常儲存。[更新內容](CHANGELOG.md#简体中文)。
 
 ## 安裝
 

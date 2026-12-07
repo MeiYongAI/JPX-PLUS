@@ -10,7 +10,7 @@ HentaiVerse용 JPX 확장 유저스크립트입니다. 여러 설정을 저장�
 
 **[JPX-PLUS 설치](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[미리보기](https://meiyongai.github.io/JPX-PLUS/?lang=en&page=configs)** · [변경 내역](CHANGELOG.md)
 
-**2026.12.07.1** **내 설정**의 **적용**은 선택한 설정을 수동으로 적용·사용하며, 전투별 자동 할당은 **전투별 전략**에서 관리합니다. 사용 중이거나 할당된 전략을 수정하고 저장하면 현재 모드를 유지한 채 즉시 적용됩니다. [전투 전략 설정](docs/scene-strategies.md) · [업데이트 안내](docs/upgrading.md)。
+**2026.12.07.2** 전체 전투 로그 수명 주기를 최적화했습니다. 비활성화되거나 새 전투가 시작될 때 남은 로그 캐시를 자동으로 정리하고, 전투 종료 후 자동 나가기 사용 시 불필요한 로그 수집을 건너뛰며, 저장 공간 한도 초과 시에도 기본 통계가 정상 저장되도록 보호합니다. [변경 내역](CHANGELOG.md)。
 
 ## 설치
 

@@ -124,23 +124,28 @@ for (const failure of ['get', 'set']) test('failed storage ' + failure + ' does 
     assert.deepEqual(actual.saved, ['old', 'new', 'later']); assert.equal(actual.length, 3);
 });
 
-test('full-log quota failure does not prevent saving battle statistics', async t => {
+test('full-log quota failure degrades gracefully and keeps saving battle statistics', async t => {
     const page = await fixture(t);
     const actual = await page.evaluate(turn => {
         __log.seed(['old']); __log.save(); __log.html(turn); __log.recordTurn();
         const original = Storage.prototype.setItem;
+        let quotaAttempts = 0;
         Storage.prototype.setItem = function(key, value) {
-            if (key === __log.key) throw new DOMException('Full log quota', 'QuotaExceededError');
+            if (key === __log.key) {
+                quotaAttempts++;
+                throw new DOMException('Full log quota', 'QuotaExceededError');
+            }
             return original.call(this, key, value);
         };
         let error;
-        try { __log.persist(); } catch (e) { error = e.name; } finally { Storage.prototype.setItem = original; }
-        return { error, storedLog: JSON.parse(localStorage.getItem(__log.key)), pendingLog: __log.record,
+        try { __log.persist(); __log.recordTurn(); __log.persist(); }
+        catch (e) { error = e.name; } finally { Storage.prototype.setItem = original; }
+        return { error, quotaAttempts, storedLog: JSON.parse(localStorage.getItem(__log.key)), pendingLog: __log.record,
             time: JSON.parse(localStorage.getItem('jpx_timeRecords')), combat: JSON.parse(localStorage.getItem('jpx_combatRecords')),
             revenue: JSON.parse(localStorage.getItem('jpx_revenueRecords')), current: __perf.snapshot() };
     }, turn);
-    assert.equal(actual.error, 'QuotaExceededError'); assert.deepEqual(actual.storedLog, ['old']);
-    assert.equal(actual.pendingLog.length, 4, 'unsaved full log stays available in memory');
+    assert.equal(actual.error, undefined); assert.equal(actual.quotaAttempts, 1); assert.deepEqual(actual.storedLog, ['old']);
+    assert.equal(actual.pendingLog.length, 7, 'unsaved full log stays available in memory across retries');
     assert.equal(actual.time.action, actual.current.action);
     assert.deepEqual(actual.combat, actual.current.combatRecords); assert.deepEqual(actual.revenue, actual.current.revenueRecords);
 });
@@ -251,4 +256,66 @@ for (const isekai of [false, true]) test('AJAX round resets retain all log batch
     assert.equal(final.stored, null); assert.deepEqual(final.exported, final.record);
     assert.deepEqual(final.record, expected.concat(separator, 'You are Victorious!', 'You attack Fixture Monster 0.', endMarker));
     assert.equal(final.state.attacks, 0); assert.equal(final.state.casts, 0);
+});
+
+test('startup and saving settings clean up stale battleLogRecord when disabled or superseded by autoFinishBattle', async t => {
+    const f = await fresh(t, {
+        storage: {
+            jpx_cfgBattle: JSON.stringify({ battleVersion: 20251216, recordBattleLog: false }),
+            jpx_battleLogRecord: '["stale disabled"]'
+        }
+    });
+    const afterDisabledStart = await f.page.evaluate(() => ({
+        stored: localStorage.getItem(__log.key),
+        record: __log.record
+    }));
+    assert.deepEqual(afterDisabledStart, { stored: null, record: [] });
+
+    await f.page.evaluate(() => { __log.seed(['to be cleared on save'], true); });
+    await f.page.evaluate(() => __reload.open());
+    await f.page.locator('[data-field-key="recordBattleLog"] input[type="checkbox"]').uncheck();
+    await f.page.locator('#save-button').click();
+    assert.equal(await f.page.evaluate(() => localStorage.getItem(__log.key)), null);
+    assert.deepEqual(await f.page.evaluate(() => __log.record), []);
+});
+
+test('fresh Round 1 start drops leftover unfinished battle log while Round 2+ retains history', async t => {
+    const stripFirstSeparator = value => value.replace('<tr><td class="tls"></td></tr>', '');
+    const f1 = await fresh(t, {
+        storage: { jpx_battleLogRecord: '["abandoned prior battle"]' },
+        pageOptions: { round: 1, rows: 0 },
+        transform: stripFirstSeparator
+    });
+    const round1 = await f1.page.evaluate(() => ({
+        stored: localStorage.getItem(__log.key),
+        record: __log.record
+    }));
+    assert.deepEqual(round1, { stored: null, record: [] });
+
+    const f2 = await fresh(t, {
+        storage: { jpx_battleLogRecord: '["round 1 log"]' },
+        pageOptions: { round: 2, rows: 0 },
+        transform: stripFirstSeparator
+    });
+    const round2 = await f2.page.evaluate(() => __log.record);
+    assert.deepEqual(round2, ['round 1 log']);
+});
+
+test('autoFinishBattle disables battleLogRecord capture, persistence, and stale retention', async t => {
+    const f = await fresh(t, {
+        storage: {
+            jpx_cfgBattle: JSON.stringify({ battleVersion: 20251216, recordBattleLog: true, autoFinishBattle: true }),
+            jpx_battleLogRecord: '["stale auto finish"]'
+        }
+    });
+    const actual = await f.page.evaluate(turn => {
+        const startupStored = localStorage.getItem(__log.key);
+        __log.html(turn);
+        const counts = __log.operations(() => { __log.recordTurn(); __log.persist(); });
+        return { startupStored, counts, record: __log.record, stored: localStorage.getItem(__log.key) };
+    }, turn);
+    assert.equal(actual.startupStored, null);
+    assert.deepEqual(actual.counts, { arrays: [], gets: 0, sets: 0 });
+    assert.deepEqual(actual.record, []);
+    assert.equal(actual.stored, null);
 });

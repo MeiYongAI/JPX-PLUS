@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026.12.07.2
+
+- Cleaned up stale `battleLogRecord` storage when full battle log recording is disabled, superseded by **Auto finish battle**, or starting a fresh Round 1 / Random Encounter battle.
+- Skipped full battle log recording and result link generation when **Auto finish battle** is active.
+- Handled storage `QuotaExceededError` gracefully during unload persistence so compact battle statistics keep saving without repeated unload errors.
+
+### 简体中文
+
+- 在关闭**记录战斗日志**、开启**自动结束战斗**、进入战斗大厅或开始新一局第一回合／随机遭遇战时，自动清理旧的 `battleLogRecord` 缓存，避免残留历史或混入上一场未结束战斗的日志。
+- 开启**自动结束战斗**时自动跳过完整战斗日志抓取与下载链接构建，减少不必要的 DOM 遍历和存储写入。
+- 在离开／切回合写入本地存储触发配额上限（`QuotaExceededError`）时优雅降级，保留内存中已记录日志且不影响基础战斗统计的持久化。
+
 ## 2026.12.07.1
 
 - Hide the **Apply** button on any config that is currently **In use**, in both automatic and fixed selection modes.
