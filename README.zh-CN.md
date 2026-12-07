@@ -10,7 +10,7 @@
 
 **[安装 JPX-PLUS](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[交互预览](https://meiyongai.github.io/JPX-PLUS/?lang=zh-CN&page=configs)** · [本次改动](CHANGELOG.md#简体中文)
 
-**2026.12.07.5** 将历史战斗统计迁回各站点本地 `IndexedDB`（自动无损回迁并清理旧 `GM` 历史缓存），仅在 `GM` 中共享配置、配置库与当日体力，彻底告别历史统计拖慢每次页面加载。[本次改动](CHANGELOG.md#简体中文)。
+**2026.12.07.6** 将普通页面的流派／装备后台探测推迟到空闲期执行，并在提取完旧版 `GM` 战斗历史后立即彻底清理残留键。[本次改动](CHANGELOG.md#简体中文)。
 
 ## 安装
 

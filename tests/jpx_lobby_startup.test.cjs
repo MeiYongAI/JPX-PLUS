@@ -6,10 +6,11 @@ const {configArchive}=require('./fixtures/config-archive.cjs');
 const root=path.resolve(__dirname,'..'),source=fs.readFileSync(path.join(root,'JPX-PLUS.user.js'),'utf8');
 const html='<!doctype html><meta charset="utf-8"><div id="csp"><div id="navbar"></div><div id="mainpane"></div></div>';
 function instrument(){
-    window.__startup={checks:0,refreshes:0,validations:0,sync:null};
+    window.__startup={checks:0,refreshes:0,validations:0,detections:0,sync:null};
     window.__schemasReady=()=>!!settingsSchemas;
-    const check=needsJpxMonsterDatabase;
+    const check=needsJpxMonsterDatabase,detect=ensureJpxModeDetection;
     needsJpxMonsterDatabase=()=>{__startup.checks++;return check();};
+    ensureJpxModeDetection=()=>{__startup.detections++;return detect();};
     getJpxMonsterDatabase=()=>({refresh:async()=>{__startup.refreshes++;}});
     const library=getJpxConfigLibrary(),runtime=library.readRuntime;
     jpxConfigLibrary=Object.freeze({...library,readRuntime:world=>{__startup.validations++;return runtime(world);}});
@@ -27,16 +28,18 @@ async function lobby(t,cfg){
     const page=await context.newPage(),errors=[];page.on('pageerror',error=>errors.push(error.message));
     await page.goto('https://hentaiverse.org/?s=Character&ss=eq');
     await page.addScriptTag({content:harness});
-    await page.waitForFunction(()=>window.__startup?.checks>0,null,{timeout:8000});
+    await page.waitForFunction(()=>window.__startup?.checks>0&&window.__startup?.detections>0,null,{timeout:8000});
     return {page,startup:await page.evaluate(()=>__startup),errors};
 }
 
-test('lobby startup defers the monster-database rule check and its library validation',async t=>{
+test('lobby startup defers the monster-database rule check, library validation, and mode detection',async t=>{
     const {startup,errors}=await lobby(t);
     assert.deepEqual(errors,[]);
     assert.equal(startup.sync.checks,0,'no rule check before the first paint');
     assert.equal(startup.sync.validations,0,'the configuration library is not validated synchronously');
+    assert.equal(startup.sync.detections,0,'passive mode detection waits for idle');
     assert.equal(startup.checks,1);
+    assert.equal(startup.detections,1);
     assert.equal(startup.refreshes,0,'default rules do not need the monster database');
 });
 

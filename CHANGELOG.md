@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026.12.07.6
+
+- Deferred passive background style/equipment probe (`ensureJpxModeDetection()`) on ordinary pages into `requestIdleCallback`, avoiding synchronous `fetch()` setup during initial paint while keeping active Equipment/Character page reading synchronous.
+- Forced immediate cleanup of legacy `GM` battle archives right after extraction into local `IndexedDB`, instead of waiting 7 days when another host had a prior migration marker.
+
+### 简体中文
+
+- 将普通页面中被动触发的流派／装备后台探测（`ensureJpxModeDetection()`）移入 `requestIdleCallback` 空闲回调，避免在首绘期间同步构建 `fetch()` 请求拖慢普通页面初始化；实际访问角色或装备页面时的同步读取保持不变。
+- 在旧版 `GM` 战斗历史提取回本地 `IndexedDB` 后立即彻底清理 `GM` 旧历史键，不再因用户过去曾访问过 `alt` 站而等待 7 天。
+
 ## 2026.12.07.5
 
 - Moved battle history storage out of Tampermonkey `GM` storage back into per-origin `IndexedDB`, eliminating `GM` preload growth on every HentaiVerse page while keeping settings, config libraries, equipment detection, and today's daily stamina shared across main and alt sites (with Export/Import to merge records between sites).

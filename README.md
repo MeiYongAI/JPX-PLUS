@@ -10,7 +10,7 @@ An enhanced JPX userscript for HentaiVerse: manage multiple configs, edit battle
 
 **[Install JPX-PLUS](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[Interactive preview](https://meiyongai.github.io/JPX-PLUS/?lang=en&page=configs)** · [What's changed](CHANGELOG.md)
 
-**2026.12.07.5** Moved battle history back to per-site `IndexedDB` (with automatic one-time extraction & cleanup of legacy `GM` archives), keeping Tampermonkey `GM` storage tiny and focused on shared settings, configs, and today's daily stamina. [What's changed](CHANGELOG.md).
+**2026.12.07.6** Deferred passive background mode probes into idle time on ordinary pages and immediately purged legacy `GM` battle archives once extracted into local `IndexedDB`. [What's changed](CHANGELOG.md).
 
 ## Install
 

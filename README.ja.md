@@ -10,7 +10,7 @@ HentaiVerse 向けの JPX 拡張ユーザースクリプトです。複数の設
 
 **[JPX-PLUS をインストール](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[プレビューを試す](https://meiyongai.github.io/JPX-PLUS/?lang=en&page=configs)** · [更新履歴](CHANGELOG.md)
 
-**2026.12.07.5** 戦闘履歴を各サイト固有の `IndexedDB` に戻し（旧 `GM` 履歴の自動移行と整理を含む）、Tampermonkey `GM` ストレージは設定・設定ライブラリ・本日のスタミナ共有のみに限定しました。[更新履歴](CHANGELOG.md)。
+**2026.12.07.6** 通常ページでの背景スタイル／装備検出をアイドル時まで遅延させ、ローカル `IndexedDB` への移行完了後に旧 `GM` 戦闘履歴キーを即時削除するようにしました。[更新履歴](CHANGELOG.md)。
 
 ## インストール
 

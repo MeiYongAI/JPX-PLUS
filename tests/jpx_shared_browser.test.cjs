@@ -184,6 +184,20 @@ test('idle startup unpacks legacy GM battle archive to local IndexedDB and purge
  assert.ok([...f.store.keys()].every(k=>!/:(legacyRecords|bundle|result|batch):/.test(k)));
  assert.deepEqual(f.errors,[]);
 });
+test('idle startup purges legacy GM archive immediately even when another origin previously migrated',async t=>{
+ const f=await fixture(t);
+ const stream=new Blob([JSON.stringify([rec()])]).stream().pipeThrough(new CompressionStream('gzip'));
+ const bytes=new Uint8Array(await new Response(stream).arrayBuffer());
+ let bin='';for(let o=0;o<bytes.length;o+=32768)bin+=String.fromCharCode(...bytes.subarray(o,o+32768));
+ f.store.set('jpx_shared_v1:recordsMigrated:'+encodeURIComponent('https://hentaiverse.org'),true);
+ f.store.set('jpx_shared_v1:recordsMigrated:'+encodeURIComponent('https://alt.hentaiverse.org'),true);
+ f.store.set('jpx_shared_v1:legacyRecords:'+encodeURIComponent('https://hentaiverse.org'),{origin:'https://hentaiverse.org',records:'gzip:'+btoa(bin)});
+ const a=await f.page('hentaiverse.org',{},[],true);
+ await a.waitForFunction(()=>!__share.shared.hasLegacyRecords());await f.flush();
+ assert.equal((await a.evaluate(()=>__share.export())).stores.battleRecords.length,1);
+ assert.ok([...f.store.keys()].every(k=>!/:(legacyRecords|bundle|result|batch):/.test(k)));
+ assert.deepEqual(f.errors,[]);
+});
 test('renaming an unused archive does not pause a battle on the other host',async t=>{
  const f=await fixture(t),a=await f.page('hentaiverse.org',{jpx_cfgBattle:JSON.stringify({battleVersion:20251216,OneHanded_General:{supports:[],attacks:[{type:'normalAttack'}]}})});await a.evaluate(()=>__share.seedLibrary());await f.flush();
  const b=await f.page('alt.hentaiverse.org');await f.flush();await a.evaluate(()=>__share.activate());await b.evaluate(()=>__share.renameLibrary());await f.flush();assert.equal(await a.evaluate(()=>__share.active()),true);assert.deepEqual(f.errors,[]);

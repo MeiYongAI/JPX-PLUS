@@ -74,7 +74,7 @@ async function ensureJpxSharedRecords() {
                 for (const entry of staminaEntries) jpxShared.recordStamina(entry.record, entry.stamina);
                 window.localStorage.setItem(localFlag, '1');
             }
-            jpxShared.markLegacyRecordsUnpacked();
+            jpxShared.markLegacyRecordsUnpacked(true);
         }
         await jpxShared.compact();
         sharedMaintenanceDone = true;
