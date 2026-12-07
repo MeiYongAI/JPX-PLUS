@@ -205,3 +205,47 @@ test('a host migrating after pruning still honors earlier deletions',async()=>{
  const b=h.host(alt);await b.shared.ensureRecords(async()=>[record('2026-10-04 00:00:00'),record('2026-10-05 00:00:00')]);
  assert.deepEqual((await b.shared.allRecords()).map(r=>r.timestamp),['2026-10-05 00:00:00']);
 });
+test('large shared settings compress synchronously and pre-existing settings pack on compaction',()=>{
+ const lib=JSON.stringify({version:1,entries:Array.from({length:60},(_,i)=>({id:'id-'+i,title:'策略 '+i+' 🐱',mode:'TwoHanded_General',config:{battleVersion:20251216,TwoHanded_General:{rules:[{type:'cast',spellName:'Great Cleave',conditions:[{key:'activeMonsters',value:[1,10]}]}]}}}))});
+ const h=setup(),a=h.host(main),b=h.host(alt);
+ a.shared.storage.setItem('jpx_configLibrary_v1',lib);h.flush();
+ const stored=h.data.get('jpx_shared_v1:setting:jpx_configLibrary_v1').value;
+ assert.match(stored,/^lz1:/);
+ assert.ok(stored.length<lib.length*0.4,'compressed config library should be much smaller: '+stored.length+' vs '+lib.length);
+ assert.equal(b.shared.storage.getItem('jpx_configLibrary_v1'),lib);
+ assert.equal(h.host(alt).shared.storage.getItem('jpx_configLibrary_v1'),lib);
+});
+test('compact packs existing uncompressed large settings and consolidates small bundles',async()=>{
+ const h=setup(),a=h.host(main);await a.shared.ensureRecords(async()=>[]);
+ const large=JSON.stringify({entries:Array.from({length:50},(_,i)=>({id:'rule-'+i,conditions:[{key:'pHP',value:[0,1]}]}))});
+ h.data.set('jpx_shared_v1:setting:jpx_configLibrary_v1',{value:large,source:main});
+ h.data.delete('jpx_shared_v1:settingsPacked_v1');
+ for(let d=1;d<=5;d++){
+  for(let i=0;i<22;i++)await a.shared.saveResult(record('2026-10-0'+d+' 00:'+String(i).padStart(2,'0')+':00'),cost(1,'Persistent','2026-10-0'+d));
+  await a.shared.compact();
+ }
+ assert.equal([...h.data.keys()].filter(k=>k.includes(':bundle:')).length,1,'single active stream already merges small bundles');
+ h.data.delete('jpx_shared_v1:bundlesMerged_v1');
+ const expected=await a.shared.allRecords();
+ // Simulate 5 legacy unmerged 22-record bundles.
+ for(const k of [...h.data.keys()])if(k.includes(':bundle:'))h.data.delete(k);
+ const chunkSize=22;
+ for(let i=0;i<expected.length;i+=chunkSize){
+  const slice=expected.slice(i,i+chunkSize);
+  const blob=new Blob([JSON.stringify(slice.map(r=>({order:r.timestamp,id:a.shared.idOf(r),record:r})))]).stream().pipeThrough(new CompressionStream('gzip'));
+  const bytes=new Uint8Array(await new Response(blob).arrayBuffer());
+  let bin='';for(let o=0;o<bytes.length;o+=32768)bin+=String.fromCharCode(...bytes.subarray(o,o+32768));
+  h.data.set('jpx_shared_v1:bundle:legacy-'+String(i).padStart(4,'0'),{order:'legacy-'+String(i).padStart(4,'0'),count:slice.length,events:'gzip:'+btoa(bin)});
+ }
+ assert.equal([...h.data.keys()].filter(k=>k.includes(':bundle:')).length,5);
+ await a.shared.compact();
+ assert.equal([...h.data.keys()].filter(k=>k.includes(':bundle:')).length,1);
+ assert.match(h.data.get('jpx_shared_v1:setting:jpx_configLibrary_v1').value,/^lz1:/);
+ const sort=rows=>rows.map(row=>JSON.stringify(row)).sort();
+ assert.deepEqual(sort(await a.shared.allRecords()),sort(expected));
+ const snap=JSON.stringify([...h.data]);
+ h.gets.length=0;await a.shared.compact();
+ assert.equal(JSON.stringify([...h.data]),snap);
+ assert.ok(!h.gets.some(k=>k.includes(':bundle:')));
+ assert.equal(h.host(alt).shared.storage.getItem('jpx_configLibrary_v1'),large);
+});

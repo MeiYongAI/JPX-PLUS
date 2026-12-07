@@ -10,7 +10,7 @@ HentaiVerse 向けの JPX 拡張ユーザースクリプトです。複数の設
 
 **[JPX-PLUS をインストール](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[プレビューを試す](https://meiyongai.github.io/JPX-PLUS/?lang=en&page=configs)** · [更新履歴](CHANGELOG.md)
 
-**2026.12.07.2** 完全戦闘ログのライフサイクルを最適化しました：無効化時や新規戦闘開始時に古いログキャッシュを自動削除し、「戦闘後に自動で戻る」有効時は不要なログ取得をスキップし、ストレージ容量超過時も基本統計の保存を継続します。[更新履歴](CHANGELOG.md)。
+**2026.12.07.3** Tampermonkey 共有 `GM` ストレージ内の大きな設定ライブラリを同期圧縮し、小さな履歴バンドルを統合して、注入前のプリロード容量をさらに削減しました。[更新履歴](CHANGELOG.md)。
 
 ## インストール
 

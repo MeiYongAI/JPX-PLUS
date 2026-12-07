@@ -10,7 +10,7 @@
 
 **[安装 JPX-PLUS](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[交互预览](https://meiyongai.github.io/JPX-PLUS/?lang=zh-CN&page=configs)** · [本次改动](CHANGELOG.md#简体中文)
 
-**2026.12.07.2** 优化战斗日志记录生命周期：关闭记录或开启**自动结束战斗**、以及开始新战斗时自动清理残留日志缓存，自动结束模式下跳过无效日志抓取，并在本地存储配额写满时优雅降级以保障基础统计正常保存。[本次改动](CHANGELOG.md#简体中文)。
+**2026.12.07.3** 同步压缩 Tampermonkey `GM` 共享存储中的大型配置库与设置，并在空闲整理阶段合并零散历史统计包，进一步减小页面注入前的预加载体积。[本次改动](CHANGELOG.md#简体中文)。
 
 ## 安装
 

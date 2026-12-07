@@ -2,7 +2,7 @@
 // @name         JPX-PLUS
 // @namespace    ijpx
 // @author       MeiYongAI
-// @version      2026.12.07.2
+// @version      2026.12.07.3
 // @description  JPX-PLUS
 // @icon         data:image/png;base64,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
 // @run-at       document-start
@@ -55,24 +55,133 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
     const markerKey = root + 'settingsMigrated:' + encode(origin);
     const recordMarker = root + 'recordsMigrated:' + encode(origin);
     const compressedMarker = root + 'recordsCompressed_v1';
+    const settingsPackedMarker = root + 'settingsPacked_v1';
+    const bundlesMergedMarker = root + 'bundlesMerged_v1';
+    const bundleMaxCount = 500;
     let migration = null, compression = null, recordCache = null, recordsMigrated = false, archiveRevision = null;
     const cache = new Map();
     const payloads = new WeakMap();
+    const textEncoder = new TextEncoder(), textDecoder = new TextDecoder();
+    function bytesToBase64(bytes) {
+        let binary = '';
+        for (let offset = 0; offset < bytes.length; offset += 32768)
+            binary += String.fromCharCode(...bytes.subarray(offset, offset + 32768));
+        return btoa(binary);
+    }
+    function base64ToBytes(text) {
+        return Uint8Array.from(atob(text), char => char.charCodeAt(0));
+    }
+    // Compress large settings/config libraries synchronously so Tampermonkey
+    // preloads smaller payloads on every matched page while reads stay sync.
+    function packSync(value) {
+        if (typeof value !== 'string' || value.length < 2048 || value.startsWith('lz1:')) return value;
+        const src = textEncoder.encode(value), n = src.length;
+        if (n < 2048) return value;
+        const head = new Int32Array(16384).fill(-1);
+        const prev = new Int32Array(n).fill(-1);
+        const hash3 = pos => ((src[pos] << 10) ^ (src[pos + 1] << 5) ^ src[pos + 2]) & 16383;
+        const out = [];
+        let litStart = 0, i = 0;
+        const flushLiterals = end => {
+            while (litStart < end) {
+                const chunk = Math.min(64, end - litStart);
+                out.push(chunk - 1);
+                for (let k = 0; k < chunk; k++) out.push(src[litStart + k]);
+                litStart += chunk;
+            }
+        };
+        while (i < n) {
+            let bestLen = 0, bestDist = 0, bestSavings = 0;
+            if (i + 3 <= n) {
+                const h = hash3(i);
+                let p = head[h];
+                for (let steps = 0; p >= 0 && steps < 12; steps++) {
+                    const dist = i - p;
+                    if (dist > 65536) break;
+                    if (src[p] === src[i] && src[p + 1] === src[i + 1] && src[p + 2] === src[i + 2] &&
+                        (bestLen < 3 || (i + bestLen < n && src[p + bestLen] === src[i + bestLen]))) {
+                        let len = 3;
+                        while (len < 131 && i + len < n && src[p + len] === src[i + len]) len++;
+                        const tokenBytes = len <= 6 && dist <= 4096 ? 2 : len >= 4 ? 3 : 0;
+                        if (tokenBytes) {
+                            const savings = len - tokenBytes;
+                            if (savings > bestSavings) {
+                                bestSavings = savings; bestLen = len; bestDist = dist;
+                                if (len === 131) break;
+                            }
+                        }
+                    }
+                    p = prev[p];
+                }
+                prev[i] = head[h];
+                head[h] = i;
+            }
+            if (bestSavings > 0) {
+                flushLiterals(i);
+                const d = bestDist - 1;
+                if (bestLen <= 6 && bestDist <= 4096) {
+                    out.push(0x40 | ((bestLen - 3) << 4) | (d >> 8), d & 0xFF);
+                } else {
+                    out.push(0x80 | (bestLen - 4), d >> 8, d & 0xFF);
+                }
+                for (let k = 1; k < bestLen; k++) {
+                    const pos = i + k;
+                    if (pos + 3 <= n) {
+                        const h = hash3(pos);
+                        prev[pos] = head[h];
+                        head[h] = pos;
+                    }
+                }
+                i += bestLen;
+                litStart = i;
+            } else {
+                i++;
+            }
+        }
+        flushLiterals(n);
+        const packed = 'lz1:' + bytesToBase64(Uint8Array.from(out));
+        return packed.length < value.length ? packed : value;
+    }
+    function unpackSync(value) {
+        if (typeof value !== 'string' || !value.startsWith('lz1:')) return value;
+        const src = base64ToBytes(value.slice(4));
+        let cap = Math.max(src.length * 2, 256), out = new Uint8Array(cap), len = 0;
+        const ensure = need => {
+            if (len + need <= cap) return;
+            while (len + need > cap) cap *= 2;
+            const next = new Uint8Array(cap); next.set(out.subarray(0, len)); out = next;
+        };
+        for (let i = 0; i < src.length;) {
+            const tag = src[i++];
+            if (tag < 0x40) {
+                const count = tag + 1;
+                ensure(count);
+                out.set(src.subarray(i, i + count), len);
+                i += count; len += count;
+            } else if (tag < 0x80) {
+                const count = ((tag >> 4) & 3) + 3;
+                const dist = (((tag & 0x0F) << 8) | src[i++]) + 1;
+                ensure(count);
+                for (let k = 0; k < count; k++) { out[len] = out[len - dist]; len++; }
+            } else {
+                const count = (tag & 0x7F) + 4;
+                const dist = ((src[i++] << 8) | src[i++]) + 1;
+                ensure(count);
+                for (let k = 0; k < count; k++) { out[len] = out[len - dist]; len++; }
+            }
+        }
+        return textDecoder.decode(out.subarray(0, len));
+    }
     // Userscript managers preload GM storage before injection. Keep the large
     // record payload compressed; stamina/ordering metadata stays directly readable.
     async function pack(value) {
         const stream = new Blob([JSON.stringify(value)]).stream().pipeThrough(new CompressionStream('gzip'));
-        const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
-        let binary = '';
-        for (let offset = 0; offset < bytes.length; offset += 32768)
-            binary += String.fromCharCode(...bytes.subarray(offset, offset + 32768));
-        return 'gzip:' + btoa(binary);
+        return 'gzip:' + bytesToBase64(new Uint8Array(await new Response(stream).arrayBuffer()));
     }
     async function unpack(value) {
         if (typeof value !== 'string') return value; // Existing uncompressed archives.
         if (!value.startsWith('gzip:')) throw new Error('Unknown JPX archive encoding');
-        const bytes = Uint8Array.from(atob(value.slice(5)), char => char.charCodeAt(0));
-        const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+        const stream = new Blob([base64ToBytes(value.slice(5))]).stream().pipeThrough(new DecompressionStream('gzip'));
         return JSON.parse(await new Response(stream).text());
     }
     function payload(event) {
@@ -131,7 +240,7 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
         if (compaction) return compaction;
         compaction = (async () => {
             const all = keys();
-            if (!packDue() && !pruneDue(all) && settledKeys(all).length < bundleMinimum) return;
+            if (!packDue() && get(settingsPackedMarker) && !pruneDue(all) && settledKeys(all).length < bundleMinimum && get(bundlesMergedMarker)) return;
             const lock = get(root + 'compacting');
             if (lock && lock.until > now()) return;
             set(root + 'compacting', { until: now() + 60000 });
@@ -167,6 +276,15 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
                 set(packedMarker, true);
             } catch (error) { set(packPending, true); throw error; }
         }
+        if (!get(settingsPackedMarker)) {
+            for (const key of all.filter(key => key.startsWith(settingPrefix))) {
+                const entry = get(key);
+                if (typeof entry?.value !== 'string' || entry.value.length < 2048 || entry.value.startsWith('lz1:')) continue;
+                const packed = packSync(entry.value);
+                if (packed !== entry.value) replace(key, entry, { ...entry, value: packed });
+            }
+            set(settingsPackedMarker, true);
+        }
         if (pruneDue(all)) {
             gm.remove(prunePending);
             try { await prune(all, replace); set(prunedMarker, true); }
@@ -175,22 +293,48 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
         }
         const settled = [];
         for (const key of settledKeys(all)) { const event = get(key); if (event?.order) settled.push([key, event]); }
-        if (settled.length >= bundleMinimum) {
-            const events = [];
-            for (const [, event] of settled) events.push({ ...event, record: await unpack(event.record) });
-            events.sort((a, b) => a.order.localeCompare(b.order));
-            const packed = await pack(events);
-            checkReset(reset);
-            // Bundle first: an interrupted pass leaves duplicates, which reads
-            // collapse by receipt order, never a missing result.
-            set(root + 'bundle:' + events.at(-1).order, { order: events.at(-1).order, count: events.length, events: packed });
-            for (const [key, event] of settled) {
-                if (JSON.stringify(get(key)) !== JSON.stringify(event)) continue;
-                gm.remove(key);
-                // Day pointers serve only today's stamina lookup.
-                if (event.stamina) gm.remove(root + 'day:' + event.stamina.world + ':' + event.stamina.date + ':' + encode(event.id));
+        if (settled.length >= bundleMinimum || !get(bundlesMergedMarker)) {
+            const existingBundles = all.filter(key => key.startsWith(root + 'bundle:'))
+                .map(key => [key, get(key)]).filter(([, b]) => b && b.count < bundleMaxCount);
+            const mergeBundles = (settled.length >= bundleMinimum && existingBundles.length >= 1) || existingBundles.length >= 2;
+            if (settled.length >= bundleMinimum || mergeBundles) {
+                const combined = new Map();
+                for (const [, event] of settled) combined.set(event.order, { ...event, record: await unpack(event.record) });
+                if (mergeBundles) {
+                    for (const [, bundle] of existingBundles) {
+                        for (const event of await unpack(bundle.events)) combined.set(event.order, event);
+                    }
+                }
+                const sorted = [...combined.values()].sort((a, b) => a.order.localeCompare(b.order));
+                const chunks = [];
+                for (let offset = 0; offset < sorted.length; offset += bundleMaxCount) {
+                    const slice = sorted.slice(offset, offset + bundleMaxCount);
+                    chunks.push([root + 'bundle:' + slice.at(-1).order, { order: slice.at(-1).order, count: slice.length, events: await pack(slice) }]);
+                }
+                checkReset(reset);
+                // Bundle first: an interrupted pass leaves duplicates, which reads
+                // collapse by receipt order, never a missing result.
+                const createdKeys = new Set();
+                for (const [bKey, bVal] of chunks) {
+                    createdKeys.add(bKey);
+                    set(bKey, bVal);
+                }
+                for (const [key, event] of settled) {
+                    if (JSON.stringify(get(key)) !== JSON.stringify(event)) continue;
+                    gm.remove(key);
+                    // Day pointers serve only today's stamina lookup.
+                    if (event.stamina) gm.remove(root + 'day:' + event.stamina.world + ':' + event.stamina.date + ':' + encode(event.id));
+                }
+                if (mergeBundles) {
+                    for (const [bKey] of existingBundles) {
+                        if (!createdKeys.has(bKey)) gm.remove(bKey);
+                    }
+                }
+                set(bundlesMergedMarker, true);
+                recordCache = null; notify('records');
+            } else {
+                set(bundlesMergedMarker, true);
             }
-            recordCache = null; notify('records');
         }
     }
     // A payload is dead once a later delete names its ID or a later replacing
@@ -253,13 +397,16 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
                 } catch { /* Keep the original snapshot, including malformed legacy data. */ }
                 if (Number.isFinite(value?.lastUpdate) && Number.isFinite(value.staminaCost) && value.staminaCost >= 0)
                     set(root + 'legacyStamina:' + (key.endsWith('_isekai') ? 'Isekai' : 'Persistent') + ':' + day(value.lastUpdate) + ':' + encode(origin), value.staminaCost);
-            } else if (key !== 'jpx_cleanupRequest' && get(settingPrefix + key) === null) set(settingPrefix + key, { value: raw, source: origin });
+            } else if (key !== 'jpx_cleanupRequest' && get(settingPrefix + key) === null) set(settingPrefix + key, { value: packSync(raw), source: origin });
         }
         set(markerKey, true); set(packPending, true);
         notify('migration');
     }
     function readSetting(key) {
-        if (!cache.has(key)) cache.set(key, get(settingPrefix + key)?.value ?? null);
+        if (!cache.has(key)) {
+            const raw = get(settingPrefix + key)?.value ?? null;
+            cache.set(key, raw === null ? null : unpackSync(raw));
+        }
         return cache.get(key);
     }
     function writeSetting(key, value) {
@@ -270,13 +417,14 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
         if (config(key)) {
             // Save the proposed value too: simultaneous edits from different
             // domains cannot erase either user's version even without GM CAS.
-            const current = get(settingPrefix + key)?.value ?? null;
+            const rawCurrent = get(settingPrefix + key)?.value ?? null;
+            const current = rawCurrent === null ? null : unpackSync(rawCurrent);
             const revisionKey = root + 'revision:' + encode(key) + ':' + encode(origin);
             if (current !== null) set(revisionKey + ':previous', { key, value: current, at: now(), source: origin });
             set(revisionKey + ':proposed', { key, value, at: now(), source: origin });
             set(packPending, true);
         }
-        set(settingPrefix + key, { value, source: origin });
+        set(settingPrefix + key, { value: value === null ? null : packSync(value), source: origin });
         cache.set(key, value);
         notify(key);
     }
@@ -309,12 +457,14 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
             // A notification is an invalidation, never the source of truth.
             // Refresh every cached setting so concurrent notifications coalesce.
             for (const [key, oldValue] of cache) {
-                const newValue = get(settingPrefix + key)?.value ?? null;
+                const rawNew = get(settingPrefix + key)?.value ?? null;
+                const newValue = rawNew === null ? null : unpackSync(rawNew);
                 cache.set(key, newValue);
                 if (newValue !== oldValue) emit({ key, oldValue, newValue });
             }
             if (setting(change.key) && !cache.has(change.key)) {
-                const newValue = get(settingPrefix + change.key)?.value ?? null;
+                const rawNew = get(settingPrefix + change.key)?.value ?? null;
+                const newValue = rawNew === null ? null : unpackSync(rawNew);
                 cache.set(change.key, newValue); emit({ key: change.key, oldValue: null, newValue });
             }
             if (recordsChanged) emit({ key: 'jpx_recordsChanged' });
@@ -521,7 +671,7 @@ const settingsPlugins = new Map();
 // Generic extension tabs remain supported. Store credentials stay in this sandbox.
 window.JPXPlus = Object.freeze({
     apiVersion: 1,
-    version: '2026.12.07.2',
+    version: '2026.12.07.3',
     features: Object.freeze({ configManagement: true, monsterDatabase: true }),
     getBattleTiming: () => Object.freeze({ ...jpxBattleTiming }),
     migrateLegacyConfigs: entries => migrateJpxLegacyConfigs(entries),

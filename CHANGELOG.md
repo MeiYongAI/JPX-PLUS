@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026.12.07.3
+
+- Synchronously compressed large shared settings (`jpx_configLibrary_v1`, `jpx_cfgBattle`, etc.) in `GM` storage and packed existing uncompressed entries during idle compaction, cutting Tampermonkey preload size without changing synchronous reads.
+- Consolidated small historical `bundle:` entries into larger chunks during compaction to reduce `GM` key count and improve compression ratio.
+
+### 简体中文
+
+- 为 `GM` 共享存储中的大型配置与配置库（如 `jpx_configLibrary_v1`、`jpx_cfgBattle` 等）新增同步压缩（读取保持同步零异步），并在空闲整理时自动压缩既有未压缩配置，进一步缩小 Tampermonkey 注入前的预加载体积。
+- 在空闲整理阶段将零散的小 `bundle:` 历史包合并为更大分块，减少 `GM` 键数量并提升 gzip 压缩率。
+
 ## 2026.12.07.2
 
 - Cleaned up stale `battleLogRecord` storage when full battle log recording is disabled, superseded by **Auto finish battle**, or starting a fresh Round 1 / Random Encounter battle.
