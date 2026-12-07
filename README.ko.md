@@ -10,7 +10,7 @@ HentaiVerse용 JPX 확장 유저스크립트입니다. 여러 설정을 저장�
 
 **[JPX-PLUS 설치](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[미리보기](https://meiyongai.github.io/JPX-PLUS/?lang=en&page=configs)** · [변경 내역](CHANGELOG.md)
 
-**2026.12.07.4** `#jpx-records` 진입 방식을 리팩터링하여 메인 스크립트를 `@run-at document-start`에서 `@run-at document-end`로 전환했습니다. 일반 페이지의 HTML 파싱과 HVUT 첫 렌더링 전 지연을 줄입니다. [변경 내역](CHANGELOG.md)。
+**2026.12.07.5** 전투 기록을 각 사이트별 `IndexedDB`로 되돌려(기존 `GM` 기록 자동 이전 및 정리 포함) Tampermonkey `GM` 저장소에는 공유 설정, 설정 라이브러리, 오늘의 스태미나만 남겼습니다. [변경 내역](CHANGELOG.md)。
 
 ## 설치
 

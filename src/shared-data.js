@@ -1,5 +1,6 @@
-// One userscript-owned data store for the primary and alt hosts. Native storage
-// remains untouched as a migration backup; transient battle logs stay local.
+// One userscript-owned data store for sharing settings and today's stamina quota
+// between the primary and alt hosts. Battle records stay in per-origin IndexedDB;
+// transient battle logs stay in per-origin localStorage.
 function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.now, uuid = () => crypto.randomUUID() }) {
     const root = 'jpx_shared_v1:', settingPrefix = root + 'setting:';
     const enabled = !!gm && ['get', 'set', 'list', 'listen'].every(key => typeof gm[key] === 'function');
@@ -10,7 +11,8 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
     const worldOf = record => record.world === 'Isekai' ? 'Isekai' : 'Persistent';
     const idOf = record => JSON.stringify([worldOf(record), record.timestamp]);
     const encode = value => encodeURIComponent(value);
-    const resultKey = record => root + 'result:' + encode(idOf(record));
+    const legacyArchiveKey = key => key.startsWith(root + 'legacyRecords:') || key.startsWith(root + 'bundle:') || key.startsWith(root + 'result:') || key.startsWith(root + 'batch:');
+    const staminaDayPrefix = root + 'staminaDay:';
     let lastStamp = 0;
     const stamp = () => {
         const observed = enabled ? Number(String(get(root + 'change')?.nonce || '').split(':')[0]) || 0 : 0;
@@ -20,15 +22,10 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
     const get = (key, fallback = null) => { const value = gm.get(key, fallback); if (value?.then) throw new Error('JPX shared data requires synchronous GM storage'); return value; };
     const set = (key, value) => { const result = gm.set(key, value); if (result?.then) throw new Error('JPX shared data requires synchronous GM storage'); };
     const keys = () => { const value = gm.list(); if (!Array.isArray(value)) throw new Error('JPX shared data cannot enumerate storage'); return value; };
-    const notify = key => { try { const nonce = stamp(); if (['records', 'migration'].includes(key)) set(root + 'recordsRevision', nonce); set(root + 'change', { key, nonce }); } catch (error) { console.warn('JPX shared data was saved; notification failed.', error); } };
+    const notify = key => { try { const nonce = stamp(); set(root + 'change', { key, nonce }); } catch (error) { console.warn('JPX shared data was saved; notification failed.', error); } };
     const legacyKey = root + 'legacy:' + encode(origin);
     const markerKey = root + 'settingsMigrated:' + encode(origin);
-    const recordMarker = root + 'recordsMigrated:' + encode(origin);
-    const compressedMarker = root + 'recordsCompressed_v1';
     const settingsPackedMarker = root + 'settingsPacked_v1';
-    const bundlesMergedMarker = root + 'bundlesMerged_v1';
-    const bundleMaxCount = 500;
-    let migration = null, compression = null, recordCache = null, recordsMigrated = false, archiveRevision = null;
     const cache = new Map();
     const payloads = new WeakMap();
     const textEncoder = new TextEncoder(), textDecoder = new TextDecoder();
@@ -159,49 +156,16 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
         return payloads.get(event);
     }
     function checkReset(before) {
-        if (get(root + 'reset') !== before) throw new Error('JPX data was reset while saving records');
+        if (get(root + 'reset') !== before) throw new Error('JPX data was reset while updating shared storage');
     }
-    async function compressRecords() {
-        if (get(compressedMarker)) return;
-        if (compression) return compression;
-        compression = (async () => {
-            const reset = get(root + 'reset');
-            for (const key of keys()) {
-                const field = key.startsWith(root + 'result:') ? 'record'
-                    : key.startsWith(root + 'legacyRecords:') || key.startsWith(root + 'batch:') ? 'records' : null;
-                if (!field) continue;
-                const event = get(key);
-                if (!event?.[field] || typeof event[field] === 'string') continue;
-                const packed = await pack(event[field]);
-                checkReset(reset);
-                const current = get(key);
-                if (!current || typeof current[field] === 'string') continue;
-                if (JSON.stringify(current) !== JSON.stringify(event)) throw new Error('JPX archive changed during compression');
-                set(key, { ...event, [field]: packed });
-            }
-            set(compressedMarker, true);
-            recordCache = null; notify('records');
-        })();
-        try { await compression; } finally { compression = null; }
-    }
-    // Recovery copies and settled results are rarely read, yet the manager loads
-    // them before every page. Pack copies once their host has migrated, and fold
-    // results older than the stamina window into one bundle per pass.
-    // Decide from key names alone: ordinary page loads must not read payloads.
-    const packPending = root + 'packPending', packedMarker = root + 'recoveryPacked_v1', settledDays = 1, bundleMinimum = 20;
+    const packPending = root + 'packPending', packedMarker = root + 'recoveryPacked_v1';
     const packDue = () => !!get(packPending) || !get(packedMarker);
-    const prunePending = root + 'prunePending', prunedMarker = root + 'archivePruned_v1';
-    const pruneDue = all => !!get(prunePending) || !get(prunedMarker) && all.some(key => key.startsWith(root + 'batch:'));
-    const settledKeys = all => {
-        const cutoff = day(now() - settledDays * 86400000);
+    const staleStaminaKeys = all => {
+        const today = day(now());
         return all.filter(key => {
-            if (!key.startsWith(root + 'result:')) return false;
-            // Receipt IDs carry the battle timestamp: "YYYY-MM-DD hh:mm:ss" or epoch ms.
-            try {
-                const stamp = JSON.parse(decodeURIComponent(key.slice((root + 'result:').length)))[1];
-                const date = Number.isFinite(Number(stamp)) && String(stamp).trim() ? day(Number(stamp)) : /^\d{4}-\d{2}-\d{2}/.test(stamp) ? stamp.slice(0, 10) : '';
-                return !!date && date < cutoff;
-            } catch { return false; }
+            if (!key.startsWith(staminaDayPrefix)) return false;
+            const parts = key.slice(staminaDayPrefix.length).split(':');
+            return !!parts[1] && parts[1] < today;
         });
     };
     let compaction = null;
@@ -210,7 +174,7 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
         if (compaction) return compaction;
         compaction = (async () => {
             const all = keys();
-            if (!packDue() && get(settingsPackedMarker) && !pruneDue(all) && settledKeys(all).length < bundleMinimum && get(bundlesMergedMarker)) return;
+            if (!packDue() && get(settingsPackedMarker) && !staleStaminaKeys(all).length) return;
             const lock = get(root + 'compacting');
             if (lock && lock.until > now()) return;
             set(root + 'compacting', { until: now() + 60000 });
@@ -255,94 +219,7 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
             }
             set(settingsPackedMarker, true);
         }
-        if (pruneDue(all)) {
-            gm.remove(prunePending);
-            try { await prune(all, replace); set(prunedMarker, true); }
-            catch (error) { set(prunePending, true); throw error; }
-            recordCache = null; notify('records');
-        }
-        const settled = [];
-        for (const key of settledKeys(all)) { const event = get(key); if (event?.order) settled.push([key, event]); }
-        if (settled.length >= bundleMinimum || !get(bundlesMergedMarker)) {
-            const existingBundles = all.filter(key => key.startsWith(root + 'bundle:'))
-                .map(key => [key, get(key)]).filter(([, b]) => b && b.count < bundleMaxCount);
-            const mergeBundles = (settled.length >= bundleMinimum && existingBundles.length >= 1) || existingBundles.length >= 2;
-            if (settled.length >= bundleMinimum || mergeBundles) {
-                const combined = new Map();
-                for (const [, event] of settled) combined.set(event.order, { ...event, record: await unpack(event.record) });
-                if (mergeBundles) {
-                    for (const [, bundle] of existingBundles) {
-                        for (const event of await unpack(bundle.events)) combined.set(event.order, event);
-                    }
-                }
-                const sorted = [...combined.values()].sort((a, b) => a.order.localeCompare(b.order));
-                const chunks = [];
-                for (let offset = 0; offset < sorted.length; offset += bundleMaxCount) {
-                    const slice = sorted.slice(offset, offset + bundleMaxCount);
-                    chunks.push([root + 'bundle:' + slice.at(-1).order, { order: slice.at(-1).order, count: slice.length, events: await pack(slice) }]);
-                }
-                checkReset(reset);
-                // Bundle first: an interrupted pass leaves duplicates, which reads
-                // collapse by receipt order, never a missing result.
-                const createdKeys = new Set();
-                for (const [bKey, bVal] of chunks) {
-                    createdKeys.add(bKey);
-                    set(bKey, bVal);
-                }
-                for (const [key, event] of settled) {
-                    if (JSON.stringify(get(key)) !== JSON.stringify(event)) continue;
-                    gm.remove(key);
-                    // Day pointers serve only today's stamina lookup.
-                    if (event.stamina) gm.remove(root + 'day:' + event.stamina.world + ':' + event.stamina.date + ':' + encode(event.id));
-                }
-                if (mergeBundles) {
-                    for (const [bKey] of existingBundles) {
-                        if (!createdKeys.has(bKey)) gm.remove(bKey);
-                    }
-                }
-                set(bundlesMergedMarker, true);
-                recordCache = null; notify('records');
-            } else {
-                set(bundlesMergedMarker, true);
-            }
-        }
-    }
-    // A payload is dead once a later delete names its ID or a later replacing
-    // import clears the archive: replay can never surface it again. Receipts
-    // keep their order and stamina, so daily charges are unchanged; delete
-    // events stay (packed) for legacy archives a host may still migrate.
-    async function prune(all, replace) {
-        const batches = all.filter(key => key.startsWith(root + 'batch:')).map(key => [key, get(key)]).filter(([, event]) => event);
-        let cleared = '';
-        const removed = new Map();
-        for (const [, event] of batches) {
-            if (event.type === 'import' && !event.merge) { if (event.order > cleared) cleared = event.order; }
-            else if (event.type === 'delete') for (const id of await unpack(event.ids)) if (!(removed.get(id) > event.order)) removed.set(id, event.order);
-        }
-        if (!cleared && !removed.size) return;
-        const dead = (id, order) => cleared > order || (removed.get(id) ?? '') > order;
-        const strip = ({ record, ...receipt }) => receipt;
-        for (const key of all.filter(key => key.startsWith(root + 'legacyRecords:'))) {
-            const archive = get(key); if (!archive) continue;
-            const records = await unpack(archive.records), kept = records.filter(record => !dead(idOf(record), ''));
-            if (kept.length < records.length) replace(key, archive, { ...archive, records: await pack(kept) });
-        }
-        for (const [key, event] of batches) {
-            if (event.type === 'import') {
-                const records = await unpack(event.records), kept = records.filter(record => !dead(idOf(record), event.order));
-                if (kept.length < records.length) replace(key, event, { ...event, records: await pack(kept) });
-            } else if (event.type === 'delete' && Array.isArray(event.ids)) replace(key, event, { ...event, ids: await pack(event.ids) });
-        }
-        for (const key of all.filter(key => key.startsWith(root + 'result:'))) {
-            const event = get(key);
-            if (event?.record && dead(event.id, event.order)) replace(key, event, strip(event));
-        }
-        for (const key of all.filter(key => key.startsWith(root + 'bundle:'))) {
-            const bundle = get(key); if (!bundle) continue;
-            const events = await unpack(bundle.events);
-            if (!events.some(event => event.record && dead(event.id, event.order))) continue;
-            replace(key, bundle, { ...bundle, events: await pack(events.map(event => event.record && dead(event.id, event.order) ? strip(event) : event)) });
-        }
+        for (const key of staleStaminaKeys(all)) gm.remove(key);
     }
     function baseline(world, date) {
         const override = get(root + 'staminaBase:' + world + ':' + date);
@@ -420,10 +297,6 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
             if (!enabled || !change || lastChange === change.nonce) return;
             lastChange = change.nonce;
             lastStamp = Math.max(lastStamp, Number(String(change.nonce || '').split(':')[0]) || 0);
-            const nextRevision = get(root + 'recordsRevision');
-            const recordsChanged = nextRevision !== archiveRevision;
-            archiveRevision = nextRevision;
-            if (recordsChanged) recordCache = null;
             // A notification is an invalidation, never the source of truth.
             // Refresh every cached setting so concurrent notifications coalesce.
             for (const [key, oldValue] of cache) {
@@ -437,35 +310,12 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
                 const newValue = rawNew === null ? null : unpackSync(rawNew);
                 cache.set(change.key, newValue); emit({ key: change.key, oldValue: null, newValue });
             }
-            if (recordsChanged) emit({ key: 'jpx_recordsChanged' });
     }
     if (enabled) {
         migrateSettings();
-        archiveRevision = get(root + 'recordsRevision');
         gm.listen(root + 'change', (_key, _old, change, remote) => { if (remote) refresh(change); });
     }
-    async function ensureRecords(readLegacy) {
-        if (!enabled) return;
-        if (!recordsMigrated && !get(recordMarker)) {
-            if (!migration) migration = (async () => {
-                const reset = get(root + 'reset');
-                const records = await pack(reset ? [] : await readLegacy());
-                checkReset(reset);
-                // A single committed value makes migration atomic and retryable.
-                set(root + 'legacyRecords:' + encode(origin), { origin, records });
-                set(recordMarker, true);
-                recordCache = null; notify('records');
-            })();
-            try { await migration; } finally { migration = null; }
-        }
-        recordsMigrated = true;
-        await compressRecords();
-        await compactStorage();
-    }
-    function operations() {
-        const currentRevision = get(root + 'recordsRevision');
-        if (currentRevision !== archiveRevision) { archiveRevision = currentRevision; recordCache = null; }
-        if (recordCache) return recordCache;
+    function legacyOperations() {
         const result = { legacy: [], results: [], bundles: [], batches: [], baselines: new Map(), overrides: new Map() };
         for (const key of keys()) {
             if (key.startsWith(root + 'legacyRecords:')) result.legacy.push(get(key));
@@ -478,21 +328,15 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
             } else if (key.startsWith(root + 'staminaBase:')) result.overrides.set(key.slice((root + 'staminaBase:').length), get(key, 0));
         }
         result.legacy.sort((a, b) => a.origin.localeCompare(b.origin));
-        recordCache = result; return result;
+        return result;
     }
-    function stamina(world, date, exclude) {
-        let used = baseline(world, date);
-        // Load only today's receipts, never all historical battle payloads.
-        for (const key of keys()) if (key.startsWith(root + 'day:' + world + ':' + date + ':')) {
-            const item = get(get(key));
-            if (item?.stamina?.date === date && item.id !== exclude) used += item.stamina.used;
-        }
-        return Math.round(used * 100) / 100;
+    function hasLegacyRecords() {
+        return enabled && keys().some(legacyArchiveKey);
     }
-    async function allRecords() {
-        const ops = operations(), map = new Map(), receipts = new Map();
+    // Extract any pre-2026.12.07.5 GM archive once so it can be stored in per-origin IndexedDB.
+    async function extractLegacyRecords() {
+        const ops = legacyOperations(), map = new Map(), receipts = new Map();
         for (const batch of ops.legacy) for (const record of await payload(batch)) { const id = idOf(record); if (!map.has(id)) map.set(id, clone(record)); }
-        // A receipt can briefly exist both loose and bundled; its order is unique.
         for (const bundle of ops.bundles) {
             if (!payloads.has(bundle)) payloads.set(bundle, unpack(bundle.events));
             for (const event of await payloads.get(bundle)) receipts.set(event.order, event);
@@ -507,9 +351,7 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
                 for (const record of await payload(event)) { const id = idOf(record); if (!event.merge || !map.has(id)) map.set(id, clone(record)); }
             } else if (event.type === 'delete') for (const id of await unpack(event.ids)) map.delete(id);
         }
-        // Allocate daily free stamina once in deterministic completion order,
-        // including concurrent results. Archive deletion never erases usage.
-        const totals = new Map();
+        const today = day(now()), totals = new Map(), staminaEntries = [];
         for (const event of results.sort((a, b) => a.order.localeCompare(b.order))) {
             const cost = event.stamina; if (!cost) continue;
             const key = cost.world + ':' + cost.date;
@@ -521,45 +363,69 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
                 record.revenueRecords.staminaCost = charged;
                 record.revenueRecords.finalProfit = Math.round((record.revenueRecords.totalProfit - charged * cost.unitPrice) * 10) / 10;
             }
+            if (cost.date === today) staminaEntries.push({ record: record || { world: cost.world, timestamp: JSON.parse(event.id)[1] }, stamina: cost });
         }
-        return [...map.values()];
+        const records = [...map.values()].map(record => {
+            delete record.sharedResult; delete record.sharedStamina; return record;
+        });
+        return { records, staminaEntries };
     }
-    async function saveResult(record, cost) {
-        const key = resultKey(record);
-        if (get(key)) return;
-        const reset = get(root + 'reset'), order = stamp(), saved = clone(record); saved.sharedResult = order;
-        const event = { order, id: idOf(record), record: saved };
-        if (cost) event.stamina = clone(cost);
-        event.record = await pack(saved);
-        checkReset(reset);
-        if (get(key)) return;
-        // Write the small lookup before the atomic receipt. An interrupted write
-        // leaves an inert pointer, never an unrecorded charge. Stable receipt IDs
-        // also deduplicate two hosts settling the same battle around midnight.
-        if (event.stamina) set(root + 'day:' + event.stamina.world + ':' + event.stamina.date + ':' + encode(event.id), key);
-        set(key, event); recordCache = null; notify('records');
+    function markLegacyRecordsUnpacked(forcePurge = false) {
+        if (!enabled) return false;
+        const all = keys();
+        if (!all.some(legacyArchiveKey)) return true;
+        set(root + 'recordsUnpacked:' + encode(origin), now());
+        const migrated = keys().filter(key => key.startsWith(root + 'recordsMigrated:')).map(key => key.slice((root + 'recordsMigrated:').length));
+        const unpackedTimes = keys().filter(key => key.startsWith(root + 'recordsUnpacked:')).map(key => Number(get(key, 0)) || 0);
+        const allUnpacked = migrated.every(suffix => !!get(root + 'recordsUnpacked:' + suffix));
+        const expired = unpackedTimes.length > 0 && now() - Math.min(...unpackedTimes) >= 7 * 86400000;
+        if (!forcePurge && !allUnpacked && !expired) return false;
+        const transient = new Set([root + 'recordsCompressed_v1', root + 'bundlesMerged_v1', root + 'archivePruned_v1', root + 'prunePending', root + 'recordsRevision', root + 'compacting']);
+        for (const key of keys()) {
+            if (legacyArchiveKey(key) || key.startsWith(root + 'day:') || key.startsWith(root + 'recordsMigrated:') || key.startsWith(root + 'recordsUnpacked:') || transient.has(key)) {
+                gm.remove(key);
+            }
+        }
+        return true;
     }
-    function batch(value) {
-        const order = stamp();
-        // Deleted payloads are dropped later, in the idle compaction pass.
-        if (value.type === 'delete' || value.type === 'import' && !value.merge) set(prunePending, true);
-        set(root + 'batch:' + order, { ...value, order }); recordCache = null; notify('records');
+    function stamina(world, date, exclude) {
+        let used = baseline(world, date);
+        const seen = new Set();
+        const bucket = get(staminaDayPrefix + world + ':' + date);
+        if (bucket?.items) {
+            for (const [id, amount] of Object.entries(bucket.items)) {
+                seen.add(id);
+                if (id !== exclude && Number.isFinite(amount)) used += amount;
+            }
+        }
+        for (const key of keys()) if (key.startsWith(root + 'day:' + world + ':' + date + ':')) {
+            const item = get(get(key));
+            if (item?.stamina?.date === date && item.id !== exclude && !seen.has(item.id)) used += item.stamina.used;
+        }
+        return Math.round(used * 100) / 100;
+    }
+    function recordStamina(record, cost) {
+        if (!enabled || !cost) return;
+        const world = cost.world || worldOf(record), date = cost.date || day(now()), id = idOf(record);
+        const key = staminaDayPrefix + world + ':' + date;
+        const bucket = get(key) || { items: {} };
+        const items = { ...(bucket.items || {}) };
+        if (Object.hasOwn(items, id)) return;
+        items[id] = cost.used;
+        set(key, { items });
+        for (const stale of staleStaminaKeys(keys())) gm.remove(stale);
+        notify('stamina');
     }
     function reset() {
-        // Retain migration markers so another host's old native database cannot
+        // Retain settings migration markers so another host's old native settings cannot
         // resurrect data after the user explicitly resets the shared store.
-        for (const key of keys()) if (key.startsWith(root) && !key.includes('Migrated:') && key !== settingPrefix + 'jpx_cleanupRequest') gm.remove(key);
+        for (const key of keys()) if (key.startsWith(root) && !key.startsWith(root + 'settingsMigrated:') && key !== settingPrefix + 'jpx_cleanupRequest') gm.remove(key);
         set(root + 'reset', stamp());
-        cache.clear(); recordCache = null; notify('records');
+        cache.clear(); notify('reset');
     }
-    return { enabled, storage, idOf, ensureRecords, allRecords, saveResult, stamina,
+    return { enabled, storage, idOf, stamina, recordStamina, hasLegacyRecords, extractLegacyRecords, markLegacyRecordsUnpacked,
         refresh() { if (enabled) refresh(get(root + 'change')); },
-        async importRecords(records, merge) {
-            const reset = get(root + 'reset'), packed = await pack(records);
-            checkReset(reset);
-            batch({ type: 'import', records: packed, merge });
-        },
-        deleteRecords: ids => batch({ type: 'delete', ids }), reset,
+        reset,
         usage: world => ({ lastUpdate: now(), staminaCost: stamina(world, day(now())) }),
         // Recovery copies may be packed; callers receive them restored.
         backups: () => enabled ? Promise.all(keys().filter(key => key.startsWith(root + 'legacy:')).map(async key => {
@@ -571,7 +437,7 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
         compact: compactStorage,
         baseline, setBaseline(world, date, value) {
             if (!Number.isFinite(value) || value < 0) throw new Error('Invalid stamina baseline');
-            set(root + 'staminaBase:' + world + ':' + date, value); recordCache = null; notify('records');
+            set(root + 'staminaBase:' + world + ':' + date, value); notify('stamina');
         },
         restore(snapshot) { for (const [key, value] of Object.entries(snapshot.values)) if (config(key)) { if (value === null) storage.removeItem(key); else storage.setItem(key, value); } }
     };

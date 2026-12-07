@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         JPX-PLUS Traditional Chinese (Taiwan) Language Pack
 // @namespace    ijpx
-// @version      2026.12.07.4
+// @version      2026.12.07.5
 // @description  JPX-PLUS 繁體中文（台灣）語言包；請只啟用一個 JPX-PLUS 語言包。
 // @run-at       document-start
 // @match        *://*.hentaiverse.org/*
@@ -1290,7 +1290,7 @@
         "historySection": "之前的共用設定",
         "quotaShort": "共用前已用體力",
         "restoreAction": "還原",
-        "scope": "同一份腳本在主站與 alt 共用設定、戰鬥記錄及每日體力，兩個世界分開儲存。首次開啟的站點提供初始設定，兩站的舊設定都保留在下方。",
+        "scope": "同一份腳本在主站與 alt 共用設定與當日體力，兩個世界分開儲存；歷史戰鬥記錄依站點各自儲存在本地（可透過匯出/匯入合併）。首次開啟的站點提供初始設定，兩站的舊設定都保留在下方。",
         "backup": "下載共用前的設定",
         "restore": "還原此站點的舊設定",
         "confirm": "將這份備份用於兩個站點？目前設定會保留，之後可以還原。自動戰鬥將暫停。",
@@ -1300,7 +1300,7 @@
         "quotaHelp": "舊資料可能包含重複戰鬥，所以先取兩站中較大的體力消耗，不直接相加。請先各開啟一次兩站，需要時在這裡修正今天共用前的消耗。之後的戰鬥另外累計。",
         "save": "儲存",
         "saved": "已儲存",
-        "resetScope": "這也會刪除主站與 alt 共用的設定及戰鬥記錄，包括兩個世界。",
+        "resetScope": "這也會刪除主站與 alt 共用的設定及當日體力，包括兩個世界。",
         "fail": "共用資料儲存失敗，原資料已保留。"
     };
     window.jpxI18N = { ...window.jpxI18N, ...i18n };

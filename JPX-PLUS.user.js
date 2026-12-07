@@ -2,7 +2,7 @@
 // @name         JPX-PLUS
 // @namespace    ijpx
 // @author       MeiYongAI
-// @version      2026.12.07.4
+// @version      2026.12.07.5
 // @description  JPX-PLUS
 // @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAGdklEQVR4AeyZW2wUVRjHvxkqiBAFqSigQuoFEiAhEa2GbAUCmijSlIv4oJFwFQn6YqvR6IOJRlpeFBEplGDCA4hAimiiICBL1SomJEACKg2IgJZyMyCCZY7nN2E2ZZjZnZndtrvbbvr1zLl98//958zZzYwpAT/xj+b1ji+bOTVePXvhzuqZn+2qnvVNvHrW9mwItKAprrXZGrXWgFiS0gCddBzJpeC/02IYn1rWlfJzjedLjzc0jT3+28nRWRFaC5rQJlojWtGM9lRG+BoQXzmjiCQiasulC5dL92w7KLWLd8jy8o3G2oVfF2xa8q18vnRnVgRa0IQ2NKIVzWiHARY/IzwNYBmpy8ZeZalJ9Zv3yidvbS6o/2Kf/Hn4lF+erGlHI1ptzVo7DLDA5CXyOgPiy2fNYRnpRDetq9pi7Nn+i9e8nGhDOwywwGSzuZRfY4DtkpJlh/ceE5bV2cbzruG5V4UBFphEs9mMLTASBnCfKCWrTjQ0yVerfmgxJD8OYYINRlgdqoQBqtmoVKK671z3s9OXdyVsMMLqwNkG8HVhiDH5py/3GywZpzPfSthghBVm+GwDlFgv/HvhUjObBo35HDDCCjOcJr/wcORA/eECGjpCwAoz7KZ0uTwO6CP7T1B0iEiwanZTDHOkZVlKf1d2CHggYbUsS8Fu6nvhnr+bLlyhI9eiaNhAqVg23w6Ow+iHGXZTL4HeF89fysn7f+y0mPTq28uOKQsmhOEXmGHXK0BM/Xs51GRn8MRXFkjl7u1S89evGQlykbPPXXc6p0hatrzqGJF08NVOp4BZiegF4LSELBFaWv6SBBUbJD25yDlqWlmQ4RkZY0bNgtCoc1PNa83c7nNHNuDU0T/cuVq1znJnw3t34xvihPuETjslY5njHuOuRzZg15oN7lytWnc2vKAnYU8IsjFGNmDTosVSt2a9tPVKCGoA4043nqNIGpENIOvKl1+TipFjZObt90UO8gSJbWvj0rDvSJCh9pizjWeFOXYlyb+0DEiSN+NdwK94c7W8XvZOItwnadlXOXdJIMNyxgA3bKbqnQZkysn2yMNt4Zy35bHTFqTM6RXAJgd40A3Py5CcNgB4NsagG17eGeAFFLYtp1dAWFiv8Z0GeLmST22pWDpXQCqH8r2/cwXk+xVOxRdpBfA8kAeYBMc8y0t1omztD20AwDyzA5rgOOpDTOa3tzGhDQDYLdqrzT0mTL0tnzKFNsBPXJSrWXj3gDC+tMrY0Ab4qYgCM/iRhzzTHair92xvjcbQBpz8/ZinDj8Yz8FXG/1unaaj3ue4Oi2jRWgDDn7nfXWAGTyqOLA4NlO/wXVrN/p1Zbw9vAHf/+gromLDahn1zOSUr8uAxzCvROwxhFdfa7SFN0Dfn7wP8BMz4/33hMAIVoSzOVInyrVJfvDkrF30IUWbRWgDUIbIZFdpiL4VMIEVwY8l3h5TJ+gjh1ew+SUz12tOum2RDAA+lQlhhZGzatKzYaelPT6SAZyVK7VLvx9EOPV0ghw1+i1TOjmcuWHLyAZwok36/eDCsueEpUs9SjCX12sH9d4SZX66c0xDxDL4HzETV4+lW6mXL8dh0vBukblh5mRqLMywm5aoM917dmtONzFXkCuJEbVVHwjB1XVMoaRep98oM4YXqhyne96o82GGXV9789DNhT26RE3knocR3BoEVxdTgKWkzlVnjHteW9dhNsQ8ZIqydpumadwxqI90lA+sMNvscqXrVsAHDu1H0SEiwarZzdiLS88oUeuHFA9Kex/IFfdghRl2+2vQEPPjG3t0Kxgx5n7J9w+MsBqaWfTHNiA2Z/lWHHnwiaGqV9+eujk//2CDEVaYobQN4MAoUBWGGBdLpj5ANS8DNhhhdQATBsRmrGwwDJner6hQHp/+sNOfNyVMsMEIqwOWMICG2NyadWLI3EHDB8jE+Y8KS4b2XA4YYIEJNpuxBdA1BtAem72iWpR6Wn9X/jO1fLxi06A9FwPtMMACk83mArnOAPpxyeiqhuvfyxuKJwyX59+e0Fz85DDRiejO6kAjWm3NWjsMsMDkJdz0aqSN+6RkTs0UEWN8tx5da0eMHSylC0bL7KoyNe3Vx5pZVk/NK5FsCLSgCW1oRCuaRWuHARbx+fga4IyP6a/IEoxovuFWlpFpdqm6pW/P2v5Fhdv633vbjvYO+/xaC5rQhkbRWtEc09odDr/yfwAAAP//nlygdwAAAAZJREFUAwCEBED17v6rSAAAAABJRU5ErkJggg==
 // @run-at       document-end
@@ -28,8 +28,9 @@
 // ==/UserScript==
 
 // BEGIN JPX SHARED DATA
-// One userscript-owned data store for the primary and alt hosts. Native storage
-// remains untouched as a migration backup; transient battle logs stay local.
+// One userscript-owned data store for sharing settings and today's stamina quota
+// between the primary and alt hosts. Battle records stay in per-origin IndexedDB;
+// transient battle logs stay in per-origin localStorage.
 function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.now, uuid = () => crypto.randomUUID() }) {
     const root = 'jpx_shared_v1:', settingPrefix = root + 'setting:';
     const enabled = !!gm && ['get', 'set', 'list', 'listen'].every(key => typeof gm[key] === 'function');
@@ -40,7 +41,8 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
     const worldOf = record => record.world === 'Isekai' ? 'Isekai' : 'Persistent';
     const idOf = record => JSON.stringify([worldOf(record), record.timestamp]);
     const encode = value => encodeURIComponent(value);
-    const resultKey = record => root + 'result:' + encode(idOf(record));
+    const legacyArchiveKey = key => key.startsWith(root + 'legacyRecords:') || key.startsWith(root + 'bundle:') || key.startsWith(root + 'result:') || key.startsWith(root + 'batch:');
+    const staminaDayPrefix = root + 'staminaDay:';
     let lastStamp = 0;
     const stamp = () => {
         const observed = enabled ? Number(String(get(root + 'change')?.nonce || '').split(':')[0]) || 0 : 0;
@@ -50,15 +52,10 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
     const get = (key, fallback = null) => { const value = gm.get(key, fallback); if (value?.then) throw new Error('JPX shared data requires synchronous GM storage'); return value; };
     const set = (key, value) => { const result = gm.set(key, value); if (result?.then) throw new Error('JPX shared data requires synchronous GM storage'); };
     const keys = () => { const value = gm.list(); if (!Array.isArray(value)) throw new Error('JPX shared data cannot enumerate storage'); return value; };
-    const notify = key => { try { const nonce = stamp(); if (['records', 'migration'].includes(key)) set(root + 'recordsRevision', nonce); set(root + 'change', { key, nonce }); } catch (error) { console.warn('JPX shared data was saved; notification failed.', error); } };
+    const notify = key => { try { const nonce = stamp(); set(root + 'change', { key, nonce }); } catch (error) { console.warn('JPX shared data was saved; notification failed.', error); } };
     const legacyKey = root + 'legacy:' + encode(origin);
     const markerKey = root + 'settingsMigrated:' + encode(origin);
-    const recordMarker = root + 'recordsMigrated:' + encode(origin);
-    const compressedMarker = root + 'recordsCompressed_v1';
     const settingsPackedMarker = root + 'settingsPacked_v1';
-    const bundlesMergedMarker = root + 'bundlesMerged_v1';
-    const bundleMaxCount = 500;
-    let migration = null, compression = null, recordCache = null, recordsMigrated = false, archiveRevision = null;
     const cache = new Map();
     const payloads = new WeakMap();
     const textEncoder = new TextEncoder(), textDecoder = new TextDecoder();
@@ -189,49 +186,16 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
         return payloads.get(event);
     }
     function checkReset(before) {
-        if (get(root + 'reset') !== before) throw new Error('JPX data was reset while saving records');
+        if (get(root + 'reset') !== before) throw new Error('JPX data was reset while updating shared storage');
     }
-    async function compressRecords() {
-        if (get(compressedMarker)) return;
-        if (compression) return compression;
-        compression = (async () => {
-            const reset = get(root + 'reset');
-            for (const key of keys()) {
-                const field = key.startsWith(root + 'result:') ? 'record'
-                    : key.startsWith(root + 'legacyRecords:') || key.startsWith(root + 'batch:') ? 'records' : null;
-                if (!field) continue;
-                const event = get(key);
-                if (!event?.[field] || typeof event[field] === 'string') continue;
-                const packed = await pack(event[field]);
-                checkReset(reset);
-                const current = get(key);
-                if (!current || typeof current[field] === 'string') continue;
-                if (JSON.stringify(current) !== JSON.stringify(event)) throw new Error('JPX archive changed during compression');
-                set(key, { ...event, [field]: packed });
-            }
-            set(compressedMarker, true);
-            recordCache = null; notify('records');
-        })();
-        try { await compression; } finally { compression = null; }
-    }
-    // Recovery copies and settled results are rarely read, yet the manager loads
-    // them before every page. Pack copies once their host has migrated, and fold
-    // results older than the stamina window into one bundle per pass.
-    // Decide from key names alone: ordinary page loads must not read payloads.
-    const packPending = root + 'packPending', packedMarker = root + 'recoveryPacked_v1', settledDays = 1, bundleMinimum = 20;
+    const packPending = root + 'packPending', packedMarker = root + 'recoveryPacked_v1';
     const packDue = () => !!get(packPending) || !get(packedMarker);
-    const prunePending = root + 'prunePending', prunedMarker = root + 'archivePruned_v1';
-    const pruneDue = all => !!get(prunePending) || !get(prunedMarker) && all.some(key => key.startsWith(root + 'batch:'));
-    const settledKeys = all => {
-        const cutoff = day(now() - settledDays * 86400000);
+    const staleStaminaKeys = all => {
+        const today = day(now());
         return all.filter(key => {
-            if (!key.startsWith(root + 'result:')) return false;
-            // Receipt IDs carry the battle timestamp: "YYYY-MM-DD hh:mm:ss" or epoch ms.
-            try {
-                const stamp = JSON.parse(decodeURIComponent(key.slice((root + 'result:').length)))[1];
-                const date = Number.isFinite(Number(stamp)) && String(stamp).trim() ? day(Number(stamp)) : /^\d{4}-\d{2}-\d{2}/.test(stamp) ? stamp.slice(0, 10) : '';
-                return !!date && date < cutoff;
-            } catch { return false; }
+            if (!key.startsWith(staminaDayPrefix)) return false;
+            const parts = key.slice(staminaDayPrefix.length).split(':');
+            return !!parts[1] && parts[1] < today;
         });
     };
     let compaction = null;
@@ -240,7 +204,7 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
         if (compaction) return compaction;
         compaction = (async () => {
             const all = keys();
-            if (!packDue() && get(settingsPackedMarker) && !pruneDue(all) && settledKeys(all).length < bundleMinimum && get(bundlesMergedMarker)) return;
+            if (!packDue() && get(settingsPackedMarker) && !staleStaminaKeys(all).length) return;
             const lock = get(root + 'compacting');
             if (lock && lock.until > now()) return;
             set(root + 'compacting', { until: now() + 60000 });
@@ -285,94 +249,7 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
             }
             set(settingsPackedMarker, true);
         }
-        if (pruneDue(all)) {
-            gm.remove(prunePending);
-            try { await prune(all, replace); set(prunedMarker, true); }
-            catch (error) { set(prunePending, true); throw error; }
-            recordCache = null; notify('records');
-        }
-        const settled = [];
-        for (const key of settledKeys(all)) { const event = get(key); if (event?.order) settled.push([key, event]); }
-        if (settled.length >= bundleMinimum || !get(bundlesMergedMarker)) {
-            const existingBundles = all.filter(key => key.startsWith(root + 'bundle:'))
-                .map(key => [key, get(key)]).filter(([, b]) => b && b.count < bundleMaxCount);
-            const mergeBundles = (settled.length >= bundleMinimum && existingBundles.length >= 1) || existingBundles.length >= 2;
-            if (settled.length >= bundleMinimum || mergeBundles) {
-                const combined = new Map();
-                for (const [, event] of settled) combined.set(event.order, { ...event, record: await unpack(event.record) });
-                if (mergeBundles) {
-                    for (const [, bundle] of existingBundles) {
-                        for (const event of await unpack(bundle.events)) combined.set(event.order, event);
-                    }
-                }
-                const sorted = [...combined.values()].sort((a, b) => a.order.localeCompare(b.order));
-                const chunks = [];
-                for (let offset = 0; offset < sorted.length; offset += bundleMaxCount) {
-                    const slice = sorted.slice(offset, offset + bundleMaxCount);
-                    chunks.push([root + 'bundle:' + slice.at(-1).order, { order: slice.at(-1).order, count: slice.length, events: await pack(slice) }]);
-                }
-                checkReset(reset);
-                // Bundle first: an interrupted pass leaves duplicates, which reads
-                // collapse by receipt order, never a missing result.
-                const createdKeys = new Set();
-                for (const [bKey, bVal] of chunks) {
-                    createdKeys.add(bKey);
-                    set(bKey, bVal);
-                }
-                for (const [key, event] of settled) {
-                    if (JSON.stringify(get(key)) !== JSON.stringify(event)) continue;
-                    gm.remove(key);
-                    // Day pointers serve only today's stamina lookup.
-                    if (event.stamina) gm.remove(root + 'day:' + event.stamina.world + ':' + event.stamina.date + ':' + encode(event.id));
-                }
-                if (mergeBundles) {
-                    for (const [bKey] of existingBundles) {
-                        if (!createdKeys.has(bKey)) gm.remove(bKey);
-                    }
-                }
-                set(bundlesMergedMarker, true);
-                recordCache = null; notify('records');
-            } else {
-                set(bundlesMergedMarker, true);
-            }
-        }
-    }
-    // A payload is dead once a later delete names its ID or a later replacing
-    // import clears the archive: replay can never surface it again. Receipts
-    // keep their order and stamina, so daily charges are unchanged; delete
-    // events stay (packed) for legacy archives a host may still migrate.
-    async function prune(all, replace) {
-        const batches = all.filter(key => key.startsWith(root + 'batch:')).map(key => [key, get(key)]).filter(([, event]) => event);
-        let cleared = '';
-        const removed = new Map();
-        for (const [, event] of batches) {
-            if (event.type === 'import' && !event.merge) { if (event.order > cleared) cleared = event.order; }
-            else if (event.type === 'delete') for (const id of await unpack(event.ids)) if (!(removed.get(id) > event.order)) removed.set(id, event.order);
-        }
-        if (!cleared && !removed.size) return;
-        const dead = (id, order) => cleared > order || (removed.get(id) ?? '') > order;
-        const strip = ({ record, ...receipt }) => receipt;
-        for (const key of all.filter(key => key.startsWith(root + 'legacyRecords:'))) {
-            const archive = get(key); if (!archive) continue;
-            const records = await unpack(archive.records), kept = records.filter(record => !dead(idOf(record), ''));
-            if (kept.length < records.length) replace(key, archive, { ...archive, records: await pack(kept) });
-        }
-        for (const [key, event] of batches) {
-            if (event.type === 'import') {
-                const records = await unpack(event.records), kept = records.filter(record => !dead(idOf(record), event.order));
-                if (kept.length < records.length) replace(key, event, { ...event, records: await pack(kept) });
-            } else if (event.type === 'delete' && Array.isArray(event.ids)) replace(key, event, { ...event, ids: await pack(event.ids) });
-        }
-        for (const key of all.filter(key => key.startsWith(root + 'result:'))) {
-            const event = get(key);
-            if (event?.record && dead(event.id, event.order)) replace(key, event, strip(event));
-        }
-        for (const key of all.filter(key => key.startsWith(root + 'bundle:'))) {
-            const bundle = get(key); if (!bundle) continue;
-            const events = await unpack(bundle.events);
-            if (!events.some(event => event.record && dead(event.id, event.order))) continue;
-            replace(key, bundle, { ...bundle, events: await pack(events.map(event => event.record && dead(event.id, event.order) ? strip(event) : event)) });
-        }
+        for (const key of staleStaminaKeys(all)) gm.remove(key);
     }
     function baseline(world, date) {
         const override = get(root + 'staminaBase:' + world + ':' + date);
@@ -450,10 +327,6 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
             if (!enabled || !change || lastChange === change.nonce) return;
             lastChange = change.nonce;
             lastStamp = Math.max(lastStamp, Number(String(change.nonce || '').split(':')[0]) || 0);
-            const nextRevision = get(root + 'recordsRevision');
-            const recordsChanged = nextRevision !== archiveRevision;
-            archiveRevision = nextRevision;
-            if (recordsChanged) recordCache = null;
             // A notification is an invalidation, never the source of truth.
             // Refresh every cached setting so concurrent notifications coalesce.
             for (const [key, oldValue] of cache) {
@@ -467,35 +340,12 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
                 const newValue = rawNew === null ? null : unpackSync(rawNew);
                 cache.set(change.key, newValue); emit({ key: change.key, oldValue: null, newValue });
             }
-            if (recordsChanged) emit({ key: 'jpx_recordsChanged' });
     }
     if (enabled) {
         migrateSettings();
-        archiveRevision = get(root + 'recordsRevision');
         gm.listen(root + 'change', (_key, _old, change, remote) => { if (remote) refresh(change); });
     }
-    async function ensureRecords(readLegacy) {
-        if (!enabled) return;
-        if (!recordsMigrated && !get(recordMarker)) {
-            if (!migration) migration = (async () => {
-                const reset = get(root + 'reset');
-                const records = await pack(reset ? [] : await readLegacy());
-                checkReset(reset);
-                // A single committed value makes migration atomic and retryable.
-                set(root + 'legacyRecords:' + encode(origin), { origin, records });
-                set(recordMarker, true);
-                recordCache = null; notify('records');
-            })();
-            try { await migration; } finally { migration = null; }
-        }
-        recordsMigrated = true;
-        await compressRecords();
-        await compactStorage();
-    }
-    function operations() {
-        const currentRevision = get(root + 'recordsRevision');
-        if (currentRevision !== archiveRevision) { archiveRevision = currentRevision; recordCache = null; }
-        if (recordCache) return recordCache;
+    function legacyOperations() {
         const result = { legacy: [], results: [], bundles: [], batches: [], baselines: new Map(), overrides: new Map() };
         for (const key of keys()) {
             if (key.startsWith(root + 'legacyRecords:')) result.legacy.push(get(key));
@@ -508,21 +358,15 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
             } else if (key.startsWith(root + 'staminaBase:')) result.overrides.set(key.slice((root + 'staminaBase:').length), get(key, 0));
         }
         result.legacy.sort((a, b) => a.origin.localeCompare(b.origin));
-        recordCache = result; return result;
+        return result;
     }
-    function stamina(world, date, exclude) {
-        let used = baseline(world, date);
-        // Load only today's receipts, never all historical battle payloads.
-        for (const key of keys()) if (key.startsWith(root + 'day:' + world + ':' + date + ':')) {
-            const item = get(get(key));
-            if (item?.stamina?.date === date && item.id !== exclude) used += item.stamina.used;
-        }
-        return Math.round(used * 100) / 100;
+    function hasLegacyRecords() {
+        return enabled && keys().some(legacyArchiveKey);
     }
-    async function allRecords() {
-        const ops = operations(), map = new Map(), receipts = new Map();
+    // Extract any pre-2026.12.07.5 GM archive once so it can be stored in per-origin IndexedDB.
+    async function extractLegacyRecords() {
+        const ops = legacyOperations(), map = new Map(), receipts = new Map();
         for (const batch of ops.legacy) for (const record of await payload(batch)) { const id = idOf(record); if (!map.has(id)) map.set(id, clone(record)); }
-        // A receipt can briefly exist both loose and bundled; its order is unique.
         for (const bundle of ops.bundles) {
             if (!payloads.has(bundle)) payloads.set(bundle, unpack(bundle.events));
             for (const event of await payloads.get(bundle)) receipts.set(event.order, event);
@@ -537,9 +381,7 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
                 for (const record of await payload(event)) { const id = idOf(record); if (!event.merge || !map.has(id)) map.set(id, clone(record)); }
             } else if (event.type === 'delete') for (const id of await unpack(event.ids)) map.delete(id);
         }
-        // Allocate daily free stamina once in deterministic completion order,
-        // including concurrent results. Archive deletion never erases usage.
-        const totals = new Map();
+        const today = day(now()), totals = new Map(), staminaEntries = [];
         for (const event of results.sort((a, b) => a.order.localeCompare(b.order))) {
             const cost = event.stamina; if (!cost) continue;
             const key = cost.world + ':' + cost.date;
@@ -551,45 +393,69 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
                 record.revenueRecords.staminaCost = charged;
                 record.revenueRecords.finalProfit = Math.round((record.revenueRecords.totalProfit - charged * cost.unitPrice) * 10) / 10;
             }
+            if (cost.date === today) staminaEntries.push({ record: record || { world: cost.world, timestamp: JSON.parse(event.id)[1] }, stamina: cost });
         }
-        return [...map.values()];
+        const records = [...map.values()].map(record => {
+            delete record.sharedResult; delete record.sharedStamina; return record;
+        });
+        return { records, staminaEntries };
     }
-    async function saveResult(record, cost) {
-        const key = resultKey(record);
-        if (get(key)) return;
-        const reset = get(root + 'reset'), order = stamp(), saved = clone(record); saved.sharedResult = order;
-        const event = { order, id: idOf(record), record: saved };
-        if (cost) event.stamina = clone(cost);
-        event.record = await pack(saved);
-        checkReset(reset);
-        if (get(key)) return;
-        // Write the small lookup before the atomic receipt. An interrupted write
-        // leaves an inert pointer, never an unrecorded charge. Stable receipt IDs
-        // also deduplicate two hosts settling the same battle around midnight.
-        if (event.stamina) set(root + 'day:' + event.stamina.world + ':' + event.stamina.date + ':' + encode(event.id), key);
-        set(key, event); recordCache = null; notify('records');
+    function markLegacyRecordsUnpacked(forcePurge = false) {
+        if (!enabled) return false;
+        const all = keys();
+        if (!all.some(legacyArchiveKey)) return true;
+        set(root + 'recordsUnpacked:' + encode(origin), now());
+        const migrated = keys().filter(key => key.startsWith(root + 'recordsMigrated:')).map(key => key.slice((root + 'recordsMigrated:').length));
+        const unpackedTimes = keys().filter(key => key.startsWith(root + 'recordsUnpacked:')).map(key => Number(get(key, 0)) || 0);
+        const allUnpacked = migrated.every(suffix => !!get(root + 'recordsUnpacked:' + suffix));
+        const expired = unpackedTimes.length > 0 && now() - Math.min(...unpackedTimes) >= 7 * 86400000;
+        if (!forcePurge && !allUnpacked && !expired) return false;
+        const transient = new Set([root + 'recordsCompressed_v1', root + 'bundlesMerged_v1', root + 'archivePruned_v1', root + 'prunePending', root + 'recordsRevision', root + 'compacting']);
+        for (const key of keys()) {
+            if (legacyArchiveKey(key) || key.startsWith(root + 'day:') || key.startsWith(root + 'recordsMigrated:') || key.startsWith(root + 'recordsUnpacked:') || transient.has(key)) {
+                gm.remove(key);
+            }
+        }
+        return true;
     }
-    function batch(value) {
-        const order = stamp();
-        // Deleted payloads are dropped later, in the idle compaction pass.
-        if (value.type === 'delete' || value.type === 'import' && !value.merge) set(prunePending, true);
-        set(root + 'batch:' + order, { ...value, order }); recordCache = null; notify('records');
+    function stamina(world, date, exclude) {
+        let used = baseline(world, date);
+        const seen = new Set();
+        const bucket = get(staminaDayPrefix + world + ':' + date);
+        if (bucket?.items) {
+            for (const [id, amount] of Object.entries(bucket.items)) {
+                seen.add(id);
+                if (id !== exclude && Number.isFinite(amount)) used += amount;
+            }
+        }
+        for (const key of keys()) if (key.startsWith(root + 'day:' + world + ':' + date + ':')) {
+            const item = get(get(key));
+            if (item?.stamina?.date === date && item.id !== exclude && !seen.has(item.id)) used += item.stamina.used;
+        }
+        return Math.round(used * 100) / 100;
+    }
+    function recordStamina(record, cost) {
+        if (!enabled || !cost) return;
+        const world = cost.world || worldOf(record), date = cost.date || day(now()), id = idOf(record);
+        const key = staminaDayPrefix + world + ':' + date;
+        const bucket = get(key) || { items: {} };
+        const items = { ...(bucket.items || {}) };
+        if (Object.hasOwn(items, id)) return;
+        items[id] = cost.used;
+        set(key, { items });
+        for (const stale of staleStaminaKeys(keys())) gm.remove(stale);
+        notify('stamina');
     }
     function reset() {
-        // Retain migration markers so another host's old native database cannot
+        // Retain settings migration markers so another host's old native settings cannot
         // resurrect data after the user explicitly resets the shared store.
-        for (const key of keys()) if (key.startsWith(root) && !key.includes('Migrated:') && key !== settingPrefix + 'jpx_cleanupRequest') gm.remove(key);
+        for (const key of keys()) if (key.startsWith(root) && !key.startsWith(root + 'settingsMigrated:') && key !== settingPrefix + 'jpx_cleanupRequest') gm.remove(key);
         set(root + 'reset', stamp());
-        cache.clear(); recordCache = null; notify('records');
+        cache.clear(); notify('reset');
     }
-    return { enabled, storage, idOf, ensureRecords, allRecords, saveResult, stamina,
+    return { enabled, storage, idOf, stamina, recordStamina, hasLegacyRecords, extractLegacyRecords, markLegacyRecordsUnpacked,
         refresh() { if (enabled) refresh(get(root + 'change')); },
-        async importRecords(records, merge) {
-            const reset = get(root + 'reset'), packed = await pack(records);
-            checkReset(reset);
-            batch({ type: 'import', records: packed, merge });
-        },
-        deleteRecords: ids => batch({ type: 'delete', ids }), reset,
+        reset,
         usage: world => ({ lastUpdate: now(), staminaCost: stamina(world, day(now())) }),
         // Recovery copies may be packed; callers receive them restored.
         backups: () => enabled ? Promise.all(keys().filter(key => key.startsWith(root + 'legacy:')).map(async key => {
@@ -601,7 +467,7 @@ function createJpxSharedData({ native, gm, origin, emit = () => {}, now = Date.n
         compact: compactStorage,
         baseline, setBaseline(world, date, value) {
             if (!Number.isFinite(value) || value < 0) throw new Error('Invalid stamina baseline');
-            set(root + 'staminaBase:' + world + ':' + date, value); recordCache = null; notify('records');
+            set(root + 'staminaBase:' + world + ':' + date, value); notify('stamina');
         },
         restore(snapshot) { for (const [key, value] of Object.entries(snapshot.values)) if (config(key)) { if (value === null) storage.removeItem(key); else storage.setItem(key, value); } }
     };
@@ -671,7 +537,7 @@ const settingsPlugins = new Map();
 // Generic extension tabs remain supported. Store credentials stay in this sandbox.
 window.JPXPlus = Object.freeze({
     apiVersion: 1,
-    version: '2026.12.07.4',
+    version: '2026.12.07.5',
     features: Object.freeze({ configManagement: true, monsterDatabase: true }),
     getBattleTiming: () => Object.freeze({ ...jpxBattleTiming }),
     migrateLegacyConfigs: entries => migrateJpxLegacyConfigs(entries),
@@ -6302,15 +6168,15 @@ async function battleRecordPlayer(doFinal = true) {
     };
 
     const skipResult = doFinal && cfgBattle.autoFinishBattle === true;
-    if (!skipResult && (!jpxShared.enabled || !doFinal)) renderRecords();
+    if (!skipResult) renderRecords();
     if (doFinal) {
         try {
             console.log(await storeBattleRecords(battleRecords));
         } catch (error) {
-            if (skipResult || jpxShared.enabled) renderRecords();
+            if (skipResult) renderRecords();
             throw error;
         }
-        if (jpxShared.enabled && !skipResult || skipResult && cfgBattle.autoFinishBattle !== true) renderRecords();
+        if (skipResult && cfgBattle.autoFinishBattle !== true) renderRecords();
     }
 }
 
@@ -6865,21 +6731,20 @@ function openDB() {
 }
 
 async function storeBattleRecords(battleRecords) {
-    if (jpxShared.enabled) {
-        await ensureJpxSharedRecords();
-        await jpxShared.saveResult(battleRecords, battleRecords.sharedStamina);
-        window.dispatchEvent(new Event('jpx:records-changed'));
-        return 'Saved successfully';
-    }
+    const sharedStamina = battleRecords?.sharedStamina;
+    const stored = sharedStamina ? (() => { const copy = { ...battleRecords }; delete copy.sharedStamina; return copy; })() : battleRecords;
     const db = await openDB();
     try {
-        return await new Promise((resolve, reject) => {
+        await new Promise((resolve, reject) => {
             const transaction = db.transaction('battleRecords', 'readwrite');
-            transaction.objectStore('battleRecords').put(battleRecords);
-            transaction.oncomplete = () => resolve('Saved successfully');
+            transaction.objectStore('battleRecords').put(stored);
+            transaction.oncomplete = () => resolve();
             transaction.onabort = () => reject(transaction.error || new Error('Record write aborted'));
         });
     } finally { db.close(); }
+    if (jpxShared.enabled && sharedStamina) jpxShared.recordStamina(stored, sharedStamina);
+    window.dispatchEvent(new Event('jpx:records-changed'));
+    return 'Saved successfully';
 }
 
 function openBattleRecords() {
@@ -6913,12 +6778,7 @@ function matchesJpxRecordsScope(record, scope) {
 
 async function previewJpxRecordsCleanup(value, signal) {
     const scope = normalizeJpxRecordsScope(value), keys = [];
-    if (jpxShared.enabled) {
-        await ensureJpxSharedRecords();
-        const records = await jpxShared.allRecords();
-        if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
-        return Object.freeze({ scope, keys: Object.freeze(records.filter(record => matchesJpxRecordsScope(record, scope)).map(jpxShared.idOf)) });
-    }
+    if (jpxShared.enabled) await ensureJpxSharedRecords();
     const db = await openDB();
     try {
         if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
@@ -6946,19 +6806,13 @@ async function deleteJpxRecordsCleanup(plan) {
     const scope = normalizeJpxRecordsScope(plan?.scope);
     if (!Array.isArray(plan?.keys)) throw new Error(t('cS.recordsRangeInvalid'));
     if (!plan.keys.length) return 0;
-    if (jpxShared.enabled) {
-        await ensureJpxSharedRecords();
-        const confirmed = new Set(plan.keys);
-        const ids = (await jpxShared.allRecords()).filter(record => confirmed.has(jpxShared.idOf(record)) && matchesJpxRecordsScope(record, scope)).map(jpxShared.idOf);
-        if (ids.length) jpxShared.deleteRecords(ids);
-        window.dispatchEvent(new Event('jpx:records-changed'));
-        return ids.length;
-    }
+    if (jpxShared.enabled) await ensureJpxSharedRecords();
     const db = await openDB();
+    let deleted = 0;
     try {
-        return await new Promise((resolve, reject) => {
+        deleted = await new Promise((resolve, reject) => {
             const tx = db.transaction('battleRecords', 'readwrite'), store = tx.objectStore('battleRecords');
-            let index = 0, deleted = 0, failure = null;
+            let index = 0, count = 0, failure = null;
             const abort = error => { failure = error; tx.abort(); };
             // Only confirmed keys are eligible. New records from another battle tab survive.
             const next = () => {
@@ -6969,16 +6823,18 @@ async function deleteJpxRecordsCleanup(plan) {
                         try {
                             if (!matchesJpxRecordsScope(request.result, scope)) { next(); return; }
                             const removal = store.delete(key);
-                            removal.onsuccess = () => { deleted++; next(); };
+                            removal.onsuccess = () => { count++; next(); };
                         } catch (error) { abort(error); }
                     };
                 } catch (error) { abort(error); }
             };
-            tx.oncomplete = () => resolve(deleted);
+            tx.oncomplete = () => resolve(count);
             tx.onabort = () => reject(failure || tx.error || new Error('Record cleanup aborted'));
             next();
         });
     } finally { db.close(); }
+    if (deleted > 0) window.dispatchEvent(new Event('jpx:records-changed'));
+    return deleted;
 }
 
 function openJpxRecordsCleanup(targetWindow = window, initial = {}) {
@@ -7456,21 +7312,7 @@ function renderBattleRecordsPage(targetWindow = window) {
 
 async function getBattleRecordsRender(filters = getFilters(), signal) {
     if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
-    if (jpxShared.enabled) {
-        await ensureJpxSharedRecords();
-        const archive = await jpxShared.allRecords();
-        if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
-        let records = archive.filter(record => filterData(record, filters));
-        records.sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp)));
-        if (filters.aggregate) {
-            const days = new Map();
-            for (const record of records) { if (!days.has(record.date)) days.set(record.date, []); days.get(record.date).push(record); }
-            records = [...days].sort(([a], [b]) => b.localeCompare(a)).map(([date, rows]) => generateAggregate(rows, 'Total', date));
-        }
-        records = records.slice(0, filters.rows);
-        records.unshift(generateAggregate(records, 'Total'), generateAggregate(records, 'Average'));
-        return records;
-    }
+    if (jpxShared.enabled) await ensureJpxSharedRecords();
     const db = await openDB();
     try {
         if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
@@ -7520,7 +7362,7 @@ async function getBattleRecordsRender(filters = getFilters(), signal) {
 }
 
 async function exportIndexedDB() {
-    if (jpxShared.enabled) { await ensureJpxSharedRecords(); return { dbName: 'jpx', version: 1, stores: { battleRecords: await jpxShared.allRecords() } }; }
+    if (jpxShared.enabled) await ensureJpxSharedRecords();
     const db = await openDB();
     const exportData = {
         dbName: db.name,
@@ -7543,11 +7385,8 @@ async function exportIndexedDB() {
 }
 
 async function importIndexedDB(jsonData, merge = true) {
-    if (jpxShared.enabled) {
-        validateStatsBackup(jsonData); await ensureJpxSharedRecords();
-        await jpxShared.importRecords(jsonData.stores.battleRecords, merge);
-        window.dispatchEvent(new Event('jpx:records-changed')); return;
-    }
+    validateStatsBackup(jsonData);
+    if (jpxShared.enabled) await ensureJpxSharedRecords();
     const db = await openDB();
 
     for (const storeName in jsonData.stores) {
@@ -7576,6 +7415,7 @@ async function importIndexedDB(jsonData, merge = true) {
     }
 
     db.close();
+    window.dispatchEvent(new Event('jpx:records-changed'));
 }
 
 function filterData(data, filters) {
@@ -12508,7 +12348,7 @@ function jpxUtils() {
 
 // BEGIN JPX CONFIG MANAGEMENT (tools/build-config-manager.cjs)
 I18N.cM = {"name":"Configs","mine":"My configs","store":"Store","new":"New","import":"Import","search":"Search configs","apply":"Apply","edit":"Edit","more":"More","inUse":"In use","updateApply":"Update & apply","settings":"Config settings","duplicate":"Duplicate","export":"Export","share":"Share","delete":"Delete","title":"Name","style":"Style","element":"Element","world":"World","scenario":"Battle","auto":"Auto","anyWorld":"Both worlds","create":"Create","cancel":"Cancel","back":"Back","save":"Save","undo":"Undo","redo":"Redo","saveChanges":"Save changes?","keepEditing":"Keep editing","discard":"Discard","deleteConfirm":"Delete this config?","empty":"No configs yet.","noMatches":"No matching configs.","copySuffix":"copy","chooseGroup":"Choose rules to edit","allBattle":"All battle settings","stats":"Stats","applyScope":"Apply this config?","applyAll":"Updates only the settings and rules included in this config.","applyWorld":"Apply in","applyPaused":"Applied. Auto-battle is paused.","applied":"Applied.","saved":"Saved.","reset":"Reset rules","resetConfirm":"Replace this group's rules with the defaults?","imported":"Added to My configs.","savedFromStore":"Saved to My configs.","sourceExists":"You already saved this config.","updateCopy":"Update saved copy","keepCopy":"Save another copy","invalidConfig":"This config cannot be read.","unsupportedVersion":"This config version is not supported.","storageCorrupt":"Could not read your saved configs. Your data is unchanged.","storageError":"Could not save. Check browser storage and try again.","tooLarge":"This config is too large.","notFound":"This config no longer exists.","appliedConfig":"Apply another config before deleting this one.","migrationConflict":"This config conflicts with saved data.","error":"Could not complete this action.","groupCount":"${count} rule groups","rename":"Rename","current":"Current settings","close":"Close","fire":"Fire","cold":"Cold","wind":"Wind","elec":"Lightning","holy":"Holy","dark":"Dark","restore":"Undo delete","deleted":"Config deleted.","refresh":"Refresh","worldMismatch":"This config is for another world.","description":"Description","editor":"Rule editor","customCode":"This config contains custom code. Apply it only if you trust its source.","recovery":"Import backup","importWorld":"Save config","statsEdit":"Edit stats","preserveModes":"Rules","applyCurrent":"Apply here","libraryChanged":"This config was changed in another tab. Reopen it before saving.","unsupportedRule":"Unsupported rule (kept unchanged)","currentStyle":"Current style","filters":"Filters","allWorlds":"All worlds","allStyles":"All styles","allBattles":"All battles","allTypes":"All types","type":"Type","singleMode":"Battle mode","clearFilters":"Clear filters","sort":"Sort","latest":"Updated","nameSort":"Name","typeSort":"By type","manualSort":"Manual","multiStyle":"Mixed styles","multiBattle":"Multiple battles","resultCount":"${count} found","exportCurrent":"In use","exportAll":"Full config","exportChoose":"Choose rules","exportUnknown":"No active rules detected yet.","bind":"Link loadout","unbind":"Unlink","persona":"Persona","equipSet":"Equipment set","personaNumber":"Persona ${id}","setNumber":"Set ${id}","replaceBinding":"Link this loadout here instead of “${name}”?","bound":"Loadout linked.","bindingUnknown":"Could not read your persona and equipment set. Reload outside battle and try again.","bindingUnavailable":"No saved persona or equipment set. Try again outside battle.","styleSceneRules":"Style and scene rules","byStyleScene":"Use style and scene rules","loadoutStrategy":"Set strategy","noLoadouts":"No personas or equipment sets have been recorded for this world yet.","importReading":"Reading “${name}”…","importReady":"Ready to import. Check the name and world, then save to My configs. It will not apply automatically.","importDraft":"Loaded “${name}” for review. Save to keep these changes.","importPaused":"Auto-battle is paused.","importAdded":"“${name}” is in My configs. To activate it, choose ${action}.","importFailed":"Could not import “${name}”. ${reason}","importReadError":"Could not read the file. Select it again and retry.","importCancelled":"Import cancelled. Custom code was not approved.","generalApplyFixed":"Fix this group","fixedMode":"Fixed rules","automaticMode":"Auto by battle","restoreAutomatic":"Switch to auto","detach":"Remove links","detachDelete":"Unlink and delete","detached":"Links removed.","detachHint":"Removes this config from auto-selection, loadout links and past applications. Your current settings stay unchanged.","sceneAssignments":"Battle strategies","inheritGeneral":"Use General rules","unassigned":"None selected","noSceneRules":"Paused: no rules for this battle and no General rules.","assign":"Assign","assigned":"Assigned","executing":"Current strategy","assignmentOlder":"This strategy is still using the previous version.","grindfest":"Grindfest","fixedHint":"Uses these rules for every battle in this world, even after reloading."};
-I18N.cShared = {"title":"Shared site data","backupSection":"Settings before sharing","historySection":"Previous shared settings","quotaShort":"Stamina used before sharing","restoreAction":"Restore","scope":"The main and alt sites share settings, records and daily stamina within this userscript. Persistent and Isekai stay separate. Sharing starts with the first site's settings. Both sites' old settings are backed up below.","backup":"Download original settings","restore":"Restore this site's old settings","confirm":"Use this backup on both sites? You can restore the current settings later. Auto-battle will pause.","history":"Download earlier settings","restoreRevision":"Choose an earlier backup","quota":"Stamina used today before sharing (UTC)","quotaHelp":"To avoid counting battles twice, we keep the larger of the two old totals. Open both sites once, then adjust today's earlier usage here if needed. New battles count separately.","save":"Save","saved":"Saved","resetScope":"Also deletes shared settings and records on the main and alt sites, for both worlds.","fail":"Could not save shared data. Your original data is kept."};
+I18N.cShared = {"title":"Shared site data","backupSection":"Settings before sharing","historySection":"Previous shared settings","quotaShort":"Stamina used before sharing","restoreAction":"Restore","scope":"The main and alt sites share settings and today's daily stamina within this userscript. Battle records stay stored locally per site (transfer via Export/Import). Persistent and Isekai stay separate. Sharing starts with the first site's settings. Both sites' old settings are backed up below.","backup":"Download original settings","restore":"Restore this site's old settings","confirm":"Use this backup on both sites? You can restore the current settings later. Auto-battle will pause.","history":"Download earlier settings","restoreRevision":"Choose an earlier backup","quota":"Stamina used today before sharing (UTC)","quotaHelp":"To avoid counting battles twice, we keep the larger of the two old totals. Open both sites once, then adjust today's earlier usage here if needed. New battles count separately.","save":"Save","saved":"Saved","resetScope":"Also deletes shared settings and daily stamina on the main and alt sites, for both worlds.","fail":"Could not save shared data. Your original data is kept."};
 const JPX_CONFIG_MANAGER_CSS = "#settings-container #panel_configManager{overflow:hidden;padding:0;min-width:0;min-height:0}\n#settings-container .jpx-export-dialog{box-sizing:border-box;width:min(520px,calc(100vw - 24px));max-height:min(640px,calc(100dvh - 32px));padding:20px;border:1px solid var(--jpx-theme-border,#c8b49b);border-radius:4px;background:var(--jpx-theme-surface,#f9f6ec);color:var(--jpx-theme-text,#392d25);font:13px/1.45 Arial,Helvetica,sans-serif;text-align:left;box-shadow:0 12px 40px #0004;overflow:hidden}\n#settings-container .jpx-export-dialog[open]{display:flex;flex-direction:column;gap:16px}\n#settings-container .jpx-export-dialog::backdrop{background:#0006}\n#settings-container .jpx-export-dialog h3{margin:0;font-size:16px}\n#settings-container .jpx-export-dialog .jpx-rule-section-tabs{flex:none;border-bottom:1px solid var(--jpx-theme-border,#c8b49b)}\n#settings-container .jpx-export-summary{margin:0;padding:4px 0;overflow-wrap:anywhere}\n#settings-container .jpx-export-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}\n#settings-container .jpx-export-fields label{display:grid;min-width:0;gap:6px}\n#settings-container .jpx-export-fields select{width:100%;min-width:0;min-height:32px;margin:0;font:inherit}\n#settings-container .jpx-export-dialog .jpx-export-submit{background:var(--jpx-theme-selected,#ead8b4);border-color:var(--jpx-theme-accent,#5c0d11);color:var(--jpx-theme-accent,#5c0d11)}\n#settings-container .jpx-export-footer{display:flex;flex:none;align-items:center;justify-content:flex-end;gap:8px}\n#settings-container .jpx-export-dialog button{font:inherit;white-space:nowrap}\n#settings-container.jpx-settings-mobile .jpx-export-dialog{padding:12px;gap:12px;margin:0;inset:auto;left:calc(var(--settings-left) + var(--settings-width)*var(--settings-scale)/2);top:calc(var(--settings-top) + var(--settings-height)*var(--settings-scale)/2);width:min(520px,calc(var(--settings-width) - 24px));max-height:min(640px,calc(var(--settings-height) - 32px));transform:translate(-50%,-50%) scale(var(--settings-scale));transform-origin:center;overflow:auto}\n#settings-container.jpx-settings-mobile .jpx-export-dialog :is(button,select){min-height:56px}\n#settings-container .jpx-config-manager{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0;gap:0;text-align:left;color:var(--jpx-theme-text,#392d25);font:13px/1.45 Arial,Helvetica,sans-serif;position:relative}\n#settings-container .jpx-config-manager *{box-sizing:border-box}\n#settings-container :is(.jpx-export-dialog,.jpx-config-manager) [hidden]{display:none!important}\n#settings-container :where(.jpx-config-manager) button{font:inherit;font-weight:400;line-height:1.35;min-height:32px;margin:0;padding:5px 12px;border:1px solid var(--jpx-theme-border,#c8b49b);border-radius:2px;color:var(--jpx-theme-accent,#5c0d11);background:var(--jpx-theme-surface,#f9f6ec);cursor:pointer;white-space:nowrap}\n#settings-container :where(.jpx-config-manager) button:hover{background:var(--jpx-theme-hover,#f1e2c5)}\n#settings-container :where(.jpx-config-manager) button:disabled{cursor:default;opacity:.5}\n#settings-container :where(.jpx-config-manager) button[aria-pressed=true],#settings-container .jpx-config-manager .jpx-config-primary{background:var(--jpx-theme-selected,#ead8b4);border-color:var(--jpx-theme-accent,#5c0d11);color:var(--jpx-theme-accent,#5c0d11)}\n#settings-container :where(.jpx-config-manager) :is(input,select,textarea){font:inherit;min-width:0;max-width:100%;color:var(--jpx-theme-text,#392d25);background:var(--jpx-theme-field,#fffdf7);border:1px solid var(--jpx-theme-border,#c8b49b);border-radius:2px;padding:6px 8px}\n#settings-container .jpx-config-manager :is(button,input,select,textarea,a):focus-visible{outline:1px solid var(--jpx-theme-accent,#5c0d11);outline-offset:-1px}\n#settings-container .jpx-config-toolbar,#settings-container .jpx-config-editor-header{display:flex;align-items:center;gap:10px;flex:none;padding:12px 16px;border-bottom:1px solid var(--jpx-theme-border,#c8b49b);min-width:0}\n#settings-container .jpx-config-nav,#settings-container .jpx-config-actions{display:flex;align-items:center;gap:8px;flex:none}\n#settings-container .jpx-config-manager .jpx-config-toolbar input{margin:0;width:220px;flex:1;max-width:280px;min-height:32px}\n#settings-container .jpx-config-toolbar>.jpx-config-actions{margin-left:auto}\n#settings-container .jpx-config-manager :is(.jpx-config-nav,.jpx-rule-section-tabs,.jpx-store-navigation){gap:0}\n#settings-container .jpx-config-manager :is(.jpx-config-nav,.jpx-rule-section-tabs,.jpx-store-navigation)>button{padding:6px 12px 7px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--jpx-theme-muted,#71634f)}\n#settings-container .jpx-config-manager :is(.jpx-config-nav,.jpx-rule-section-tabs,.jpx-store-navigation)>button:hover{background:transparent;color:var(--jpx-theme-accent,#5c0d11)}\n#settings-container .jpx-config-manager :is(.jpx-config-nav,.jpx-rule-section-tabs,.jpx-store-navigation)>button[aria-pressed=true]{border-color:transparent;border-bottom-color:var(--jpx-theme-accent,#5c0d11);background:transparent;color:var(--jpx-theme-accent,#5c0d11)}\n#settings-container .jpx-config-body{min-width:0;min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:4px 16px 16px}\n#settings-container .jpx-config-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 16px;padding:14px 0;border-bottom:1px solid var(--jpx-theme-border,#c8b49b)}\n#settings-container .jpx-config-row[data-active=true]{border-left:3px solid var(--jpx-theme-accent,#5c0d11);padding-left:12px}\n#settings-container .jpx-config-info{min-width:0}\n#settings-container .jpx-config-title{display:flex;align-items:baseline;gap:10px;min-width:0}\n#settings-container .jpx-config-title strong{font-size:14px;font-weight:600;overflow-wrap:anywhere}\n#settings-container .jpx-config-status{font-size:12px;white-space:nowrap;color:var(--jpx-theme-accent,#5c0d11)}\n#settings-container .jpx-config-detected{font-size:12px;white-space:nowrap;color:var(--jpx-theme-muted,#71634f)}\n#settings-container .jpx-config-tags{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:6px}\n#settings-container .jpx-config-manager .jpx-config-tags .jpx-config-tag{display:inline-flex;align-items:center;min-height:20px;margin:0;padding:1px 6px;border:0;border-radius:3px;font:500 11px/18px Arial,Helvetica,sans-serif;white-space:normal;text-align:left;color:var(--jpx-tag-fg,#584b3d);background:var(--jpx-tag-bg,#e3dbcb)}\n#settings-container .jpx-config-tag{--jpx-tag-hue:35;--jpx-tag-saturation:16%;--jpx-tag-bg:hsl(var(--jpx-tag-hue) var(--jpx-tag-saturation) 86%);--jpx-tag-fg:hsl(var(--jpx-tag-hue) var(--jpx-tag-saturation) 25%)}\n/* Stable rule identifiers keep colors identical across lists and languages. */\n#settings-container .jpx-config-tag[data-tag-kind=style]{--jpx-tag-saturation:48%}\n#settings-container .jpx-config-tag[data-tag-value=OneHanded]{--jpx-tag-hue:140}\n#settings-container .jpx-config-tag[data-tag-value=\"1H_Mage\"]{--jpx-tag-hue:175}\n#settings-container .jpx-config-tag[data-tag-value=TwoHanded]{--jpx-tag-hue:20}\n#settings-container .jpx-config-tag[data-tag-value=\"2H_Mage\"]{--jpx-tag-hue:350}\n#settings-container .jpx-config-tag[data-tag-value=DualWielding]{--jpx-tag-hue:210}\n#settings-container .jpx-config-tag[data-tag-value=DW_Mage]{--jpx-tag-hue:245}\n#settings-container .jpx-config-tag[data-tag-value=NitenIchiryu]{--jpx-tag-hue:45}\n#settings-container .jpx-config-tag[data-tag-value=NI_Mage]{--jpx-tag-hue:80}\n#settings-container .jpx-config-tag[data-tag-value=Staff]{--jpx-tag-hue:280}\n#settings-container .jpx-config-tag[data-tag-value=Unarmed]{--jpx-tag-hue:30;--jpx-tag-saturation:20%}\n#settings-container .jpx-config-tag[data-tag-value=mixed]{--jpx-tag-hue:215;--jpx-tag-saturation:16%}\n#settings-container .jpx-config-tag[data-tag-kind=world]{--jpx-tag-saturation:40%}\n#settings-container .jpx-config-tag[data-tag-value=Persistent]{--jpx-tag-hue:38}\n#settings-container .jpx-config-tag[data-tag-value=Isekai]{--jpx-tag-hue:265}\n#settings-container .jpx-config-tag[data-tag-value=Any]{--jpx-tag-hue:215;--jpx-tag-saturation:14%}\n#settings-container .jpx-config-tag[data-tag-kind=scenario]{--jpx-tag-saturation:32%}\n#settings-container .jpx-config-tag[data-tag-value=Arena]{--jpx-tag-hue:210}\n#settings-container .jpx-config-tag[data-tag-value=Encounter]{--jpx-tag-hue:145}\n#settings-container .jpx-config-tag[data-tag-value=Colosseum]{--jpx-tag-hue:355}\n#settings-container .jpx-config-tag[data-tag-value=Battle1000]{--jpx-tag-hue:28}\n#settings-container .jpx-config-tag[data-tag-value=Item]{--jpx-tag-hue:175}\n#settings-container .jpx-config-tag[data-tag-value=Tower]{--jpx-tag-hue:275}\n#settings-container .jpx-config-tag[data-tag-value=General]{--jpx-tag-hue:215;--jpx-tag-saturation:14%}\n#settings-container .jpx-config-tag[data-tag-kind=kind]{--jpx-tag-saturation:30%}\n#settings-container .jpx-config-tag[data-tag-value=stats]{--jpx-tag-hue:190}\n#settings-container .jpx-config-tag[data-tag-value=battle]{--jpx-tag-hue:30}\n#settings-container .jpx-config-tag[data-tag-kind=element]{--jpx-tag-saturation:55%}\n#settings-container .jpx-config-tag[data-tag-value=fire]{--jpx-tag-hue:8}\n#settings-container .jpx-config-tag[data-tag-value=cold]{--jpx-tag-hue:200}\n#settings-container .jpx-config-tag[data-tag-value=wind]{--jpx-tag-hue:150}\n#settings-container .jpx-config-tag[data-tag-value=elec]{--jpx-tag-hue:250}\n#settings-container .jpx-config-tag[data-tag-value=holy]{--jpx-tag-hue:45}\n#settings-container .jpx-config-tag[data-tag-value=dark]{--jpx-tag-hue:285}\n#settings-container .jpx-config-tags button.jpx-config-tag:hover{box-shadow:inset 0 0 0 1px currentColor;background:var(--jpx-tag-bg,#e3dbcb)}\nhtml[data-jpx-theme=dark] #settings-container .jpx-config-tag{--jpx-tag-bg:hsl(var(--jpx-tag-hue) var(--jpx-tag-saturation) 21%);--jpx-tag-fg:hsl(var(--jpx-tag-hue) var(--jpx-tag-saturation) 82%)}\n#settings-container .jpx-config-title .jpx-config-grip{display:inline-flex;flex:none;align-items:center;justify-content:center;width:24px;min-height:28px;padding:2px;border:0;background:transparent;color:var(--jpx-theme-muted,#756753);cursor:grab;touch-action:none}\n#settings-container .jpx-config-grip svg{width:16px;height:18px}\n#settings-container .jpx-config-row.is-dragging{opacity:.35}\n#settings-container .jpx-config-drag-preview{display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 12px;background:var(--jpx-theme-surface,#f9f6ec);color:var(--jpx-theme-text,#392d25);box-shadow:inset 0 0 0 1px var(--jpx-theme-accent,#5c0d11)}\n#settings-container .jpx-config-drag-preview>svg{width:16px;height:18px;flex:none;color:var(--jpx-theme-muted,#756753)}\n#settings-container .jpx-config-drag-preview>strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}\n#settings-container .jpx-config-manager .jpx-stats-drop-marker{background:var(--jpx-theme-accent,#5c0d11)}\n#settings-container .jpx-config-manager .jpx-stats-drop-marker.over-preview{background:transparent;border-color:var(--jpx-theme-accent,#5c0d11)}\n#settings-container .jpx-config-actions .jpx-config-more{width:32px;padding:4px}\n#settings-container .jpx-config-more svg{display:block;width:18px;height:18px;margin:auto}\n#settings-container .jpx-config-notice{position:absolute;z-index:10;bottom:12px;left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);width:max-content;margin:0;padding:8px 14px;border:1px solid var(--jpx-theme-border,#c8b49b);border-radius:2px;box-shadow:0 3px 12px #0002;background:var(--jpx-theme-selected,#ead8b4);color:var(--jpx-theme-text,#392d25)}\n#settings-container .jpx-config-notice:empty{display:none}\n#settings-container .jpx-import-feedback{display:flex;flex:none;align-items:flex-start;gap:12px;margin:8px 16px;padding:10px 12px;max-height:30%;overflow:auto;border:1px solid var(--jpx-theme-border,#c8b49b);border-left:3px solid var(--jpx-theme-accent,#5c0d11);background:var(--jpx-theme-selected,#ead8b4);color:var(--jpx-theme-text,#392d25);font:13px/1.5 Arial,Helvetica,sans-serif;text-align:left;box-sizing:border-box}\n#settings-container .jpx-import-feedback[hidden]{display:none}\n#settings-container .jpx-import-feedback p{flex:1;min-width:0;margin:0;white-space:pre-line;overflow-wrap:anywhere}\n#settings-container .jpx-import-feedback button{flex:none;min-width:32px;min-height:32px;margin:0;padding:0 6px;border:1px solid var(--jpx-theme-border,#c8b49b);background:var(--jpx-theme-surface,#f9f6ec);color:inherit;font:20px/1 Arial,Helvetica,sans-serif;cursor:pointer}\n#settings-container .jpx-import-feedback button:focus-visible{outline:2px solid var(--jpx-theme-accent,#5c0d11);outline-offset:2px}\n#settings-container.jpx-settings-mobile .jpx-import-feedback{margin:8px 12px;padding:8px;gap:8px}\n#settings-container.jpx-settings-mobile .jpx-import-feedback button{min-width:44px;min-height:44px}\n#settings-container .jpx-config-editor-header strong{flex:1;font-size:15px;min-width:0;overflow-wrap:anywhere}\n#settings-container .jpx-config-editor{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0;overflow:hidden}\n#settings-container .jpx-config-editor-content{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0;padding:10px 16px 0}\n#settings-container .jpx-config-editor-content>.jpx-rule-sections{flex:1;min-height:0;overflow:hidden}\n#settings-container .jpx-config-editor-footer{display:flex;gap:8px;flex:none;padding:10px 16px;border-top:1px solid var(--jpx-theme-border,#c8b49b)}\n#settings-container .jpx-config-editor-footer>.jpx-config-primary{margin-left:auto}\n#settings-container .jpx-config-menu{position:fixed;inset:auto;margin:0;min-width:140px;max-width:calc(100vw - 24px);padding:5px;border:1px solid var(--jpx-theme-border,#c8b49b);border-radius:2px;background:var(--jpx-theme-surface,#f9f6ec);color:var(--jpx-theme-text,#392d25);box-shadow:0 5px 20px #0002;overflow-y:auto;overscroll-behavior:contain}\n#settings-container .jpx-config-menu button{display:block;width:100%;border:0;text-align:left;background:transparent}\n#settings-container .jpx-config-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:16px;max-width:600px;padding-top:16px}\n#settings-container .jpx-config-form label{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:0}\n#settings-container .jpx-config-form .jpx-config-wide{grid-column:1/-1}\n#settings-container .jpx-config-form .jpx-config-actions{justify-content:flex-end}\n#settings-container .jpx-config-group{display:flex;width:100%;justify-content:space-between;margin-top:8px!important;padding:12px!important;text-align:left}\n#settings-container .jpx-config-manager .jpx-store{padding:12px 16px;min-height:0;overflow:hidden}\n#settings-container .jpx-config-manager .jpx-store .jpx-store-title{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}\n#settings-container .jpx-config-manager .jpx-store :is(button,input,select,textarea,.jpx-store-link){border-radius:2px}\n#settings-container .jpx-config-toolbar{min-height:49px;padding-block:8px}\n#settings-container .jpx-config-manager select:not([multiple]){align-items:center;white-space:nowrap}\n#settings-container .jpx-config-store-header{flex-wrap:wrap}\n#settings-container .jpx-config-manager .jpx-config-toolbar>.jpx-store-toolbar{flex:none;align-self:stretch;flex-wrap:nowrap;gap:8px;margin-left:auto;padding:0;border:0}\n#settings-container .jpx-config-manager .jpx-config-toolbar>.jpx-store-querybar{flex:1;min-width:140px;max-width:280px;margin:0;flex-wrap:nowrap}\n#settings-container .jpx-config-manager .jpx-config-toolbar>.jpx-store-querybar input{min-width:0;max-width:none;margin:0}\n#settings-container .jpx-config-manager .jpx-config-toolbar .jpx-store-account button{max-width:140px;overflow:hidden;text-overflow:ellipsis}\n#settings-container .jpx-config-manager .jpx-store-browse-header{display:flex;flex-wrap:wrap;align-items:center}\n#settings-container .jpx-config-manager .jpx-store-browse-header>.jpx-store-filter-grid{flex:1;min-width:min(400px,100%)}\n#settings-container .jpx-config-manager .jpx-store-browse-header>.jpx-store-results select{max-width:none}\n#settings-container .jpx-config-manager .jpx-store-refresh{display:inline-flex;align-items:center;justify-content:center;width:32px;padding:0}\n#settings-container .jpx-config-manager .jpx-store-refresh[aria-busy=true] svg{animation:jpx-config-refresh 900ms linear infinite}\n@keyframes jpx-config-refresh{to{transform:rotate(360deg)}}\n@media(prefers-reduced-motion:reduce){#settings-container .jpx-config-manager .jpx-store-refresh[aria-busy=true] svg{animation:none}}\n#settings-container .jpx-config-manager .jpx-store-view-header{gap:8px}\n#settings-container .jpx-config-manager .jpx-store.jpx-store-browsing{padding:0;gap:0}\n#settings-container .jpx-config-manager .jpx-store-browsing>.jpx-store-stage{padding:4px 16px 16px;scrollbar-gutter:stable}\n#settings-container .jpx-config-manager .jpx-store-browsing .jpx-store-list{border-top:0}\n#settings-container .jpx-config-list-header{flex:none;min-width:0;padding:8px 16px;border-bottom:1px solid var(--jpx-theme-border,#c8b49b)}\n#settings-container .jpx-config-manager .jpx-config-list-header :is(select,button){height:32px;min-height:32px;font:inherit;margin:0}\n#settings-container:not(.jpx-settings-mobile) .jpx-config-manager>.jpx-config-list-header .jpx-store-results::after{content:\"\";flex:none;width:32px}\n#settings-container .jpx-config-manager .jpx-store-querybar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}\n#settings-container .jpx-config-manager .jpx-store-querybar input{flex:1;width:0}\n#settings-container .jpx-config-manager .jpx-store-querybar button{flex:none;white-space:nowrap}\n#settings-container .jpx-config-manager .jpx-store-filter-toggle{display:none}\n#settings-container .jpx-config-manager .jpx-store-filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-width:0}\n#settings-container .jpx-config-manager .jpx-store-filter-grid select{width:100%;max-width:100%}\n#settings-container .jpx-config-manager .jpx-store-results{display:flex;align-items:center;gap:8px;min-width:0}\n#settings-container .jpx-config-manager .jpx-store-result-count{min-width:5em;color:var(--jpx-theme-muted,#71634f);font-size:12px;white-space:nowrap}\n#settings-container .jpx-config-manager .jpx-store-results select{margin-left:auto;width:7em;max-width:50%;field-sizing:fixed}\n#settings-container .jpx-config-manager .jpx-store-querybar>.jpx-store-results{flex:none}\n#settings-container .jpx-config-manager .jpx-store-querybar>.jpx-store-results select{margin:0;max-width:none}\n#settings-container:not(.jpx-settings-mobile) .jpx-config-manager .jpx-store-querybar input{min-width:140px}\n#settings-container .jpx-config-manager .jpx-store-clear{border-color:transparent;background:transparent;padding-inline:5px}\n#settings-container .jpx-config-manager .jpx-store-date{color:var(--jpx-theme-muted,#71634f);font-size:12px;white-space:nowrap;align-self:center}\n#settings-container .jpx-config-manager .jpx-store-row[data-store-id]>p{grid-column:1}\n#settings-container .jpx-store-row>.jpx-config-tags{grid-column:1/-1;margin-top:0}\n#settings-container .jpx-store-row[data-store-id]>.jpx-config-tags{grid-column:1}\n#settings-container .jpx-config-tag-author{color:var(--jpx-theme-muted,#71634f);font-size:12px;margin-right:4px;overflow-wrap:anywhere;min-width:0}\n#settings-container .jpx-config-manager .jpx-store-row-tools{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;grid-column:2;grid-row:1/span 4;align-self:stretch}\n#settings-container .jpx-config-manager .jpx-store-download{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;padding:0}\n#settings-container .jpx-config-manager .jpx-store-show-more{justify-self:center;margin-top:12px}\n#settings-container.jpx-settings-mobile .jpx-config-manager .jpx-store-filter-toggle{display:inline-flex;align-items:center}\n#settings-container.jpx-settings-mobile .jpx-config-manager .jpx-store-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}\n#settings-container.jpx-settings-mobile .jpx-config-manager .jpx-store-filter-grid select{min-height:44px}\n#settings-container.jpx-settings-mobile .jpx-config-manager .jpx-store-filter-grid[data-open=false]{display:none}\n#settings-container.jpx-settings-mobile .jpx-config-manager .jpx-store-filter-grid[data-open=true]{animation:jpx-settings-reveal var(--jpx-motion-fast,120ms) ease-out}\n#settings-container.jpx-settings-mobile .jpx-config-manager .jpx-store-results{gap:6px}\n#settings-container.jpx-settings-mobile .jpx-config-manager .jpx-store-results select{width:auto}\n#settings-container.jpx-settings-mobile .jpx-config-manager .jpx-store .jpx-store-view-header :is(input,select){min-height:44px}\n#settings-container .jpx-config-empty{padding:24px 0;color:var(--jpx-theme-muted,#756753);text-align:center}\n#settings-container .jpx-config-overlay{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:#0006;padding:16px}\n#settings-container .jpx-config-confirm{width:min(440px,100%);border:1px solid var(--jpx-theme-border,#c8b49b);border-radius:0;padding:20px;background:var(--jpx-theme-surface,#f9f6ec);color:var(--jpx-theme-text,#392d25);box-shadow:0 12px 40px #0004}\n#settings-container .jpx-config-confirm h3{margin:0 0 16px;font-size:16px}\n#settings-container .jpx-config-confirm p{margin:0 0 16px}\n#settings-container .jpx-config-confirm .jpx-config-actions{justify-content:flex-end;flex-wrap:wrap}\n#settings-container .jpx-config-confirm label{display:flex;gap:12px;align-items:center;margin-bottom:16px}\n#settings-container .jpx-config-confirm:has(.jpx-config-bindings){max-height:100%;min-height:0;overflow:auto}\n#settings-container .jpx-config-binding-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}\n#settings-container .jpx-config-binding-fields label{display:grid;gap:6px;margin:0;min-width:0}\n#settings-container .jpx-config-binding-fields label:first-child{grid-column:1/-1}\n#settings-container .jpx-config-binding-fields select{width:100%;margin:0}\n#settings-container .jpx-config-binding-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--jpx-theme-border,#c8b49b)}\n#settings-container .jpx-config-binding-item span{min-width:0;overflow-wrap:anywhere}\n#settings-container .jpx-config-binding-list:not(:empty){margin-bottom:16px}\n#settings-container .jpx-config-info .jpx-config-binding{display:block;max-width:100%;min-height:28px;padding:3px 0;margin-top:4px;border:0;background:transparent;color:var(--jpx-theme-muted,#71634f);font-size:12px;text-align:left;white-space:normal;overflow-wrap:anywhere}\n#settings-container .jpx-config-info .jpx-config-binding:hover{color:var(--jpx-theme-accent,#5c0d11);text-decoration:underline}\n#settings-container .jpx-config-rename{margin-bottom:16px}\n#settings-container .jpx-config-rename input{width:100%}\n#settings-container.jpx-settings-mobile .jpx-config-toolbar{padding:10px 12px;gap:8px;flex-wrap:wrap}\n#settings-container.jpx-settings-mobile .jpx-config-toolbar :is(.jpx-config-nav,.jpx-store-navigation){border-bottom:1px solid var(--jpx-theme-border,#c8b49b)}\n#settings-container.jpx-settings-mobile .jpx-config-toolbar>.jpx-config-actions{margin-left:auto}\n#settings-container.jpx-settings-mobile .jpx-config-toolbar>input{order:3;max-width:none;width:100%;flex-basis:100%;margin:0}\n#settings-container.jpx-settings-mobile .jpx-config-manager .jpx-config-toolbar>.jpx-store-querybar{flex-basis:100%;max-width:none;margin:0}\n#settings-container.jpx-settings-mobile .jpx-config-manager .jpx-config-toolbar:not(.jpx-config-store-header)>.jpx-store-querybar{order:3}\n#settings-container.jpx-settings-mobile .jpx-config-list-header{padding:8px 12px}\n#settings-container.jpx-settings-mobile .jpx-config-manager .jpx-config-list-header :is(select,button){min-height:44px}\n#settings-container.jpx-settings-mobile .jpx-config-rename input{min-height:32px}\n#settings-container.jpx-settings-mobile .jpx-config-confirm{padding:12px}\n#settings-container.jpx-settings-mobile .jpx-config-confirm>:is(h3,p,label),#settings-container.jpx-settings-mobile .jpx-config-rename{margin-bottom:12px}\n#settings-container.jpx-settings-mobile .jpx-config-manager .jpx-store-browsing>.jpx-store-stage{padding:0 12px 12px}\n#settings-container.jpx-settings-mobile .jpx-config-manager .jpx-store-querybar input{min-height:44px}\n#settings-container.jpx-settings-mobile .jpx-config-manager :is(.jpx-store-refresh,.jpx-store-download){width:44px}\n#settings-container.jpx-settings-mobile .jpx-config-manager .jpx-config-toolbar>.jpx-store-toolbar{margin-left:auto;gap:6px}\n#settings-container.jpx-settings-mobile .jpx-config-manager .jpx-config-toolbar .jpx-store-account button{max-width:100px}\n#settings-container.jpx-settings-mobile .jpx-config-manager .jpx-store-browse-header{display:grid}\n#settings-container.jpx-settings-mobile .jpx-config-manager .jpx-store-browse-header>.jpx-store-filter-grid{min-width:0}\n#settings-container.jpx-settings-mobile .jpx-config-manager button:where(:not(.jpx-config-stats-editor *)){min-height:44px}\n#settings-container.jpx-settings-mobile .jpx-config-manager :is(.jpx-config-nav,.jpx-rule-section-tabs,.jpx-store-navigation)>button{padding-inline:8px}\n#settings-container.jpx-settings-mobile .jpx-config-row{padding:12px 0;gap:8px}\n#settings-container.jpx-settings-mobile .jpx-config-row[data-active=true]{padding-left:8px}\n#settings-container.jpx-settings-mobile .jpx-config-row .jpx-config-actions{gap:4px}\n#settings-container.jpx-settings-mobile .jpx-config-actions button{padding:5px 8px}\n#settings-container.jpx-settings-mobile .jpx-config-actions .jpx-config-more{width:36px}\n#settings-container.jpx-settings-mobile .jpx-config-title .jpx-config-grip{width:32px;min-height:44px}\n#settings-container.jpx-settings-mobile .jpx-config-tags .jpx-config-tag{min-height:26px;padding:3px 7px}\n#settings-container.jpx-settings-mobile .jpx-config-body{padding:0 12px 12px}\n#settings-container.jpx-settings-mobile .jpx-config-title{flex-wrap:wrap;gap:2px 8px}\n#settings-container.jpx-settings-mobile .jpx-config-editor-header,#settings-container.jpx-settings-mobile .jpx-config-editor-footer{padding:8px 12px}\n#settings-container.jpx-settings-mobile .jpx-config-editor-content{padding:8px 10px 0}\n#settings-container.jpx-settings-mobile .jpx-config-manager :is(.jpx-config-back,.jpx-store-back){display:none}\n#settings-container.jpx-settings-mobile .jpx-config-manager .jpx-store:not(.jpx-store-browsing){padding:10px 12px}\n@media(max-width:380px){#settings-container .jpx-config-form{gap:12px}}\n#settings-container .jpx-config-selection{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex:none;padding:8px 16px;flex-wrap:wrap;border-bottom:1px solid var(--jpx-theme-border,#c8b49b)}\n#settings-container .jpx-selection-summary,#settings-container .jpx-selection-actions{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}\n#settings-container .jpx-selection-summary{flex:1}.jpx-selection-name{overflow-wrap:anywhere}\n#settings-container .jpx-selection-mode{font-weight:600;color:var(--jpx-theme-text,#392d25)}\n#settings-container .jpx-selection-world{color:var(--jpx-theme-muted,#71634f)}\n#settings-container .jpx-selection-mode[data-fixed=true]{border-inline-start:3px solid var(--jpx-theme-accent,#5c0d11);padding-inline-start:8px}\n#settings-container .jpx-scenes-body{padding:16px;scroll-padding-block:16px}\n#settings-container .jpx-scene-context{gap:12px;margin:0 0 20px;max-width:none}\n#settings-container .jpx-scene-context label{margin:0}\n#settings-container .jpx-loadout-groups{border:1px solid var(--jpx-theme-border,#c8b49b);background:var(--jpx-theme-surface,#f9f6ec)}\n#settings-container .jpx-loadout-groups details+details{border-top:1px solid var(--jpx-theme-border,#c8b49b)}\n#settings-container .jpx-loadout-groups summary{padding:10px 12px;cursor:pointer;font-weight:600;overflow-wrap:anywhere}\n#settings-container .jpx-config-manager .jpx-loadout-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:center;gap:6px 12px;width:100%;margin:0;padding:8px 12px 8px 26px;text-align:start;white-space:normal;overflow-wrap:anywhere;border:0;border-top:1px solid var(--jpx-theme-border,#c8b49b);border-radius:0;background:transparent}\n#settings-container .jpx-loadout-row>span:first-child{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}\n#settings-container .jpx-loadout-row>span:last-child{color:var(--jpx-theme-muted,#71634f)}\n#settings-container .jpx-config-manager .jpx-loadout-row[aria-pressed=true]{background:var(--jpx-theme-selected,#ead8b4);box-shadow:inset 3px 0 var(--jpx-theme-accent,#5c0d11)}\n#settings-container .jpx-loadout-editor{display:grid;gap:6px;min-width:0;padding:14px 0 18px;border-bottom:1px solid var(--jpx-theme-border,#c8b49b)}\n#settings-container .jpx-loadout-editor label{margin:0;font-weight:600;overflow-wrap:anywhere}\n#settings-container .jpx-loadout-editor select{width:100%;min-width:0;field-sizing:fixed;text-overflow:ellipsis}\n#settings-container .jpx-loadout-empty{margin:0;color:var(--jpx-theme-muted,#71634f)}\n#settings-container .jpx-style-scene-heading{margin:18px 0 0;font-size:14px;color:var(--jpx-theme-text,#392d25)}\n#settings-container .jpx-loadout-groups :is(button,summary):focus-visible{outline:2px solid var(--jpx-theme-accent,#5c0d11);outline-offset:-2px}\n#settings-container .jpx-scenes-table{border:1px solid var(--jpx-theme-border,#c8b49b);border-radius:0;overflow:hidden;background:var(--jpx-theme-surface,#f9f6ec)}\n#settings-container .jpx-scene-row{position:relative;display:grid;grid-template-columns:minmax(100px,.75fr) minmax(0,2fr);align-items:center;gap:16px;padding:16px;border-bottom:1px solid var(--jpx-theme-border,#c8b49b)}\n#settings-container .jpx-scene-row:last-child{border-bottom:0}\n#settings-container .jpx-scene-row[data-general=true]{background:var(--jpx-theme-hover,#f1e2c5)}\n#settings-container .jpx-scene-row[data-executing=true]{box-shadow:inset 3px 0 var(--jpx-theme-accent,#5c0d11)}\n#settings-container .jpx-scene-label{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0;cursor:pointer;margin:0}\n#settings-container .jpx-scene-label strong{font-weight:600;overflow-wrap:anywhere}\n#settings-container .jpx-scene-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:1.5;color:var(--jpx-theme-accent,#5c0d11);white-space:nowrap}\n#settings-container .jpx-scene-badge:before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}\n#settings-container .jpx-scene-controls{display:grid;gap:8px;min-width:0}\n#settings-container .jpx-scene-controls select{width:100%;max-width:100%;min-width:0;min-height:36px;margin:0;cursor:pointer;field-sizing:fixed;text-overflow:ellipsis}\n#settings-container .jpx-scene-controls select>button{display:contents}\n#settings-container .jpx-scene-controls selectedcontent{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n#settings-container .jpx-scene-controls select::picker-icon{flex:none}\n#settings-container .jpx-scene-pending{display:flex;justify-content:flex-end;gap:8px}\n#settings-container .jpx-scene-executing{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;margin:0 0 16px;color:var(--jpx-theme-muted,#71634f);overflow-wrap:anywhere}\n#settings-container .jpx-scene-executing strong{color:var(--jpx-theme-text,#392d25);font-weight:500}\n#settings-container :is(.jpx-scene-update,.jpx-config-assigned){font-size:12px;color:var(--jpx-theme-muted,#71634f)}\n#settings-container .jpx-scene-row :is(button,select):focus-visible,#settings-container .jpx-selection-actions button:focus-visible{outline:2px solid var(--jpx-theme-accent,#5c0d11);outline-offset:2px}\n#settings-container .jpx-scene-row button:active,#settings-container .jpx-selection-actions button:active{background:var(--jpx-theme-selected,#ead8b4)}\n#settings-container.jpx-settings-mobile .jpx-config-selection{padding:8px 12px;gap:8px}\n#settings-container.jpx-settings-mobile .jpx-scenes-body{padding:12px;font-size:inherit}\n#settings-container.jpx-settings-mobile .jpx-scene-context{gap:8px;margin-bottom:12px}\n#settings-container.jpx-settings-mobile .jpx-loadout-groups summary{box-sizing:border-box;min-height:44px}\n#settings-container.jpx-settings-mobile .jpx-loadout-editor select{min-height:44px;font-size:inherit}\n#settings-container.jpx-settings-mobile .jpx-scene-context select,#settings-container.jpx-settings-mobile .jpx-scene-controls select,#settings-container.jpx-settings-mobile .jpx-scenes-body button{font-size:inherit;min-height:44px}\n#settings-container.jpx-settings-mobile .jpx-scene-row{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 12px}\n#settings-container.jpx-settings-mobile .jpx-scene-label{justify-content:space-between}\n#settings-container.jpx-settings-mobile .jpx-scene-pending button{min-height:44px;min-width:72px}\n#settings-container.jpx-settings-mobile .jpx-scene-executing{font-size:13px}\n#settings-container .jpx-store-comments{margin-top:16px;padding-top:12px;border-top:1px solid var(--jpx-theme-border,#c8b49b);min-width:0;text-align:left}\n#settings-container :is(.jpx-comment-heading,.jpx-rating-heading){display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}\n#settings-container .jpx-comment-heading h4{margin:0;font-size:14px}\n#settings-container .jpx-comment-header{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}\n#settings-container .jpx-comment-byline{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;min-width:0}\n#settings-container .jpx-comment-header a{overflow-wrap:anywhere;color:var(--jpx-theme-accent,#5c0d11)}\n#settings-container .jpx-comment-header time{font-size:12px;color:var(--jpx-theme-muted,#71634f)}\n#settings-container .jpx-comment-row{padding:8px 0 12px;border-bottom:1px solid var(--jpx-theme-border,#c8b49b);min-width:0}\n#settings-container .jpx-comment-row:last-child{border-bottom:0}\n#settings-container .jpx-comment-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:4px 0 0}\n#settings-container .jpx-comment-actions{display:flex;flex:none;justify-content:flex-end;gap:8px}\n#settings-container .jpx-comment-row[data-editing=true]>.jpx-comment-actions{margin-top:8px}\n#settings-container .jpx-comment-composer{display:grid;gap:8px;margin:8px 0 12px}\n#settings-container .jpx-comment-compose-footer{display:flex;justify-content:flex-end}\n#settings-container .jpx-store-comments textarea{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:68px;padding:8px;resize:vertical;line-height:1.5}\n#settings-container .jpx-comment-row textarea{margin-top:8px;min-height:100px}\n#settings-container .jpx-comment-more{margin-top:12px}\n#settings-container :is(.jpx-comment-status,.jpx-rating-status){margin:0 0 8px;overflow-wrap:anywhere;font-size:12px;line-height:1.5}\n#settings-container :is(.jpx-comment-status,.jpx-rating-status)[role=alert]{color:var(--jpx-theme-danger,#a42b26)}\n#settings-container .jpx-store-rating-summary{font-size:12px;color:var(--jpx-theme-muted,#71634f);margin:4px 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px}\n#settings-container .jpx-download-count{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-size:12px;color:var(--jpx-theme-muted,#71634f)}\n#settings-container .jpx-download-count svg{flex:none}\n#settings-container .jpx-rating-heading .jpx-download-count{margin-right:auto}\n#settings-container .jpx-store-rating{display:grid;gap:4px;margin-top:12px;padding-top:12px;border-top:1px solid var(--jpx-theme-border,#c8b49b);text-align:left}\n#settings-container .jpx-rating-heading strong{font-size:14px;font-weight:600}\n#settings-container .jpx-rating-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}\n#settings-container .jpx-rating-stars{display:flex;gap:8px}\n#settings-container .jpx-config-manager .jpx-store :is(.jpx-store-comments,.jpx-store-rating) :is(button,textarea){border-radius:0}\n#settings-container .jpx-config-manager .jpx-store :is(.jpx-community-icon,.jpx-rating-star){display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;min-height:36px;padding:0;border:1px solid transparent;background:transparent;box-shadow:none;color:var(--jpx-theme-accent,#5c0d11)}\n#settings-container .jpx-rating-star svg{width:24px;height:24px}\n#settings-container .jpx-rating-star[data-filled=true] svg{fill:currentColor}\n#settings-container .jpx-config-manager .jpx-store .jpx-rating-star[aria-pressed=true]{border-bottom-color:currentColor}\n#settings-container .jpx-config-manager .jpx-store .jpx-rating-remove{padding-inline:8px;border-color:transparent;background:transparent}\n#settings-container .jpx-config-manager .jpx-store :is(.jpx-community-icon,.jpx-rating-star,.jpx-rating-remove):hover:not(:disabled){background:var(--jpx-theme-hover,#f1e2c5)}\n#settings-container .jpx-config-manager .jpx-store :is(.jpx-community-icon,.jpx-rating-star,.jpx-rating-remove):active:not(:disabled){background:var(--jpx-theme-selected,#ead8b4)}\n#settings-container .jpx-community-icon[aria-busy=true] svg{animation:jpx-community-refresh 1s linear infinite}\n@keyframes jpx-community-refresh{to{transform:rotate(360deg)}}\n@media(prefers-reduced-motion:reduce){#settings-container .jpx-community-icon[aria-busy=true] svg{animation:none}}\n#settings-container.jpx-settings-mobile .jpx-config-manager .jpx-store :is(.jpx-community-icon,.jpx-rating-star){width:44px;min-height:44px}\n#settings-container.jpx-settings-mobile .jpx-store-comments textarea{font-size:16px}\n\n/* Keep every control in the store header on the same vertical center line. */\n#settings-container .jpx-config-toolbar :is(.jpx-config-nav,.jpx-store-navigation),#settings-container .jpx-config-manager .jpx-config-toolbar>.jpx-store-toolbar>.jpx-store-account,#settings-container .jpx-config-manager .jpx-config-toolbar>.jpx-store-querybar{align-self:center;align-items:center;margin-bottom:0}\n#settings-container.jpx-settings-mobile .jpx-config-toolbar :is(.jpx-config-nav,.jpx-store-navigation)>button{margin-bottom:0}\n";
 // The local library is deliberately independent of the editor and battle runtime.
 // Keep PLUS metadata outside native JPX configuration objects.
@@ -16458,18 +16298,44 @@ function sharedText(key) {
     return t('cShared.' + key);
 }
 
+let sharedRecordsMigration = null, sharedMaintenanceDone = false;
 async function ensureJpxSharedRecords() {
-    return jpxShared.ensureRecords(async () => {
-        const db = await openDB();
-        try {
-            return await new Promise((resolve, reject) => {
-                const tx = db.transaction('battleRecords', 'readonly');
-                const request = tx.objectStore('battleRecords').getAll();
-                tx.oncomplete = () => resolve(request.result);
-                tx.onabort = () => reject(tx.error || new Error('Legacy archive read failed'));
-            });
-        } finally { db.close(); }
-    });
+    if (!jpxShared.enabled) return;
+    if (sharedMaintenanceDone && !jpxShared.hasLegacyRecords()) return;
+    if (sharedRecordsMigration) return sharedRecordsMigration;
+    sharedRecordsMigration = (async () => {
+        const localFlag = prefix + 'gmArchiveMigrated_v1';
+        if (jpxShared.hasLegacyRecords()) {
+            if (window.localStorage.getItem(localFlag) !== '1') {
+                const { records, staminaEntries } = await jpxShared.extractLegacyRecords();
+                if (records.length) {
+                    const db = await openDB();
+                    try {
+                        await new Promise((resolve, reject) => {
+                            const tx = db.transaction('battleRecords', 'readwrite');
+                            const store = tx.objectStore('battleRecords');
+                            const req = store.getAllKeys();
+                            req.onsuccess = () => {
+                                const existing = new Set(req.result);
+                                for (const record of records) {
+                                    if (record?.timestamp != null && !existing.has(record.timestamp)) store.put(record);
+                                }
+                            };
+                            tx.oncomplete = () => resolve();
+                            tx.onabort = () => reject(tx.error || new Error('Legacy GM archive migration aborted'));
+                        });
+                    } finally { db.close(); }
+                }
+                for (const entry of staminaEntries) jpxShared.recordStamina(entry.record, entry.stamina);
+                window.localStorage.setItem(localFlag, '1');
+            }
+            jpxShared.markLegacyRecordsUnpacked();
+        }
+        await jpxShared.compact();
+        sharedMaintenanceDone = true;
+    })();
+    try { return await sharedRecordsMigration; }
+    finally { sharedRecordsMigration = null; }
 }
 
 function onJpxSharedChange(change) {

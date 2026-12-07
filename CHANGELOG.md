@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026.12.07.5
+
+- Moved battle history storage out of Tampermonkey `GM` storage back into per-origin `IndexedDB`, eliminating `GM` preload growth on every HentaiVerse page while keeping settings, config libraries, equipment detection, and today's daily stamina shared across main and alt sites (with Export/Import to merge records between sites).
+- Automatically unpacks existing `GM` battle archives back into local `IndexedDB` and purges the legacy `GM` archive keys once migrated.
+
+### 简体中文
+
+- 将历史战斗统计记录从 Tampermonkey `GM` 存储迁回各站点独立的 `IndexedDB`，彻底消除因长期积累战斗历史导致的 `GM` 注入预加载膨胀；主站与 `alt` 之间仍继续共享配置、配置库、装备识别和当日体力额度（历史统计可通过导出／导入合并）。
+- 升级后空闲时会自动把此前保存在 `GM` 存储中的旧战斗历史无损提取回本地 `IndexedDB`，并在完成迁移后自动清理 `GM` 里的旧历史键。
+
 ## 2026.12.07.4
 
 - Refactored `#jpx-records` takeover to run at `@run-at document-end` instead of forcing the entire userscript to run at `@run-at document-start` on every HentaiVerse page, preventing script compilation from blocking HTML parsing and earlier `document-end` scripts like HVUT.

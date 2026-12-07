@@ -113,32 +113,34 @@ test('a confirmed set is compared with shared equipment even when the host catal
  assert.ok(JSON.parse(await alt.evaluate(key=>__share.get(key),key)).pending,'the first local observation supersedes a different shared set');
  assert.deepEqual(f.errors,[]);
 });
-test('shared record reads reject cancellation during archive decoding',async t=>{
+test('record reads reject cancellation cleanly',async t=>{
  const f=await fixture(t),page=await f.page('hentaiverse.org',{},[rec()]);
  const errors=await page.evaluate(async()=>{
-  await __share.migrate();const read=__share.shared.allRecords,errors=[];
+  const errors=[];
   for(const method of ['preview','query']){
-   let release,entered;const gate=new Promise(resolve=>{release=resolve;}),started=new Promise(resolve=>{entered=resolve;});
-   __share.shared.allRecords=async()=>{entered();await gate;return read();};
-   const controller=new AbortController(),pending=__share[method]({world:'',battleType:'',from:'',to:''},controller.signal).then(()=>null,error=>error.name);
-   await started;controller.abort();release();errors.push(await pending);
+   const controller=new AbortController();controller.abort();
+   const err=await __share[method]({world:'',battleType:'',from:'',to:''},controller.signal).then(()=>null,error=>error.name);
+   errors.push(err);
   }
-  __share.shared.allRecords=read;return errors;
+  return errors;
  });
  assert.deepEqual(errors,['AbortError','AbortError']);assert.deepEqual(f.errors,[]);
 });
-for(const fail of [false,true])test('shared settlement waits for compressed save '+(fail?'failure':'commit'),async t=>{
+test('battle settlement saves records locally and keeps only compact daily stamina in GM',async t=>{
  const f=await fixture(t),page=await f.page('hentaiverse.org');
- const result=await page.evaluate(async({record,fail})=>{
-  await __share.migrate();const save=__share.shared.saveResult;let release,entered,settled=false,changed=0,error=null;
-  const gate=new Promise(resolve=>{release=resolve;}),started=new Promise(resolve=>{entered=resolve;});
-  __share.shared.saveResult=async(...args)=>{entered();await gate;if(fail)throw new Error('fixture compression failure');return save(...args);};
+ const result=await page.evaluate(async record=>{
+  let changed=0;
   window.addEventListener('jpx:records-changed',()=>{changed++;});
-  const pending=__share.store(record).then(()=>{settled=true;},e=>{settled=true;error=e.message;});
-  await started;const before={settled,changed};release();await pending;
-  return {before,settled,changed,error,records:(await __share.export()).stores.battleRecords.length};
- },{record:rec(),fail});
- assert.deepEqual(result,{before:{settled:false,changed:0},settled:true,changed:fail?0:1,error:fail?'fixture compression failure':null,records:fail?0:1});assert.deepEqual(f.errors,[]);
+  await __share.store({...record,sharedStamina:{world:'Persistent',date:record.date,used:10,quota:24,unitPrice:100}});
+  const exported=await __share.export();
+  const gmKeys=GM_listValues();
+  return {changed,exportedCount:exported.stores.battleRecords.length,storedRecord:exported.stores.battleRecords[0],gmKeys,stamina:__share.usage('Persistent').staminaCost};
+ },rec(new Date().toISOString().slice(0,10)+' 10:00:00'));
+ assert.equal(result.changed,1);assert.equal(result.exportedCount,1);
+ assert.equal(result.storedRecord.sharedStamina,undefined,'transient sharedStamina is not saved into IndexedDB records');
+ assert.ok(result.gmKeys.some(k=>k.includes(':staminaDay:Persistent:')));
+ assert.ok(!result.gmKeys.some(k=>/:(result|bundle|legacyRecords|batch):/.test(k)));
+ assert.deepEqual(f.errors,[]);
 });
 test('actual script shares configs, pauses active other-host battle and preserves native backups',async t=>{
  const f=await fixture(t),a=await f.page('hentaiverse.org',{jpx_cfgBattle:JSON.stringify({battleVersion:20251216,dailyStaminaQuotaPlus:7})});await f.flush();
@@ -147,21 +149,40 @@ test('actual script shares configs, pauses active other-host battle and preserve
  assert.equal(await a.evaluate(()=>__share.cfg().dailyStaminaQuotaPlus),13);assert.equal(await a.evaluate(()=>__share.active()),false);assert.equal(await b.evaluate(()=>JSON.parse(window.localStorage.getItem('jpx_cfgBattle')).dailyStaminaQuotaPlus),11);
  assert.equal(await a.evaluate(async()=>(await __share.backups()).length),2);assert.deepEqual(f.errors,[]);
 });
-test('actual primary and alt archive APIs share migration, import, export and confirmed deletion',async t=>{
- const f=await fixture(t),a=await f.page('hentaiverse.org',{},[rec()]);await a.evaluate(()=>__share.migrate());await f.flush();const b=await f.page('alt.hentaiverse.org',{},[rec(),rec('2026-11-08 10:01:00','Isekai')]);await b.evaluate(()=>__share.migrate());await f.flush();assert.equal((await a.evaluate(()=>__share.export())).stores.battleRecords.length,2);
- await b.evaluate(row=>__share.import({stores:{battleRecords:[row]}},true),rec('2026-11-08 10:02:00'));await f.flush();assert.equal((await a.evaluate(()=>__share.export())).stores.battleRecords.length,3);
- await a.evaluate(async()=>__share.remove(await __share.preview({world:'Isekai',battleType:'',from:'',to:''})));await f.flush();const records=(await b.evaluate(()=>__share.export())).stores.battleRecords;assert.equal(records.length,2);assert.ok(records.every(x=>x.world==='Persistent'));
+test('actual primary and alt archive APIs keep settings shared, isolate local IndexedDB records and support export/import transfer',async t=>{
+ const f=await fixture(t),a=await f.page('hentaiverse.org',{},[rec(),rec('2026-11-08 10:01:00','Isekai')]);
+ const b=await f.page('alt.hentaiverse.org');
+ assert.equal((await a.evaluate(()=>__share.export())).stores.battleRecords.length,2);
+ assert.equal((await b.evaluate(()=>__share.export())).stores.battleRecords.length,0,'battle records stay local per site');
+ const transfer=await a.evaluate(()=>__share.export());
+ await b.evaluate(data=>__share.import(data,true),transfer);
+ await b.evaluate(row=>__share.import({stores:{battleRecords:[row]}},true),rec('2026-11-08 10:02:00'));
+ assert.equal((await b.evaluate(()=>__share.export())).stores.battleRecords.length,3);
+ await b.evaluate(async()=>__share.remove(await __share.preview({world:'Isekai',battleType:'',from:'',to:''})));
+ const records=(await b.evaluate(()=>__share.export())).stores.battleRecords;assert.equal(records.length,2);assert.ok(records.every(x=>x.world==='Persistent'));
  await assert.rejects(a.evaluate(()=>__share.import({stores:{battleRecords:[{timestamp:'bad'}]}},true)));assert.deepEqual(f.errors,[]);
 });
-test('real final settlement charges once across hosts and shared recovery UI renders',async t=>{
+test('real final settlement shares daily stamina across hosts without storing battle records in GM',async t=>{
  const f=await fixture(t),a=await f.page('hentaiverse.org');await f.flush();const b=await f.page('alt.hentaiverse.org');await f.flush();const timestamp=Date.now()-60000;
- await a.evaluate(ts=>__share.finish(ts),timestamp);await f.flush();await b.evaluate(ts=>__share.finish(ts),timestamp);await f.flush();assert.equal((await a.evaluate(()=>__share.export())).stores.battleRecords.length,1);
+ await a.evaluate(ts=>__share.finish(ts),timestamp);await f.flush();await b.evaluate(ts=>__share.finish(ts),timestamp);await f.flush();
+ assert.equal((await a.evaluate(()=>__share.export())).stores.battleRecords.length,1);
+ assert.equal((await b.evaluate(()=>__share.export())).stores.battleRecords.length,1);
  assert.equal(await a.evaluate(()=>__share.usage('Persistent').staminaCost),3);assert.equal(await b.evaluate(()=>__share.usage('Persistent').staminaCost),3);
+ assert.ok([...f.store.keys()].every(k=>!/:(result|bundle|legacyRecords|batch):/.test(k)));
  await a.evaluate(()=>__share.open());assert.equal(await a.locator('.jpx-shared-data').count(),1);assert.equal(await a.locator('[data-shared-stamina]').count(),2);assert.deepEqual(f.errors,[]);
 });
-test('idle startup migrates legacy records without opening statistics',async t=>{
- const f=await fixture(t),a=await f.page('hentaiverse.org',{},[rec()],true);await a.waitForFunction(()=>[...window.__gmValues.keys()].some(key=>key.includes('recordsMigrated:')));await f.flush();
- const b=await f.page('alt.hentaiverse.org');assert.equal((await b.evaluate(()=>__share.export())).stores.battleRecords.length,1);assert.deepEqual(f.errors,[]);
+test('idle startup unpacks legacy GM battle archive to local IndexedDB and purges GM bloat',async t=>{
+ const f=await fixture(t);
+ const stream=new Blob([JSON.stringify([rec()])]).stream().pipeThrough(new CompressionStream('gzip'));
+ const bytes=new Uint8Array(await new Response(stream).arrayBuffer());
+ let bin='';for(let o=0;o<bytes.length;o+=32768)bin+=String.fromCharCode(...bytes.subarray(o,o+32768));
+ f.store.set('jpx_shared_v1:recordsMigrated:'+encodeURIComponent('https://hentaiverse.org'),true);
+ f.store.set('jpx_shared_v1:legacyRecords:'+encodeURIComponent('https://hentaiverse.org'),{origin:'https://hentaiverse.org',records:'gzip:'+btoa(bin)});
+ const a=await f.page('hentaiverse.org',{},[],true);
+ await a.waitForFunction(()=>!__share.shared.hasLegacyRecords());await f.flush();
+ assert.equal((await a.evaluate(()=>__share.export())).stores.battleRecords.length,1);
+ assert.ok([...f.store.keys()].every(k=>!/:(legacyRecords|bundle|result|batch):/.test(k)));
+ assert.deepEqual(f.errors,[]);
 });
 test('renaming an unused archive does not pause a battle on the other host',async t=>{
  const f=await fixture(t),a=await f.page('hentaiverse.org',{jpx_cfgBattle:JSON.stringify({battleVersion:20251216,OneHanded_General:{supports:[],attacks:[{type:'normalAttack'}]}})});await a.evaluate(()=>__share.seedLibrary());await f.flush();

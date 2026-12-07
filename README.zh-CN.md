@@ -10,7 +10,7 @@
 
 **[安装 JPX-PLUS](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[交互预览](https://meiyongai.github.io/JPX-PLUS/?lang=zh-CN&page=configs)** · [本次改动](CHANGELOG.md#简体中文)
 
-**2026.12.07.4** 重构 `#jpx-records` 接管方式，主脚本由 `@run-at document-start` 改为 `@run-at document-end`，避免在普通页面与战斗页面解析 HTML 前阻塞并抢占 HVUT 首绘时机。[本次改动](CHANGELOG.md#简体中文)。
+**2026.12.07.5** 将历史战斗统计迁回各站点本地 `IndexedDB`（自动无损回迁并清理旧 `GM` 历史缓存），仅在 `GM` 中共享配置、配置库与当日体力，彻底告别历史统计拖慢每次页面加载。[本次改动](CHANGELOG.md#简体中文)。
 
 ## 安装
 

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         JPX-PLUS Simplified Chinese Language Pack
 // @namespace    ijpx
-// @version      2026.12.07.4
+// @version      2026.12.07.5
 // @description  JPX-PLUS 简体中文语言包；请只启用一个 JPX-PLUS 语言包。
 // @run-at       document-start
 // @match        *://*.hentaiverse.org/*
@@ -1282,7 +1282,7 @@
         "historySection": "以前的共享配置",
         "quotaShort": "共享前已用体力",
         "restoreAction": "恢复",
-        "scope": "同一份脚本在主站和 alt 共用配置、战斗记录和每日体力，两个世界分别保存。首次打开的站点提供初始配置，两站的旧配置都保留在下方。",
+        "scope": "同一份脚本在主站和 alt 共用配置与当日体力，两个世界分别保存；历史战斗记录按站点各自保存在本地（可通过导出/导入合并）。首次打开的站点提供初始配置，两站的旧配置都保留在下方。",
         "backup": "下载共享前的配置",
         "restore": "恢复此站点的旧配置",
         "confirm": "将这份备份用于两个站点？当前配置会保留，之后可以恢复。自动战斗将暂停。",
@@ -1292,7 +1292,7 @@
         "quotaHelp": "旧数据可能包含重复战斗，所以先取两站中较大的体力消耗，不直接相加。请先各打开一次两站，需要时在这里修正今天共享前的消耗。之后的战斗单独累计。",
         "save": "保存",
         "saved": "已保存",
-        "resetScope": "这也会删除主站和 alt 共用的配置与战斗记录，包括两个世界。",
+        "resetScope": "这也会删除主站和 alt 共用的配置与当日体力，包括两个世界。",
         "fail": "共享数据保存失败，原数据已保留。"
     };
     window.jpxI18N = { ...window.jpxI18N, ...i18n };

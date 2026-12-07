@@ -43,18 +43,44 @@ function sharedText(key) {
     return t('cShared.' + key);
 }
 
+let sharedRecordsMigration = null, sharedMaintenanceDone = false;
 async function ensureJpxSharedRecords() {
-    return jpxShared.ensureRecords(async () => {
-        const db = await openDB();
-        try {
-            return await new Promise((resolve, reject) => {
-                const tx = db.transaction('battleRecords', 'readonly');
-                const request = tx.objectStore('battleRecords').getAll();
-                tx.oncomplete = () => resolve(request.result);
-                tx.onabort = () => reject(tx.error || new Error('Legacy archive read failed'));
-            });
-        } finally { db.close(); }
-    });
+    if (!jpxShared.enabled) return;
+    if (sharedMaintenanceDone && !jpxShared.hasLegacyRecords()) return;
+    if (sharedRecordsMigration) return sharedRecordsMigration;
+    sharedRecordsMigration = (async () => {
+        const localFlag = prefix + 'gmArchiveMigrated_v1';
+        if (jpxShared.hasLegacyRecords()) {
+            if (window.localStorage.getItem(localFlag) !== '1') {
+                const { records, staminaEntries } = await jpxShared.extractLegacyRecords();
+                if (records.length) {
+                    const db = await openDB();
+                    try {
+                        await new Promise((resolve, reject) => {
+                            const tx = db.transaction('battleRecords', 'readwrite');
+                            const store = tx.objectStore('battleRecords');
+                            const req = store.getAllKeys();
+                            req.onsuccess = () => {
+                                const existing = new Set(req.result);
+                                for (const record of records) {
+                                    if (record?.timestamp != null && !existing.has(record.timestamp)) store.put(record);
+                                }
+                            };
+                            tx.oncomplete = () => resolve();
+                            tx.onabort = () => reject(tx.error || new Error('Legacy GM archive migration aborted'));
+                        });
+                    } finally { db.close(); }
+                }
+                for (const entry of staminaEntries) jpxShared.recordStamina(entry.record, entry.stamina);
+                window.localStorage.setItem(localFlag, '1');
+            }
+            jpxShared.markLegacyRecordsUnpacked();
+        }
+        await jpxShared.compact();
+        sharedMaintenanceDone = true;
+    })();
+    try { return await sharedRecordsMigration; }
+    finally { sharedRecordsMigration = null; }
 }
 
 function onJpxSharedChange(change) {

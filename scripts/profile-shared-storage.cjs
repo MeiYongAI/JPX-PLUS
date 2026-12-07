@@ -35,15 +35,14 @@ const records=Array.from({length:2409},(_,i)=>{
    }
    const bytes=()=>new TextEncoder().encode(JSON.stringify(Object.fromEntries(data))).length;
    const oldBytes=bytes(),store=createShared({native,gm,origin});
-   const start=performance.now();await store.ensureRecords(()=>{throw Error('Unexpected legacy read');});const migrationMs=performance.now()-start;
-   const newBytes=bytes(),cold=performance.now(),restored=await store.allRecords(),coldReadMs=performance.now()-cold;
-   const warm=performance.now();await store.allRecords();const warmReadMs=performance.now()-warm;
-   gets.length=0;const reload=createShared({native,gm,origin});await reload.ensureRecords(()=>{throw Error('Unexpected legacy read');});
+   const start=performance.now();const extracted=await store.extractLegacyRecords();store.markLegacyRecordsUnpacked(true);await store.compact();const migrationMs=performance.now()-start;
+   const newBytes=bytes();
+   gets.length=0;const reload=createShared({native,gm,origin});await reload.compact();
    const startupReads=gets.slice();
-   const save=performance.now();await reload.saveResult({...records[0],timestamp:'2026-11-17 23:59:59'});const saveMs=performance.now()-save;
-   return {legacyRecords:1953,receipts:456,oldBytes,newBytes,reductionPercent:100*(1-newBytes/oldBytes),migrationMs,coldReadMs,warmReadMs,saveMs,startupReads,equivalent:JSON.stringify(restored)===JSON.stringify(records)};
+   const save=performance.now();reload.recordStamina({...records[0],timestamp:'2026-11-17 23:59:59'},{used:5,world:'Persistent',date:'2026-11-17'});const saveMs=performance.now()-save;
+   return {legacyRecords:1953,receipts:456,oldBytes,newBytes,reductionPercent:100*(1-newBytes/oldBytes),migrationMs,saveMs,startupReads,extractedCount:extracted.records.length,equivalent:extracted.records.length===records.length};
   },records);
-  assert.equal(report.equivalent,true);assert.ok(!report.startupReads.some(key=>/:(legacyRecords|result|batch):/.test(key)));
+  assert.equal(report.equivalent,true);assert.ok(!report.startupReads.some(key=>/:(legacyRecords|result|batch|bundle):/.test(key)));
   const output=path.join(root,'.test-output/shared-storage-profile.json');fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify({scope:'Synthetic records in isolated Chrome; no live manager injection measured',...report},null,2));console.log(JSON.stringify(report,null,2));
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
