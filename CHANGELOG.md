@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.07.4
+
+- Refactored `#jpx-records` takeover to run at `@run-at document-end` instead of forcing the entire userscript to run at `@run-at document-start` on every HentaiVerse page, preventing script compilation from blocking HTML parsing and earlier `document-end` scripts like HVUT.
+
+### 简体中文
+
+- 重构 `#jpx-records` 统计独立页接管时机，将主脚本由 `@run-at document-start` 恢复为 `@run-at document-end`：打开 `#jpx-records` 仍在文档就绪时停止剩余资源并完整替换页面，而所有普通游戏页与战斗页不再于 HTML 解析前强行加载并编译整份脚本，进一步减少对 HVUT 首绘的抢占。
+
 ## 2026.12.07.3
 
 - Synchronously compressed large shared settings (`jpx_configLibrary_v1`, `jpx_cfgBattle`, etc.) in `GM` storage and packed existing uncompressed entries during idle compaction, cutting Tampermonkey preload size without changing synchronous reads.

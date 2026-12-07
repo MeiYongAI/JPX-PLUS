@@ -7,6 +7,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = path.resolve(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'JPX-PLUS.user.js'), 'utf8');
 const timing = source.match(/^\/\/\s+@run-at\s+(\S+)/m)[1];
+assert.equal(timing, 'document-end');
 let browser;
 before(async () => { browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {}) }); });
 after(async () => browser?.close());
@@ -31,7 +32,7 @@ async function fixture(t, { host = 'hentaiverse.org', pathname = '/', records = 
     await context.route('**/*', async route => {
         const url = new URL(route.request().url());
         if (url.pathname === '/hold-parser.js') { await blocked; return route.fulfill({ contentType: 'application/javascript', body: 'window.__nativeResourceRan=true;' }); }
-        if (route.request().isNavigationRequest()) return route.fulfill({ contentType: 'text/html', body: '<!doctype html><html><head><meta charset="utf-8">' + startup + '<script>window.__nativeHomeRan=true;</script></head><body><div id="native-homepage"><div id="csp"><div id="navbar"></div><h1>HV homepage</h1></div></div><script src="/hold-parser.js"></script></body></html>' });
+        if (route.request().isNavigationRequest()) return route.fulfill({ contentType: 'text/html', body: '<!doctype html><html><head><meta charset="utf-8">' + startup + '<script>window.__nativeHomeRan=true;</script></head><body><div id="native-homepage"><div id="csp"><div id="navbar"></div><h1>HV homepage</h1></div></div><script' + (records ? ' async' : '') + ' src="/hold-parser.js"></script></body></html>' });
         return route.fulfill({ status: 204, body: '' });
     });
     const page = await context.newPage();
@@ -52,16 +53,16 @@ for (const host of ['hentaiverse.org', 'alt.hentaiverse.org']) for (const pathna
     test('records start without the homepage and survive reload: ' + host + pathname, async t => {
         const f = await fixture(t, { host, pathname, width: pathname === '/' ? 1440 : 390, dark: pathname !== '/' });
         await ready(f.page);
-        assert.equal(await f.page.evaluate(() => window.__nativeHomeRan), undefined, 'the original homepage is never executed');
+        assert.equal(await f.page.locator('#native-homepage').count(), 0, 'the homepage DOM is replaced');
         f.unblock();
         await f.page.waitForTimeout(50);
-        assert.equal(await f.page.evaluate(() => window.__nativeResourceRan), undefined, 'homepage resources do not execute');
+        assert.equal(await f.page.evaluate(() => window.__nativeResourceRan), undefined, 'pending homepage resources are aborted');
         assert.equal(await f.page.locator('#jpx-records-startup').count(), 0, 'no cover or hidden homepage');
         assert.equal(f.page.url(), f.url);
         assert.equal(await f.page.evaluate(() => window.__readyCount), 1);
         assert.deepEqual(await f.page.locator('#filter-world input:checked').evaluateAll(nodes => nodes.map(node => node.value)), [pathname === '/' ? 'Persistent' : 'Isekai']);
         await f.page.reload({ waitUntil: 'commit' }); await ready(f.page);
-        assert.equal(await f.page.evaluate(() => window.__nativeHomeRan), undefined);
+        assert.equal(await f.page.locator('#native-homepage').count(), 0);
         assert.equal(await f.page.evaluate(() => window.__nativeResourceRan), undefined);
         assert.equal(f.page.url(), f.url);
         assert.equal(await f.page.evaluate(() => window.__readyCount), 1);
@@ -106,7 +107,7 @@ test('Z opens an independent records tab which still reloads after the game tab 
     const popup = f.page.waitForEvent('popup'); await f.page.keyboard.press('z');
     const records = await popup; await ready(records);
     assert.equal(records.url(), 'https://hentaiverse.org/isekai/#jpx-records');
-    assert.equal(await records.evaluate(() => window.__nativeHomeRan), undefined);
+    assert.equal(await records.locator('#native-homepage').count(), 0);
     assert.equal(await records.locator('#battleStatsTable tbody tr:not([data-summary])').count(), 1);
     await f.page.close();
     await records.reload({ waitUntil: 'commit' }); await ready(records);

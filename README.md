@@ -10,7 +10,7 @@ An enhanced JPX userscript for HentaiVerse: manage multiple configs, edit battle
 
 **[Install JPX-PLUS](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[Interactive preview](https://meiyongai.github.io/JPX-PLUS/?lang=en&page=configs)** · [What's changed](CHANGELOG.md)
 
-**2026.12.07.3** Reduced Tampermonkey pre-injection `GM` storage payload by synchronously compressing large shared configs/libraries and consolidating small historical archive bundles. [What's changed](CHANGELOG.md).
+**2026.12.07.4** Refactored `#jpx-records` startup so `JPX-PLUS.user.js` runs at `@run-at document-end` instead of parsing at `document-start` on every HentaiVerse page, reducing contention with HTML parsing and HVUT. [What's changed](CHANGELOG.md).
 
 ## Install
 

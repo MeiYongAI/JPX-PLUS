@@ -10,7 +10,7 @@
 
 **[安裝 JPX-PLUS](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[互動預覽](https://meiyongai.github.io/JPX-PLUS/?lang=zh-CN&page=configs)** · [更新內容](CHANGELOG.md#简体中文)
 
-**2026.12.07.3** 同步壓縮 Tampermonkey `GM` 共享儲存中的大型設定庫與設定，並在空閒整理階段合併零散歷史統計包，進一步減少頁面注入前的預載入體積。[更新內容](CHANGELOG.md#简体中文)。
+**2026.12.07.4** 重構 `#jpx-records` 接管方式，主腳本由 `@run-at document-start` 改為 `@run-at document-end`，避免在普通頁面與戰鬥頁面解析 HTML 前阻塞並搶佔 HVUT 首繪時機。[更新內容](CHANGELOG.md#简体中文)。
 
 ## 安裝
 
