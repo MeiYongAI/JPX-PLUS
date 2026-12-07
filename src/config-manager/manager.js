@@ -866,23 +866,16 @@ function renderJpxConfigManager(parent, hooks = {}) {
                     (selectedId ? selectedId === entry.id : stats || localRecord.scopes.includes(detectedMode));
             // An action updates one world's snapshot. Old fixed copies and copies in
             // other worlds can legitimately be at a different revision.
-            const appWorld = applicationWorld(envelope);
-            const assignable = jpxCanAssignScene(envelope, appWorld);
-            // Legacy fixed copies may run outside the config's declared world.
-            // Automatic scene assignments belong to the config's own world.
-            const world = current && (!assignable || fixedMode) ? localWorld : appWorld;
+            const world = current ? localWorld : applicationWorld(envelope);
             const routes = application.state.scenes?.[world];
             const applied = world === localWorld ? localRecord : matchingApplication(application, world, entry.id);
             const isFixedWorld = !!activeApplication(application, world)?.mode;
-            const autoMode = assignable && !isFixedWorld;
-            const styleRoute = autoMode && routes?.[envelope.mode];
-            const assigned = styleRoute?.id === entry.id;
             const sceneRoute = !stats && !fixedMode && sceneSelection.id === entry.id && routes?.[sceneSelection.mode];
             const currentScene = sceneRoute?.id === entry.id;
             const staleRoutes = !stats && !isFixedWorld
                 ? Object.entries(routes || {}).filter(([, route]) => route?.id === entry.id && route.revision !== entry.revision)
                 : [];
-            const route = currentScene ? sceneRoute : assigned ? styleRoute : null;
+            const route = currentScene ? sceneRoute : null;
             const revision = route?.revision ?? applied?.revision;
             const outdated = staleRoutes.length > 0 || revision !== undefined && revision !== entry.revision;
             row.dataset.active = String(current);
@@ -911,17 +904,16 @@ function renderJpxConfigManager(parent, hooks = {}) {
                 bound.title = tr('bind') + ': ' + label; info.append(bound);
             }
             const actions = div('jpx-config-actions');
-            const showAction = autoMode ? !assigned && !currentScene : !current || envelope.kind === 'battle-mode' && currentScene;
+            const showAction = !current || envelope.kind === 'battle-mode' && !fixedMode && currentScene;
             if (outdated || showAction) {
-                const refreshScenes = outdated && !isFixedWorld && (staleRoutes.length > 0 || currentScene || assigned);
-                const refreshNativeAuto = outdated && !refreshScenes && !isFixedWorld && !!applied && !assigned && !currentScene;
+                const refreshScenes = outdated && !isFixedWorld && (staleRoutes.length > 0 || currentScene);
+                const refreshNativeAuto = outdated && !refreshScenes && !isFixedWorld && !!applied && !currentScene;
                 const apply = button(tr(outdated ? 'updateApply' : 'apply'), () => {
                     if (refreshScenes) return updateAssignedScenes(entry, world, routes);
                     if (refreshNativeAuto) return updateNativeAuto(entry, world);
                     return applyEntry(entry, world);
                 }, 'jpx-config-primary');
-                if (envelope.kind === 'battle-mode' && !autoMode && !refreshScenes && !refreshNativeAuto &&
-                    !(envelope.mode.endsWith('_Colosseum') && !isFixedWorld)) apply.title = tr('fixedHint');
+                if (envelope.kind === 'battle-mode' && !refreshScenes && !refreshNativeAuto) apply.title = tr('fixedHint');
                 actions.append(apply);
             }
             actions.append(button(tr('edit'), () => { captureList(); chooseEditor(entry); }));
@@ -959,7 +951,6 @@ function renderJpxConfigManager(parent, hooks = {}) {
                 add('cGen.' + label, () => moveEntry(entry.id, destination), destination < 0 || destination >= rows.length || destination === index);
         }
         add('rename', () => renameEntry(entry, anchor));
-        if (entry.envelope.kind === 'battle-mode' && jpxConfigHasContent(entry.envelope.config[entry.envelope.mode])) add('generalApplyFixed', () => applyEntry(entry, applicationWorld(entry.envelope), true));
         if (entry.envelope.kind !== 'stats') add('bind', () => showBindings(entry));
         add('settings', () => { captureList(); showSettings(entry); });
         add('duplicate', () => { const envelope = jpxConfigClone(entry.envelope); envelope.title = (envelope.title + ' · ' + tr('copySuffix')).slice(0,100); library.save(envelope, { source: entry.source }); showMine(); });
@@ -1252,40 +1243,23 @@ function renderJpxConfigManager(parent, hooks = {}) {
         if (signaled.size || committedWorlds.size) announceJpxConfigLibrary();
         return paused;
     }
-    async function applyEntry(entry, world, pin = false) {
+    async function applyEntry(entry, world) {
         if (stale(entry)) { notify(tr('libraryChanged'), true); return; }
         const envelope = entry.envelope, stats = envelope.kind === 'stats';
         if (envelope.kind === 'battle-mode' && !jpxConfigHasRules(envelope.config[envelope.mode])) throw jpxConfigError('invalidConfig');
-        const canAssign = !pin && jpxCanAssignScene(envelope), custom = jpxConfigContainsCode(envelope);
-        let previous = !pin && envelope.kind === 'battle-mode' && appliedContext();
+        const custom = jpxConfigContainsCode(envelope);
         if (envelope.kind === 'battle' || envelope.world === 'Any' || world !== jpxConfigWorld() || custom) {
             const content = div();
             if (envelope.kind === 'battle') content.append(el('p', tr('applyAll')));
-            if (!stats && (!canAssign || envelope.world === 'Any')) {
+            if (!stats) {
                 const target = select(worlds.slice(0,2), world);
                 content.append(field(tr('applyWorld'), target));
-                target.addEventListener('change', () => {
-                    world = target.value;
-                    if (previous) previous = appliedContext();
-                });
-            } else if (!stats) content.append(el('strong', worldLabel(world)));
+                target.addEventListener('change', () => { world = target.value; });
+            }
             if (custom) content.append(el('p', tr('customCode')));
             if (!await confirmed(tr('applyScope'), tr('apply'), content)) return;
-            if (previous && JSON.stringify(activeApplication(previous, world)) !== JSON.stringify(activeApplication(appliedContext(), world)))
-                throw jpxConfigError('libraryChanged');
         }
-        let paused = false;
-        const autoWorld = !pin && envelope.kind === 'battle-mode' && !activeApplication(previous, world)?.mode;
-        if (autoWorld && jpxCanAssignScene(envelope, world)) {
-            const mode = envelope.mode, route = previous.state.scenes?.[world]?.[mode];
-            library.assignScene(world, mode, entry.id, mode, entry.revision, route || null);
-            if (world === jpxConfigWorld()) paused = syncJpxSceneRuntime();
-            signalJpxConfigWorld(world);
-            announceJpxConfigLibrary();
-        } else {
-            const activate = !(autoWorld && envelope.mode.endsWith('_Colosseum'));
-            paused = commitJpxConfigEntry(entry, world, hooks.onApplied, undefined, { activate });
-        }
+        const paused = commitJpxConfigEntry(entry, world, hooks.onApplied);
         captureList(); showMine(); notify(tr(paused ? 'applyPaused' : 'applied'));
     }
     async function updateAssignedScenes(entry, world, routes) {

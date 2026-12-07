@@ -10,7 +10,7 @@
 
 **[安装 JPX-PLUS](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[交互预览](https://meiyongai.github.io/JPX-PLUS/?lang=zh-CN&page=configs)** · [本次改动](CHANGELOG.md#简体中文)
 
-**2026.12.06** 修改并保存正在使用或已分配的策略时会自动更新并应用，且在自动模式下应用或更新单组场景策略也会保持自动选择。 [场景策略](docs/scene-strategies.md#简体中文) · [升级说明](docs/upgrading.md#简体中文)。
+**2026.12.07** **我的配置**中的**应用**用于手动应用/使用所选配置，自动按场景分配在**场景策略**中管理；编辑并保存正在使用或已分配的策略会自动更新并应用，且保持当前模式。 [场景策略](docs/scene-strategies.md#简体中文) · [升级说明](docs/upgrading.md#简体中文)。
 
 ## 安装
 
@@ -38,7 +38,7 @@
 <tr><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=zh-CN&amp;page=configs&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-configs-dark.png"><img src="docs/images/desktop-configs.png" width="100%" alt="我的配置"></picture></a></td><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=zh-CN&amp;page=rules&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-rules-dark.png"><img src="docs/images/desktop-rules.png" width="100%" alt="规则编辑"></picture></a></td></tr>
 </table>
 
-- 自动模式下，**应用**会将单组策略分配到对应流派与场景并保持自动选择；如需固定所有流派和场景，请点**更多 → 固定这组规则**。固定模式下，**应用**会换成所选规则，所有流派都使用它。点**恢复自动选择**即可重新跟随装备。**使用中**标记正在生效的规则，**当前流派**标记与装备流派匹配的配置。
+- **应用**会手动立即使用所选配置（对于单组规则会固定这组规则直到点**恢复自动选择**）。**使用中**标记正在生效的规则，**当前流派**标记与装备流派匹配的配置。
 - 编辑页的**保存**会同时更新本地副本并立即应用到正在使用或已分配的场景，保持当前的选择模式。
 - 在**场景策略**中选好世界，展开人格，就能看到每套装备绑定的配置。点一套，在列表下方修改并保存。要解除绑定，选**按流派和场景选择**再保存。自动模式下，同流派的套装共用各场景的规则。
 - 也可以从**更多 → 绑定套装**把同一配置绑定到多套装备。在游戏中换到已绑定的套装时会应用对应配置。由套装绑定启用的单组规则，在换到未绑定套装后恢复按场景自动选择。手动固定的规则会在未绑定套装上继续使用。

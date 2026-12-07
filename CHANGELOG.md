@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026.12.07
+
+- Restored **Apply** in **My configs** to manually apply and use the selected config directly, while keeping **Battle strategies** for automatic per-style and per-scene assignments.
+- Editing and saving an active, native-matching, or scene-assigned strategy still updates and applies immediately without a separate **Update & apply** step, preserving your current automatic or fixed mode. External store updates in automatic mode also keep automatic selection.
+
+### 简体中文
+
+- 恢复配置管理页（**我的配置**）中**应用**按钮的手动应用/使用行为，自动按流派和场景分配继续在**场景策略**页面管理。
+- 保留编辑并保存策略时自动更新并应用的逻辑，无需再在列表外手动点击**更新并应用**，同时保持当前自动选择或固定规则模式；自动模式下对外部商店更新副本点击**更新并应用**也会保持自动选择。
+
 ## 2026.12.06
 
 - Editing and saving an active, native-matching, or scene-assigned strategy now updates and applies it immediately without requiring a separate **Update & apply** step.

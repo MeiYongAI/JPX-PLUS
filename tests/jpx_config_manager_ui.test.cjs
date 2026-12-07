@@ -109,8 +109,7 @@ const nativeSnapshot = f => f.page.evaluate(() => ({ runtime: __manager.config()
 const savedEntry = (f, id) => f.page.evaluate(id => __manager.library().entries.find(entry => entry.id === id), id);
 async function openNative(f) { await nativeRow(f).getByRole('button', { name: f.labels.edit, exact: true }).click(); await editor(f).waitFor(); }
 async function pinNative(f) {
-    await nativeRow(f).locator('.jpx-config-more').click();
-    await manager(f).locator('.jpx-config-menu').getByRole('button', { name: f.labels.generalApplyFixed, exact: true }).click();
+    await nativeRow(f).getByRole('button', { name: f.labels.apply, exact: true }).click();
 }
 async function toggleFirstRule(f) { await editor(f).locator('#jpx-rule-panel-rules .jpx-rule-state-toggle').first().click(); }
 async function footerAction(f, key) { await editor(f).locator('.jpx-config-editor-footer').getByRole('button', { name: f.labels[key], exact: true }).click(); }

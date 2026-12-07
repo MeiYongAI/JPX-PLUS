@@ -10,7 +10,7 @@ HentaiVerse 向けの JPX 拡張ユーザースクリプトです。複数の設
 
 **[JPX-PLUS をインストール](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[プレビューを試す](https://meiyongai.github.io/JPX-PLUS/?lang=en&page=configs)** · [更新履歴](CHANGELOG.md)
 
-**2026.12.06** 使用中または割り当て済みの戦略を編集して保存すると即座に更新・適用され、自動モードでの単一グループ適用でも自動選択が維持されます。 [戦闘ルールの割り当て](docs/scene-strategies.md) · [更新ガイド](docs/upgrading.md)。
+**2026.12.07** **マイ設定**の**適用**は選択した設定を手動で適用・使用し、戦闘別の自動割り当ては**戦闘別の戦略**で管理します。使用中・割り当て済みの戦略を編集して保存すると、現在の選択モードを保ったまま即座に反映されます。 [戦闘ルールの割り当て](docs/scene-strategies.md) · [更新ガイド](docs/upgrading.md)。
 
 ## インストール
 
@@ -38,7 +38,7 @@ HentaiVerse 向けの JPX 拡張ユーザースクリプトです。複数の設
 <tr><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=en&amp;page=configs&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-configs-dark-en.png"><img src="docs/images/desktop-configs-en.png" width="100%" alt="マイ設定"></picture></a></td><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=en&amp;page=rules&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-rules-dark-en.png"><img src="docs/images/desktop-rules-en.png" width="100%" alt="ルール編集"></picture></a></td></tr>
 </table>
 
-- 自動モードで **適用** を押すと、単一グループ戦略をそのスタイルと戦闘別に割り当てて自動選択を保ちます。全スタイルに固定するには **その他 → このルールに固定** を使います。固定モードでは、選んだルールが全スタイルに適用されます。装備に応じて切り替えるには **自動選択に戻す** を押します。**使用中**は現在有効なルール、**現在のスタイル**は装備のスタイルに合う設定を示します。
+- **適用**は選択した設定を手動で即座に使用します（単一グループの場合は**自動選択に戻す**を押すまで固定されます）。**使用中**は現在有効なルール、**現在のスタイル**は装備のスタイルに合う設定を示します。
 - 編集画面の**保存**は保存済みの設定を更新し、使用中または割り当て済みの箇所へ即座に反映して現在の選択モードを保ちます。
 - **戦闘別の戦略**でワールドを選び、ペルソナを展開すると、各装備セットに連携した設定を確認できます。セットを選び、一覧の下で設定を変更して保存します。**スタイルと戦闘別のルールを使う**を選んで保存すると連携を解除できます。自動モードでは、同じスタイルのセットが戦闘別のルールを共有します。
 - **その他 → 装備セットに連携**からは、1つの設定を複数のセットに連携できます。ゲーム内でそのセットに切り替えると、保存したルールが適用されます。セットとの連携で単一グループが適用された場合、未連携のセットに替えるとシーン別の自動選択に戻ります。手動で固定したグループは未連携のセットでも引き続き使われます。

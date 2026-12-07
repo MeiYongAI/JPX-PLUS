@@ -10,7 +10,7 @@ HentaiVerse용 JPX 확장 유저스크립트입니다. 여러 설정을 저장�
 
 **[JPX-PLUS 설치](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[미리보기](https://meiyongai.github.io/JPX-PLUS/?lang=en&page=configs)** · [변경 내역](CHANGELOG.md)
 
-**2026.12.06** 사용 중이거나 할당된 전략을 수정하고 저장하면 즉시 업데이트 및 적용되며, 자동 모드에서 단일 그룹을 적용하거나 갱신해도 자동 선택이 유지됩니다. [전투 전략 설정](docs/scene-strategies.md) · [업데이트 안내](docs/upgrading.md)。
+**2026.12.07** **내 설정**의 **적용**은 선택한 설정을 수동으로 적용·사용하며, 전투별 자동 할당은 **전투별 전략**에서 관리합니다. 사용 중이거나 할당된 전략을 수정하고 저장하면 현재 모드를 유지한 채 즉시 적용됩니다. [전투 전략 설정](docs/scene-strategies.md) · [업데이트 안내](docs/upgrading.md)。
 
 ## 설치
 
@@ -38,7 +38,7 @@ HentaiVerse용 JPX 확장 유저스크립트입니다. 여러 설정을 저장�
 <tr><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=en&amp;page=configs&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-configs-dark-en.png"><img src="docs/images/desktop-configs-en.png" width="100%" alt="내 설정"></picture></a></td><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=en&amp;page=rules&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-rules-dark-en.png"><img src="docs/images/desktop-rules-en.png" width="100%" alt="규칙 편집"></picture></a></td></tr>
 </table>
 
-- 자동 모드에서 **적용**을 누르면 단일 그룹 전략을 해당 빌드와 전투에 할당하고 자동 선택을 유지합니다. 모든 빌드에 고정하려면 **더 보기 → 이 규칙으로 고정**을 사용하세요. 고정 모드에서 **적용**을 누르면 선택한 규칙을 모든 빌드에서 사용합니다. 장비에 따라 규칙을 전환하려면 **자동 선택으로 돌아가기**를 누르세요. **사용 중**은 현재 적용된 규칙을, **현재 스타일**은 장비의 빌드와 일치하는 설정을 표시합니다.
+- **적용**은 선택한 설정을 수동으로 즉시 사용합니다(단일 그룹의 경우 **자동 선택으로 돌아가기**를 누를 때까지 고정됩니다). **사용 중**은 현재 적용된 규칙을, **현재 스타일**은 장비의 빌드와 일치하는 설정을 표시합니다.
 - 편집 화면의 **저장**은 저장된 사본을 갱신하고 사용 중이거나 할당된 곳에 즉시 적용하며 현재 선택 모드를 유지합니다.
 - **전투별 전략**에서 월드를 선택하고 페르소나를 펼치면 각 장비 세트에 연결된 설정이 보입니다. 세트를 누르고 목록 아래에서 설정을 바꾼 뒤 저장하세요. **빌드와 전투에 맞는 규칙 사용**을 선택하고 저장하면 연결이 해제됩니다. 자동 모드에서는 빌드가 같은 세트들이 전투별 규칙을 공유합니다.
 - **더 보기 → 장비 세트 연결**에서는 하나의 설정을 여러 세트에 연결할 수 있습니다. 게임에서 해당 세트로 바꾸면 저장된 규칙이 적용됩니다. 세트 연결로 단일 그룹을 적용한 뒤 연결되지 않은 세트로 바꾸면 전투별 자동 선택으로 돌아갑니다. 직접 고정한 그룹은 연결되지 않은 세트에서도 계속 사용합니다.

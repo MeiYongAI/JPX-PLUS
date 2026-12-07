@@ -8,9 +8,9 @@ Persistent shows General, Arena, Item World, Encounter, and Grindfest. Ring of B
 
 Automatic selection follows the detected style in the current world: scene rules first, then that style's General rules. Settings in another style's saved rules do not override detection. Each world/style/scene has one assignment; saving, adding or sorting other copies does not replace it.
 
-To switch between DW Mage and Staff, save both General groups in **My configs**. If **Fixed rules** is displayed, choose **Switch to auto**. Click **Apply** on the DW Mage group, then **Apply** on the Staff group. After a persona or equipment change, Arena uses the detected style’s Arena rules if present, then its General rules.
+To switch between DW Mage and Staff, save both General groups in **My configs** and assign them to their styles under **Battle strategies** (if **Fixed rules** is displayed, choose **Switch to auto**). After a persona or equipment change, Arena uses the detected style’s Arena rules if present, then its General rules.
 
-In automatic mode, click **Apply** on the General group you want as the default for its style. You can choose a different strategy for a specific scene under **Battle strategies**.
+In automatic mode, choose the default General or scene-specific strategy for each style under **Battle strategies**.
 
 Wind and electric staff sets on one Isekai persona both use the Staff assignment for the current scene, including Tower. To use the same rules for both sets, leave the strategy’s element on automatic. The element then follows the set’s highest spell damage bonus. An explicit element such as Wind applies to both sets while those rules are in use.
 
@@ -21,7 +21,7 @@ If Set 1 uses a staff for Arena and Encounter, assign both scenes under Staff. I
 - **No assignment** on General removes its assignment. If neither scene nor General has usable rules, automatic battle pauses with a reason.
 - Existing native slots remain available under their resolved strategy names until explicitly replaced or cleared. This preserves existing automatic routing when upgrading.
 - **Save** updates the library copy and immediately refreshes any active snapshot or scene assignments using it, keeping your current automatic or fixed mode.
-- To use one strategy across every style and scene in this world, choose **More → Fix this group**. In automatic mode, clicking **Apply** on a single-group strategy assigns it to its own style and scene while staying in automatic mode. In fixed mode, **Apply** selects a new fixed group. The fixed choice persists after reload. **Switch to auto** resumes scene routing. Applying a whole file also exits fixed mode.
+- Clicking **Apply** on a single-group strategy in **My configs** manually applies and fixes that group across all styles and scenes in this world (persisting after reload). **Switch to auto** resumes scene routing. Applying a whole file also exits fixed mode.
 
 Each scene shows its strategy directly in the picker; the active scene has an **In use** marker. Desktop rows align labels and controls, while phone controls stack below their labels. Open the picker to read long names in full. The library distinguishes the current strategy from configs assigned to another scene. Deletion lists application records, fixed selections, scene assignments and loadout bindings. **Detach and delete** removes these references atomically and keeps native settings; detached scenes return to General inheritance. Assignment changes pause a battle only when its effective rules or selection change, including other tabs on the same origin or shared primary/alt storage. Other scenes, inactive General rules and identical replacement copies do not interrupt it. Applying fixed rules or a whole battle config pauses the battle first.
 
@@ -37,9 +37,9 @@ Scene assignments belong to the PLUS library. Native JPX exports omit assignment
 
 自动选择按当前世界和识别到的流派，先用当前场景的规则，没有再用同流派的通用规则。其他流派配置中的设置不会覆盖识别结果。每个世界、流派、场景只能分配一份；新增、保存或排序其他副本不会改变分配。
 
-要在双持战法和杖法之间换装，在**我的配置**中导入并保存两组通用规则。如果顶部显示**固定规则**，先点**恢复自动选择**。然后在双持和杖法各自那一行点**应用**。换人格或装备套装后，竞技场优先使用新流派的竞技场专用规则，缺少时使用该流派的通用规则。
+要在双持战法和杖法之间换装，先在**我的配置**中导入并保存两组通用规则，再到**场景策略**中分别为双持和杖法分配通用规则（如果顶部显示**固定规则**，先点**恢复自动选择**）。换人格或装备套装后，竞技场优先使用新流派的竞技场专用规则，缺少时使用该流派的通用规则。
 
-自动模式下，同一流派有多份通用配置时，在想设为默认规则的那一行点**应用**。要为某个场景单独选择策略，可以到**场景策略**中分配。
+自动模式下，同一流派有多份配置时，可以在**场景策略**中为通用或特定场景分配想使用的策略。
 
 例如，同一人格用 Set 1 杖法打竞技场和遭遇战，用 Set 2 二天战法打压榨界。可以在法杖下分别分配竞技场、遭遇战规则，再到二天战法下分配压榨界规则。也可以把 Set 2 绑定到单组配置。绑定会在使用 Set 2 时固定该组，换回未绑定的 Set 1 即恢复杖法的场景分配。
 
@@ -49,6 +49,6 @@ Scene assignments belong to the PLUS library. Native JPX exports omit assignment
 
 桌面横向对齐场景与策略，手机将选项放在场景名下方。当前场景标记**使用中**；长名称可展开查看。
 
-**保存**会同时更新副本以及正在使用或已分配到场景的策略，并保持当前的自动选择或固定模式，无需再去列表外手动更新并应用。若希望本世界的所有流派和场景都使用同一组规则，点**更多 → 固定这组规则**。自动模式下，点击单组策略的**应用**会将其分配给对应流派和场景并保持自动选择。固定模式下，点**应用**会换成所选规则，刷新后保留。点击**恢复自动选择**可以重新按场景选择。
+**保存**会同时更新副本以及正在使用或已分配到场景的策略，并保持当前的自动选择或固定模式，无需再去列表外手动更新并应用。在**我的配置**中点击单组策略的**应用**会手动立即使用并固定这组规则（刷新后保留）；固定模式下点**应用**会换成所选规则。点击**恢复自动选择**可以重新按场景选择。
 
 删除前会列出使用位置，可选择**清除关联并删除**。当前设置保留，清除场景分配后使用通用规则。只有当前使用的规则或选择方式发生变化，场景调整才会暂停战斗；修改其他场景、未使用的通用配置，或换成规则相同的副本不会打断战斗。固定规则或应用完整战斗配置会先暂停战斗。原版 JPX 格式不包含场景分配关系，导出**使用中**会导出实际执行的规则。

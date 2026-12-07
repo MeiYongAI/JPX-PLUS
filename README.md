@@ -10,7 +10,7 @@ An enhanced JPX userscript for HentaiVerse: manage multiple configs, edit battle
 
 **[Install JPX-PLUS](https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/JPX-PLUS.user.js)** · **[Interactive preview](https://meiyongai.github.io/JPX-PLUS/?lang=en&page=configs)** · [What's changed](CHANGELOG.md)
 
-**2026.12.06** Editing and saving an active or assigned strategy now applies changes immediately while preserving automatic or fixed selection. [Battle strategies](docs/scene-strategies.md) · [Upgrade guide](docs/upgrading.md).
+**2026.12.07** **Apply** in **My configs** manually applies the selected config, **Battle strategies** manages automatic scene routing, and **Save** immediately applies edits to active or assigned strategies without leaving your current mode. [Battle strategies](docs/scene-strategies.md) · [Upgrade guide](docs/upgrading.md).
 
 ## Install
 
@@ -38,7 +38,7 @@ Keep several setups for the same style, battle and world. **My configs** handles
 <tr><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=en&amp;page=configs&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-configs-dark-en.png"><img src="docs/images/desktop-configs-en.png" width="100%" alt="My configs"></picture></a></td><td valign="top"><a href="https://meiyongai.github.io/JPX-PLUS/?lang=en&amp;page=rules&amp;device=desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/desktop-rules-dark-en.png"><img src="docs/images/desktop-rules-en.png" width="100%" alt="Rule editor"></picture></a></td></tr>
 </table>
 
-- In automatic mode, **Apply** assigns a single-group strategy to its own style and scene while staying in automatic selection; use **More → Fix this group** to pin one group across styles. In fixed mode, **Apply** selects the group to use across styles. **Switch to auto** returns to equipment-based selection. **In use** marks the current rules. **Current style** marks configs that match your equipment.
+- **Apply** manually applies the selected config right away (for a single rule group, entering fixed rules across styles until you choose **Switch to auto**). **In use** marks the current rules; **Current style** marks configs that match your equipment.
 - **Save** in the editor updates your saved copy and immediately applies changes to any active or assigned usages, keeping your current mode.
 - In **Battle strategies**, choose a world and expand a persona to see the config linked to each equipment set. Click a set to change its config below the list, then save. Choose **Use style and scene rules** to remove the link. In automatic mode, sets of the same style share the rules for each scene.
 - You can also link a config to several sets from **More → Link loadout**. Switching to a linked set in the game applies its saved rules. Switching from a linked single-group config to an unbound set restores automatic selection. A manually fixed group also takes effect on unbound sets.

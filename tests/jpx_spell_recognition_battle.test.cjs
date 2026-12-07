@@ -179,9 +179,14 @@ for (const samePersona of [false, true]) test('issue 19: imported General rules 
         await (await chooser).setFiles({name:mode + '.json', mimeType:'application/json', buffer:Buffer.from(JSON.stringify(config))});
         await page.locator('.jpx-config-form').getByRole('button', {name:'Save',exact:true}).click();
     }
+    await page.getByRole('button', {name:'Battle strategies',exact:true}).click();
     for (const {mode} of [first, second]) {
-        await page.locator('.jpx-config-row').filter({hasText:mode}).getByRole('button', {name:'Apply',exact:true}).click();
-        assert.equal(await page.locator('.jpx-config-confirm').count(), 0);
+        const style = mode.slice(0, mode.lastIndexOf('_'));
+        await page.locator('[data-scene-style]').selectOption(style);
+        const slot = page.locator('[data-scene="General"]');
+        const option = await slot.locator('option').filter({hasText:mode}).evaluate(node => node.value);
+        await slot.locator('select').selectOption(option);
+        await slot.getByRole('button', {name:'Assign',exact:true}).click();
     }
     async function arena(build) {
         await f.navigate({search:'?s=Battle&ss=ar'});
@@ -362,11 +367,8 @@ for (const fixed of [false, true]) test('manual two-handed application after los
     await f.page.evaluate(() => __reload.open());
     await f.page.locator('#tab_configManager').click();
     const row = f.page.locator('[data-config-id="' + id + '"]');
-    if (fixed) {
-        await row.locator('.jpx-config-more').click();
-        await f.page.locator('.jpx-config-menu').getByRole('button',{name:'Fix this group',exact:true}).click();
-    } else {
-        await row.getByRole('button',{name:'Apply',exact:true}).click();
+    await row.getByRole('button',{name:'Apply',exact:true}).click();
+    if (!fixed) {
         await f.page.locator('.jpx-config-confirm').getByRole('button',{name:'Apply',exact:true}).click();
     }
     await f.page.evaluate(() => document.getElementById('settings-container').close());

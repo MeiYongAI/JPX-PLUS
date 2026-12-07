@@ -73,7 +73,7 @@ function instrument() {
             isActiveBattle = true; monstersObj = { activeMonsters: [] }; goNext();
             await panel.onclick();
         },
-        labels: () => Object.fromEntries(['apply', 'edit', 'save', 'updateApply', 'undo', 'redo', 'generalApplyFixed'].map(key => [key, t('cM.' + key)]))
+        labels: () => Object.fromEntries(['apply', 'edit', 'save', 'updateApply', 'undo', 'redo'].map(key => [key, t('cM.' + key)]))
     };
 }
 let browser;
@@ -92,12 +92,6 @@ const row = (page, id) => page.locator('.jpx-config-row[data-config-id="' + id +
 async function settings(page) { await page.evaluate(() => __strategy.open()); await page.locator('#tab_configManager').click(); }
 async function add(page, mode, data) { return page.evaluate(({ mode, data }) => __strategy.add(mode, data), { mode, data }); }
 async function apply(page, entry, label) { await row(page, entry.id).getByRole('button', { name: label, exact: true }).click(); }
-async function pin(page, entry, labels) {
-    await row(page, entry.id).locator('.jpx-config-more').click();
-    const menu = page.locator('.jpx-config-menu:popover-open');
-    await menu.waitFor();
-    await menu.getByRole('button', { name: labels.generalApplyFixed, exact: true }).click();
-}
 async function close(page) { await page.evaluate(() => document.getElementById('settings-container').close()); await page.locator('#settings-container').waitFor({ state: 'detached' }); }
 async function settle(page) { await page.waitForTimeout(280); }
 
@@ -115,13 +109,13 @@ test('assigned scene rules drive battle actions and manual keys without changing
     assert.deepEqual((await state(page)).targets,['mkey_0','mkey_0']);
 });
 
-test('pinning a strategy in a running battle pauses and resumes with the new target exactly once', async t => {
+test('applying a strategy in a running battle pauses and resumes with the new target exactly once', async t => {
     const { page, labels } = await fixture(t);
     await page.evaluate(() => __strategy.toggle()); await settle(page);
     assert.deepEqual((await state(page)).targets, ['mkey_1']);
     await settings(page);
     const entry = await add(page, 'OneHanded_Item', rules('New mode', true));
-    await pin(page, entry, labels);
+    await apply(page, entry, labels.apply);
     assert.equal((await state(page)).active, false);
     assert.equal((await state(page)).mode, 'OneHanded_Item');
     await page.evaluate(() => __strategy.append()); await settle(page);
@@ -136,7 +130,7 @@ test('battle draft editing stays detached until Save, which immediately updates 
     const { page, labels } = await fixture(t);
     await settings(page);
     const entry = await add(page, 'OneHanded_Item', rules('Before', true));
-    await pin(page, entry, labels);
+    await apply(page, entry, labels.apply);
     await page.evaluate(() => __strategy.toggle()); await settle(page);
     const before = await state(page);
     await row(page, entry.id).getByRole('button', { name: labels.edit, exact: true }).click();
@@ -166,7 +160,7 @@ test('strategy application clears AJAX hover recovery and preserves its pause', 
     assert.equal((await state(page)).pendingHover, true);
     await settings(page);
     const entry = await add(page, 'OneHanded_Item', rules('Paused after apply', true));
-    await pin(page, entry, labels);
+    await apply(page, entry, labels.apply);
     assert.equal((await state(page)).pendingHover, false);
     await close(page);
     const box = await page.locator('#ctrl-widget .jpx-widget-info').boundingBox();
@@ -205,7 +199,7 @@ test('another tab applies a strategy to the live battle and resume uses its exac
     t.after(() => assert.deepEqual(external.errors, []));
     await settings(external.page);
     const entry = await add(external.page, 'OneHanded_Item', rules('External update', true));
-    await pin(external.page, entry, labels);
+    await apply(external.page, entry, labels.apply);
     await page.waitForFunction(() => __strategy.state().mode === 'OneHanded_Item' && !__strategy.state().active);
     await page.evaluate(() => __strategy.append()); await settle(page);
     assert.deepEqual((await state(page)).targets, ['mkey_1']);
@@ -240,7 +234,7 @@ test('editing target priority in battle applies on Save without waiting for anot
     const { page, labels } = await fixture(t);
     await settings(page);
     const entry = await add(page, 'OneHanded_Item', rules('Priority edit'));
-    await pin(page, entry, labels);
+    await apply(page, entry, labels.apply);
     await page.evaluate(() => __strategy.toggle()); await settle(page);
     assert.deepEqual((await state(page)).targets, ['mkey_1']);
     await row(page, entry.id).getByRole('button', { name: labels.edit, exact: true }).click();
@@ -265,7 +259,7 @@ test('edited stop conditions use current battle state after Save, including undo
     data.supports[0].disabled = false;
     data.supports[0].conditions = [{ key: 'pHP', value: [0, 0.2] }];
     const entry = await add(page, 'OneHanded_Item', data);
-    await pin(page, entry, labels);
+    await apply(page, entry, labels.apply);
     await page.evaluate(() => __strategy.toggle()); await settle(page);
     assert.deepEqual((await state(page)).targets, ['mkey_1']);
     await row(page, entry.id).getByRole('button', { name: labels.edit, exact: true }).click();
