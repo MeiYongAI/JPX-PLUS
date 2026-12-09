@@ -10,6 +10,8 @@ const output = path.join(root,'docs/extensions'); fs.mkdirSync(output,{recursive
 const feed = 'https://meiyongai.github.io/JPX-PLUS/extensions/';
 function varint(n) { const bytes=[]; while(n>=128) { bytes.push((n%128)|128); n=Math.floor(n/128); } return Buffer.from([...bytes,n]); }
 function field(no,bytes) { return Buffer.concat([varint(no*8+2),varint(bytes.length),bytes]); }
+const downloads='https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/extensions/';
+const current=new Set();
 const apps=[];
 for(const slug of ['hv-utils','hv-zh-cn']) {
   const {version,update_url} = JSON.parse(fs.readFileSync(path.join(base,slug,'manifest.json')));
@@ -25,8 +27,12 @@ for(const slug of ['hv-utils','hv-zh-cn']) {
   if(!crypto.verify('RSA-SHA256',message,crypto.createPublicKey(key),sig)) throw Error('Invalid signature');
   const header=Buffer.concat([field(2,Buffer.concat([field(1,pub),field(2,sig)])),field(10000,signed)]);
   const prefix=Buffer.alloc(12);prefix.write('Cr24');prefix.writeUInt32LE(3,4);prefix.writeUInt32LE(header.length,8);
-  const name=`${slug}-${version}.crx`;fs.writeFileSync(path.join(output,name),Buffer.concat([prefix,header,zip]));
-  apps.push(`  <app appid="${appid}"><updatecheck codebase="${feed+name}" version="${version}"/></app>`);
+  const name=`${slug}-${version}.crx`;fs.writeFileSync(path.join(base,name),Buffer.concat([prefix,header,zip]));
+  current.add(name); current.add(`${slug}-${version}.zip`);
+  apps.push(`  <app appid="${appid}"><updatecheck codebase="${downloads+name}" version="${version}"/></app>`);
   console.log(slug,appid,version);
 }
 fs.writeFileSync(path.join(output,'updates.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<gupdate xmlns="http://www.google.com/update2/response" protocol="2.0">\n${apps.join('\n')}\n</gupdate>\n`);
+for (const name of fs.readdirSync(base)) {
+  if (/^(hv-utils|hv-zh-cn)-\d+(?:\.\d+){1,3}\.(crx|zip)$/.test(name) && !current.has(name)) fs.unlinkSync(path.join(base,name));
+}

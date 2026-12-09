@@ -14,9 +14,11 @@ function fields(bytes) {
 for(const [slug,id] of Object.entries({'hv-utils':'fakllkpacebljdkappedbefcooiimdop','hv-zh-cn':'peajhkaihfabnchjkhnppmhofachdjog'})) test(`published signature and update identity: ${slug}`,()=>{
   const {version,update_url}=JSON.parse(fs.readFileSync(path.join(root,'extensions',slug,'manifest.json')));
   const file=`${slug}-${version}.crx`;
+  assert.equal(update_url,'https://meiyongai.github.io/JPX-PLUS/extensions/updates.xml');
+  assert.deepEqual(fs.readdirSync(path.join(root,'extensions')).filter(n=>n.startsWith(slug+'-') && /\.(crx|zip)$/.test(n)).sort(),[file,`${slug}-${version}.zip`]);
   const feed=fs.readFileSync(path.join(root,'docs/extensions/updates.xml'),'utf8');
-  assert.ok(feed.includes(`<app appid="${id}"><updatecheck codebase="${new URL(file,update_url)}" version="${version}"`));
-  const crx=fs.readFileSync(path.join(root,'docs/extensions',file)); assert.equal(crx.toString('ascii',0,4),'Cr24');assert.equal(crx.readUInt32LE(4),3);
+  assert.ok(feed.includes(`<app appid="${id}"><updatecheck codebase="https://raw.githubusercontent.com/MeiYongAI/JPX-PLUS/main/extensions/${file}" version="${version}"`));
+  const crx=fs.readFileSync(path.join(root,'extensions',file)); assert.equal(crx.toString('ascii',0,4),'Cr24');assert.equal(crx.readUInt32LE(4),3);
   const end=12+crx.readUInt32LE(8), header=fields(crx.subarray(12,end)), proof=fields(header[2]), signed=header[10000], zip=crx.subarray(end);
   const hash=crypto.createHash('sha256').update(proof[1]).digest().subarray(0,16);
   assert.deepEqual(fields(signed)[1], hash);assert.equal(hash.toString('hex').replace(/./g,c=>String.fromCharCode(97+parseInt(c,16))), id);
