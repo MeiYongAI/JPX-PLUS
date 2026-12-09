@@ -6,6 +6,43 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 const extension = path.resolve(__dirname, '../extensions/hv-zh-cn');
 const userscript = fs.readFileSync(path.resolve(__dirname, '../HentaiVerse-Chinese.user.js'), 'utf8');
+const {installDisplayProbe, shownText, markState} = require('./fixtures/hv-equipment-display.cjs');
+
+for (const mode of ['userscript', 'extension']) test(`${mode} armory: HVUT can replace a translated name when adding its first status icon`, async t => {
+    const context = await chromium.launchPersistentContext('', {channel:'chromium', headless:true,
+        args: mode === 'extension' ? [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`] : []});
+    t.after(() => context.close());
+    const page = await context.newPage();
+    await page.addInitScript(installDisplayProbe);
+    const name = 'Legendary Amber Phase Shoes of Heimdall';
+    const icons = ['🛡️', '🔒', '📦'];
+    // Native armory markup: checkbox, its decorative span, then one text node.
+    const row = '<tr onmouseover="hover_equip(11)"><td><label class="lc">' +
+        '<input name="eqids[]" type="checkbox" checked><span></span> ' + name + '</label></td></tr>';
+    await page.route('**/*', r => r.request().isNavigationRequest()
+        ? r.fulfill({contentType:'text/html', body:'<!doctype html><meta charset=utf-8><div id="equiplist"><table>' + row.repeat(icons.length) + '</table></div>'})
+        : r.abort());
+    await page.goto('https://hentaiverse.org/?s=Bazaar&ss=am&screen=organize&filter=armor_cloth');
+    if (mode === 'userscript') await page.addScriptTag({content:userscript});
+    for (const [i, icon] of icons.entries()) {
+        const label = page.locator('label.lc').nth(i);
+        const before = (await shownText(label)).trim();
+        assert.match(before, /传奇.*琥珀.*相位.*鞋子.*海姆达/);
+        // Mirror $armory.organize.status: only its first call replaces the name.
+        await label.evaluate((el, {icon, name}) => {
+            el.lastChild.remove();
+            const status = el.appendChild(document.createElement('a'));
+            el.append(document.createTextNode(name));
+            status.textContent = ' ' + icon + ' ';
+        }, {icon, name});
+        assert.equal((await shownText(label)).trim(), icon + ' ' + before);
+        assert.equal((await label.textContent()).trim(), icon + ' ' + name);
+        assert.ok((await markState(label)).length > 0);
+        await label.locator('a').evaluate(a => { a.textContent = ' '; });
+        assert.equal((await shownText(label)).trim(), before);
+        assert.ok(await label.locator('input').isChecked());
+    }
+});
 
 // Actually load the unpacked MV3 package in a fresh Chromium profile; no addScriptTag
 // injection of the extension and no game/account/network access.

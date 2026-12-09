@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name       Hentaiverse 汉化
 // @namespace    http://tampermonkey.net/
-// @version     2026.12.09.3
+// @version     2026.12.09.4
 // @description   HentaiVerse 简体中文汉化与装备词缀染色，由 MeiYongAI 基于 mbbdzz 原版维护增强。
 // @author    mbbdzz (original author), MeiYongAI (maintenance and enhancements)
 // @icon      https://hentaiverse.org/y/favicon.png
@@ -7577,6 +7577,9 @@
         && matchedRules.some(rule => rule.id === 'equipment-name');
     // Percentage Ranges reads the original quality/type from the first child at document-end.
     const GAME_PANEL_HEADING = '.showequip > :first-child, #popup_box > :first-child';
+    // HVUT 首次设置装备状态时用 label.lastChild.remove() 替换整个名字。
+    // 用同一个显示宿主承载所有染色词条，不在 checkbox 后插入多个兄弟节点。
+    const GAME_NAME_ROOT = GAME_PANEL_HEADING + ', #equiplist tr[onmouseover*="hover_equip"] label.lc';
     const IS_GAME_EQUIPMENT = /^(?:alt\.)?hentaiverse\.org$/.test(mlUrl.hostname)
         && matchedRules.some(rule => rule.id === 'equipment-name');
     const EQUIPMENT_DISPLAY_TAG = 'hv-equipment-text';
@@ -7612,8 +7615,9 @@
     function getForumEquipmentRoot(node) {
         if (IS_GAME_EQUIPMENT) {
             const el = node.nodeType === 1 ? node : node.parentElement;
-            const heading = el?.closest(GAME_PANEL_HEADING);
+            const heading = el?.closest(GAME_NAME_ROOT);
             if (!heading) return null;
+            if (heading.tagName === 'LABEL') return heading;
             const link = el.closest('a[href]');
             return link && heading.contains(link) ? link : heading;
         }
@@ -7704,7 +7708,7 @@
             });
             for (const run of collectEquipmentTextRuns(root, styles)) {
                 // 悬浮窗同时包含属性和按钮；只接管装备名称，其他说明仍用原规则。
-                const isName = root.tagName === 'A' || looksLikeAuctionEquipment(run.map(node => node.data).join(''));
+                const isName = root.tagName === 'A' || root.tagName === 'LABEL' || looksLikeAuctionEquipment(run.map(node => node.data).join(''));
                 for (const node of run) {
                     if (isName) equipmentSourceNodes.add(node); else equipmentSourceNodes.delete(node);
                 }
@@ -7775,7 +7779,7 @@
         const roots = new Set();
         const enclosing = getForumEquipmentRoot(root);
         if (enclosing) roots.add(enclosing);
-        root.querySelectorAll?.(IS_GAME_EQUIPMENT ? GAME_PANEL_HEADING + ', .showequip > :first-child a[href], #popup_box > :first-child a[href]' : 'a[href], .showequip, #showequip').forEach(element => {
+        root.querySelectorAll?.(IS_GAME_EQUIPMENT ? GAME_NAME_ROOT + ', .showequip > :first-child a[href], #popup_box > :first-child a[href]' : 'a[href], .showequip, #showequip').forEach(element => {
             const target = getForumEquipmentRoot(element);
             if (target) roots.add(target);
         });
