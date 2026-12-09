@@ -1,6 +1,6 @@
 # HentaiVerse 简体中文扩展
 
-独立的 Manifest V3 扩展（1.2.5），面向桌面 Chrome / Edge。无需 Tampermonkey、JPX-PLUS 或在线翻译服务。网址范围、词库和显示规则与同仓汉化用户脚本一致：
+独立的 Manifest V3 扩展（1.2.6），面向桌面 Chrome / Edge。无需 Tampermonkey、JPX-PLUS 或在线翻译服务。网址范围、词库和显示规则与同仓汉化用户脚本一致：
 
 - **游戏**：HentaiVerse 主站、alt 站和异世界沿用游戏汉化。
 - **论坛**：在 `forums.e-hentai.org/index.php?showtopic=…` 和 `?act=…` 页面处理已适配的装备内容。拍卖帖中的装备链接显示中文与词缀颜色，拍卖助手仍可读取英文原名。论坛首页、其他板块列表和玩家发言不做全文翻译。

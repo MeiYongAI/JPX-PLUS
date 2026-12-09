@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name       Hentaiverse 汉化
 // @namespace    http://tampermonkey.net/
-// @version     2026.12.09.2
+// @version     2026.12.09.3
 // @description   HentaiVerse 简体中文汉化与装备词缀染色，由 MeiYongAI 基于 mbbdzz 原版维护增强。
 // @author    mbbdzz (original author), MeiYongAI (maintenance and enhancements)
 // @icon      https://hentaiverse.org/y/favicon.png
@@ -3779,7 +3779,7 @@
             id: 'equipment-name',
             priority: 3,
             excludeSelector:"#pane_monster",
-            selector: ".eqb, .lc, .showequip, .postcolor, .eqp, #showequip, #pane_log, .hvut-bt-active, #lottery_eqname, .hvut-lt-div, .hvut-bt-equip, .hvut-ss-table, #btcp, #dropbox, .logtable, #bidInterface, .hvut-mm-attach, .hvut-mm-attach-e, #equipblurb, #confirm_body, #messagebox_inner",
+            selector: ".eqb, .lc, .showequip, .postcolor, .eqp, #showequip, #pane_log, .hvut-bt-active, #lottery_eqname, .hvut-lt-div, .hvut-bt-equip, .hvut-ss-table, #btcp, #dropbox, .logtable, #bidInterface, .hvut-mm-attach, .hvut-mm-attach-e, #confirm_body, #messagebox_inner",
             conditions: [
                 {
                     mode: "regex",
@@ -7913,6 +7913,25 @@
         return out;
     }
 
+    function maskDroppedSource(text, element) {
+        if (!text.includes('Dropped by ') || !element?.closest?.('.showequip, #showequip, #popup_box, #equipblurb')) {
+            return null;
+        }
+        const match = /\bDropped by (.+?) for\b/.exec(text);
+        if (!match || match[1] === 'Equipment Shop') return null;
+        let marker, markerCode = 0xe000;
+        do { marker = String.fromCharCode(markerCode++); } while (text.includes(marker));
+        return {
+            text: text.slice(0, match.index + 11) + marker + text.slice(match.index + 11 + match[1].length),
+            marker,
+            source: match[1]
+        };
+    }
+
+    function restoreMaskedText(text, masked) {
+        return masked ? text.split(masked.marker).join(masked.source) : text;
+    }
+
     // ================= 4. 翻译核心引擎  =================
     /**
      * 纯文本替换器 (用于 UI 元素)
@@ -7928,7 +7947,8 @@
         }
         const complete = translateCompletePhrase(text, element, scopedGroups);
         if (complete !== null) return complete;
-        let result = text;
+        const masked = maskDroppedSource(text, element);
+        let result = masked ? masked.text : text;
         for (const group of scopedGroups || executionQueue) {
             if (!scopedGroups) {
                 if (group.selector && element && !element.closest(group.selector)) continue;
@@ -7940,14 +7960,14 @@
                 if (!p.style) result = result.replace(p.pattern, p.replace);
             }
             // 2. 字典替换
-            if (group.id === 'equipment-name') {
+            if (group.id === 'equipment-name' && !masked) {
                 result = renderEquipmentText(result).text;
             }
             if (group.staticRegex || group.ciStaticRegex) {
                 result = replacePlainDict(result, group);
             }
         }
-        return result;
+        return restoreMaskedText(result, masked);
     }
 
     /**
@@ -7985,9 +8005,9 @@
         // 已标记为完全处理的节点跳过
         if (TRANSLATED_NODES.has(node)) return;
 
-        let text = node.nodeValue;
-        if (!text.trim()) return;
-        if (translationCache.get(node) === text) return;
+        const originalText = node.nodeValue;
+        if (!originalText.trim()) return;
+        if (translationCache.get(node) === originalText) return;
 
         // --- 日志区快速路径：仅检查是否在日志区且禁用了日志翻译 ---
         if (IS_LOG_TRANS_DISABLED) {
@@ -8002,7 +8022,7 @@
             }
         }
 
-        const complete = translateCompletePhrase(text, scope, scopedGroups);
+        const complete = translateCompletePhrase(originalText, scope, scopedGroups);
         if (complete !== null) {
             node.nodeValue = complete;
             translationCache.set(node, complete);
@@ -8010,6 +8030,8 @@
             return;
         }
 
+        const masked = maskDroppedSource(originalText, scope);
+        let text = masked ? masked.text : originalText;
         let hasAnyMatch = false;
         // 遍历每一个规则组 (按优先级)
         for (const group of scopedGroups || executionQueue) {
@@ -8019,12 +8041,15 @@
                 if (group.excludeSelector && scope.closest(group.excludeSelector)) continue;
             }
             if (group.id === 'equipment-name') {
-                if (translateEquipmentTextNode(node)) {
+                if (!masked && translateEquipmentTextNode(node)) {
                     text = node.nodeValue;
                     hasAnyMatch = true;
                 }
                 const labels = text.replace(group.staticRegex, match => getPlainText(match, group.dict));
-                if (labels !== text) { node.nodeValue = labels; text = labels; }
+                if (labels !== text) {
+                    text = labels;
+                    if (!masked) node.nodeValue = labels;
+                }
                 continue;
             }
 
@@ -8040,43 +8065,45 @@
                     }
                 }
             }
-            if (hasTextChanged) {
+            if (hasTextChanged && !masked) {
                 node.nodeValue = text;
                 translationCache.set(node, text);
             }
 
             // ================= STEP 2: 样式正则 (Style Regex) =================
-            for (const p of group.patterns) {
-                if (p.style) {
-                    const regex = new RegExp(p.pattern);
-                    const match = regex.exec(text);
-                    if (match) {
-                        const replaceText = (typeof p.replace === 'function') ? p.replace(...match) : match[0].replace(regex, p.replace);
-                        if (applyStyleToNode(node, match.index, match[0].length, replaceText, p.style)) {
-                            // shadow DOM 不触发外层观察器，前缀需在本次渲染中处理完。
-                            if (displayContext) translateTextNode(node, displayContext, scopedGroups);
-                            return;
+            if (!masked) {
+                for (const p of group.patterns) {
+                    if (p.style) {
+                        const regex = new RegExp(p.pattern);
+                        const match = regex.exec(text);
+                        if (match) {
+                            const replaceText = (typeof p.replace === 'function') ? p.replace(...match) : match[0].replace(regex, p.replace);
+                            if (applyStyleToNode(node, match.index, match[0].length, replaceText, p.style)) {
+                                // shadow DOM 不触发外层观察器，前缀需在本次渲染中处理完。
+                                if (displayContext) translateTextNode(node, displayContext, scopedGroups);
+                                return;
+                            }
                         }
                     }
                 }
-            }
 
-            // ================= STEP 3: 样式字典 (Style Dict) =================
-            for (const key of group.styleKeys) {
-                const target = group.dict[key];
-                if (typeof target === 'object' && target.style) {
-                    const idx = text.indexOf(key);
-                    if (idx !== -1) {
-                        if (!group.ignoreWordBoundary && /^\w+$/.test(key)) {
-                            const charBefore = idx > 0 ? text[idx - 1] : " ";
-                            const charAfter = idx + key.length < text.length ? text[idx + key.length] : " ";
-                            if (/[\w-]/.test(charBefore) || /[\w-]/.test(charAfter)) {
-                                continue;
+                // ================= STEP 3: 样式字典 (Style Dict) =================
+                for (const key of group.styleKeys) {
+                    const target = group.dict[key];
+                    if (typeof target === 'object' && target.style) {
+                        const idx = text.indexOf(key);
+                        if (idx !== -1) {
+                            if (!group.ignoreWordBoundary && /^\w+$/.test(key)) {
+                                const charBefore = idx > 0 ? text[idx - 1] : " ";
+                                const charAfter = idx + key.length < text.length ? text[idx + key.length] : " ";
+                                if (/[\w-]/.test(charBefore) || /[\w-]/.test(charAfter)) {
+                                    continue;
+                                }
                             }
-                        }
-                        if (applyStyleToNode(node, idx, key.length, target.replace, target.style)) {
-                            if (displayContext) translateTextNode(node, displayContext, scopedGroups);
-                            return;
+                            if (applyStyleToNode(node, idx, key.length, target.replace, target.style)) {
+                                if (displayContext) translateTextNode(node, displayContext, scopedGroups);
+                                return;
+                            }
                         }
                     }
                 }
@@ -8087,10 +8114,18 @@
                 const newText = replacePlainDict(text, group);
                 if (newText !== text) {
                     text = newText;
-                    node.nodeValue = text;
-                    translationCache.set(node, text);
+                    if (!masked) {
+                        node.nodeValue = text;
+                        translationCache.set(node, text);
+                    }
                     hasAnyMatch = true;
                 }
+            }
+        }
+        if (masked) {
+            const finalText = restoreMaskedText(text, masked);
+            if (finalText !== originalText) {
+                node.nodeValue = finalText;
             }
         }
         // Cache the final value (including untranslated text) to distinguish our own writes.
