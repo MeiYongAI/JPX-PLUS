@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name       Hentaiverse 汉化
 // @namespace    http://tampermonkey.net/
-// @version     2026.12.05.1
+// @version     2026.12.09.1
 // @description   HentaiVerse 简体中文汉化与装备词缀染色，由 MeiYongAI 基于 mbbdzz 原版维护增强。
 // @author    mbbdzz (original author), MeiYongAI (maintenance and enhancements)
 // @icon      https://hentaiverse.org/y/favicon.png
@@ -21,18 +21,12 @@
 // ==/UserScript==
 // The userscript normally starts with a body; MV3 starts before the parser creates it.
 (function boot(start) {
-    function bodyReady() {
-        // HVUT rebuilds the armory from the original labels. Translate the finished DOM
-        // once instead of rewriting a native table which HVUT immediately discards.
-        if (document.documentElement.hasAttribute('data-hvut-armory-pending')) {
-            document.addEventListener('hvut:armory-ready', start, { once: true });
-        } else start();
-    }
-    if (document.body) return bodyReady();
+    // Translate the streamed body and later HVUT nodes in the same observer.
+    if (document.body) return start();
     const observer = new MutationObserver(() => {
         if (!document.body) return;
         observer.disconnect();
-        bodyReady();
+        start();
     });
     observer.observe(document, { childList: true, subtree: true });
 })(function () {
@@ -611,7 +605,8 @@
                     mode: "regex",
                     match: /^https?:\/\/(?:alt\.)?hentaiverse\.org\/(?:isekai\/)?(?:equip|\?s=(?:Bazaar&ss|Character&ss|Battle&ss=iw))/
                 },
-                { mode: "prefix", match: "https://forums.e-hentai.org/index.php?showtopic" },
+                { mode: "prefix", match: "https://forums.e-hentai.org/index.php?showtopic", selector: ".showequip, #showequip" },
+                { mode: "prefix", match: "https://forums.e-hentai.org/index.php?act", selector: ".showequip, #showequip" },
             ],
             translations: {
                 //装备状态
@@ -3790,8 +3785,8 @@
                     match: /^https?:\/\/(?:alt\.)?hentaiverse\.org\/(?:isekai\/)?/
                 },
                 { mode: "prefix", match: "https://reasoningtheory.net" },
-                { mode: "prefix", match: "https://forums.e-hentai.org/index.php?showtopic" },
-                { mode: "prefix", match: "https://forums.e-hentai.org/index.php?act" },
+                { mode: "prefix", match: "https://forums.e-hentai.org/index.php?showtopic", selector: ".showequip, #showequip" },
+                { mode: "prefix", match: "https://forums.e-hentai.org/index.php?act", selector: ".showequip, #showequip" },
                 { mode: "regex", match: /^https?:\/\/hentaiverse\.org\// },
                 {
                     mode: "regex",
