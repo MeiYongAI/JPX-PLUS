@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name       Hentaiverse 汉化
 // @namespace    http://tampermonkey.net/
-// @version     2026.12.09.4
+// @version     2026.12.19.1
 // @description   HentaiVerse 简体中文汉化与装备词缀染色，由 MeiYongAI 基于 mbbdzz 原版维护增强。
 // @author    mbbdzz (original author), MeiYongAI (maintenance and enhancements)
 // @icon      https://hentaiverse.org/y/favicon.png
@@ -7238,6 +7238,24 @@
     (function addCustomStyles() {
         const style = document.createElement('style');
         style.innerHTML = `
+        /* The lottery pane sits above the pager. Keep wrapped winners inside the available space. */
+        #leftpane:has(> #lottery_eqstat) {
+            height: 100% !important;
+            display: grid;
+            grid-template-rows: auto auto auto minmax(0, 1fr);
+        }
+        #lottery_eqstat + div {
+            overflow-y: auto;
+            line-height: 1.2;
+        }
+        #lottery_eqstat + div > div {
+            max-width: 100%;
+            overflow-wrap: anywhere;
+        }
+        #lottery_eqstat + div > div:nth-child(2n+3) {
+            margin-top: 9px !important;
+        }
+
         #eqbaserolls table td {
             padding: 0px 2px !important;
             line-height: 1.15 !important;
