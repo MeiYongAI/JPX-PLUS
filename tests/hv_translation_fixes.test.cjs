@@ -83,6 +83,10 @@ test('origin dates, Clear Bonus, world_text, option plain text, and Isekai debuf
             'You gain one Skill point.',
             'You miss the attack against Spicy Chicken.',
             'You have been defeated.',
+            'You are Victorious!',
+            'You gain 0.001 points of staff proficiency.',
+            'You received a [Lesser Fatality Charm]',
+            'Ceiling Horse dropped [6x Crystal of Corruption]',
             'Spark of Life fails due to insufficient Spirit!'
         ];
         const battlePage = await browser.newPage();
