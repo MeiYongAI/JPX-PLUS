@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name       Hentaiverse 汉化
 // @namespace    http://tampermonkey.net/
-// @version     2026.12.24.8
+// @version     2026.12.24.9
 // @description   HentaiVerse 简体中文汉化与装备词缀染色，由 MeiYongAI 基于 mbbdzz 原版维护增强。
 // @author    mbbdzz (original author), MeiYongAI (maintenance and enhancements)
 // @icon      https://hentaiverse.org/y/favicon.png
@@ -3853,7 +3853,7 @@
             id: 'equipment-name',
             priority: 3,
             excludeSelector:"#pane_monster",
-            selector: ".eqb, .lc, .showequip, .postcolor, .eqp, #showequip, #pane_log, .hvut-bt-active, #lottery_eqname, .hvut-lt-div, .hvut-bt-equip, .hvut-ss-table, #btcp, #dropbox, .logtable, #bidInterface, .hvut-mm-attach, .hvut-mm-attach-e, #confirm_body, #messagebox_inner, #itemlist a, #equipselect_right > p, #equipselect_right > div > p",
+            selector: ".eqb, .lc, .showequip, .postcolor, .eqp, #showequip, #pane_log, .hvut-bt-active, #lottery_eqname, .hvut-lt-div, .hvut-bt-equip, .hvut-ss-table, #btcp, #dropbox, .logtable, #bidInterface, .hvut-mm-attach, .hvut-mm-attach-e, #confirm_body, #messagebox_inner, #itemlist a, #equipselect_right > p, #equipselect_right > div > p, #revenue-records-table td[colspan=\"5\"]",
             conditions: [
                 {
                     mode: "regex",
@@ -7791,6 +7791,22 @@
     const GAME_NAME_ROOT = GAME_PANEL_HEADING + ', #equiplist tr[onmouseover*="hover_equip"] label.lc';
     const IS_GAME_EQUIPMENT = /^(?:alt\.)?hentaiverse\.org$/.test(mlUrl.hostname)
         && matchedRules.some(rule => rule.id === 'equipment-name');
+    if (IS_GAME_EQUIPMENT) {
+        window.addEventListener('jpx:record-detail', event => {
+            const root = event?.detail?.container || event?.detail?.doc;
+            const doc = root?.ownerDocument || root;
+            if (!root || !doc || typeof root.querySelectorAll !== 'function') return;
+            for (const cell of root.querySelectorAll('#revenue-records-table td[colspan="5"]')) {
+                const walker = doc.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+                const nodes = [];
+                let node;
+                while ((node = walker.nextNode())) {
+                    if (node.data && !node.parentElement?.closest?.('mark.trans-styled, script, style')) nodes.push(node);
+                }
+                for (const textNode of nodes) translateEquipmentTextNode(textNode);
+            }
+        });
+    }
     const EQUIPMENT_DISPLAY_TAG = 'hv-equipment-text';
     const EQUIPMENT_EMPTY_ATTRIBUTE = 'data-hv-equipment-empty';
     const EQUIPMENT_DISPLAY_SKIP = 'script, style, textarea, input, select, button, mark.trans-styled, .NAE_lot, .signature, [role="button"], [hidden], [aria-hidden="true"], [contenteditable]:not([contenteditable="false"])';
@@ -7973,7 +7989,7 @@
             host.style.setProperty('--hv-equipment-line-height', lineHeight);
             view.replaceChildren(...fragments.map(fragment => {
                 if (!fragment.style) return document.createTextNode(fragment.text);
-                const mark = document.createElement('mark');
+                const mark = (node.ownerDocument || document).createElement('mark');
                 mark.className = 'trans-styled';
                 mark.style.cssText = 'background:transparent;color:inherit;padding:0;margin:0;' + fragment.style;
                 mark.innerHTML = fragment.html; // 只解析本地词典，原文始终用 Text 写入。
@@ -8089,7 +8105,7 @@
                 node.replaceData(matchIndex, matchLength, plain);
                 return true;
             }
-            const mark = document.createElement('mark');
+            const mark = (node.ownerDocument || document).createElement('mark');
             mark.className = 'trans-styled';
             // 重置 mark 默认样式，应用自定义样式
             mark.style.cssText = "background: transparent; color: inherit; padding: 0; margin: 0;" + style;

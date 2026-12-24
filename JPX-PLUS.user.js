@@ -6702,6 +6702,7 @@ function newWindowRecordPlayer(doClone, battleRecords, timeRecordEl, combatRecor
         if (el) column.appendChild(createRecordTableScroll(el, doc, doClone));
     }
     summary.append(createRecordImageActions(doc, () => container));
+    window.dispatchEvent(new CustomEvent('jpx:record-detail', { detail: { doc, container } }));
 }
 
 //Indexed DB
