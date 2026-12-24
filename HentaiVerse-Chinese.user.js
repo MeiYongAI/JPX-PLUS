@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name       Hentaiverse 汉化
 // @namespace    http://tampermonkey.net/
-// @version     2026.12.24.4
+// @version     2026.12.24.5
 // @description   HentaiVerse 简体中文汉化与装备词缀染色，由 MeiYongAI 基于 mbbdzz 原版维护增强。
 // @author    mbbdzz (original author), MeiYongAI (maintenance and enhancements)
 // @icon      https://hentaiverse.org/y/favicon.png
@@ -5573,8 +5573,39 @@
             }
         },
         {
+            // HVUT 怪物实验室 Power Level 里程碑表（避免 generic Power -> 伤害 误译）
+            priority: 10,
+            selector: '.hvut-ml-plc-table',
+            conditions: [
+                { mode: 'regex', match: /^https?:\/\/(?:alt\.)?hentaiverse\.org\/(?:isekai\/)?\?s=Bazaar&ss=ml(?:[&#]|$)/ }
+            ],
+            translations: {
+                'Power': '战力',
+                'Level': '等级',
+                'Effects': '效果',
+                'Unlocks naming and becomes active in battles once named': '解锁命名，命名后即可在战斗中激活',
+                'Unlocks second Skill Attack': '解锁第二个技能攻击',
+                'Can no longer be deleted': '无法再被删除',
+                'Morale drain reduced by 2x': '士气衰减降低为 1/2',
+                'Requires Monster Edibles instead of Monster Chow as Food': '食物需求由怪物饲料变为怪物食品',
+                'Unlocks Spirit Attack': '解锁灵力攻击',
+                'Gifts may now include High-Grade materials': '礼物可能包含高级材料',
+                'Morale drain reduced by 3x': '士气衰减降低为 1/3',
+                'Low-Grade materials can no longer be gifts': '礼物中不再出现低级材料',
+                'Requires Monster Cuisine instead of Monster Edibles as Food': '食物需求由怪物食品变为怪物料理',
+                'Will never be deactivated': '不再因士气/饥饿失效',
+                'All Chaos Upgrades are available': '解锁全部混沌升级',
+                'Morale drain reduced by 4x': '士气衰减降低为 1/4',
+                'Mid-Grade materials can no longer be gifts (100% are High-Grade)': '不再出现中级材料（100% 高级）',
+                'Morale drain reduced by 5x': '士气衰减降低为 1/5',
+                'Power Level cap reached': '战力等级已达上限',
+                'Morale drain reduced by 6x': '士气衰减降低为 1/6',
+            }
+        },
+        {
             // 怪物实验室 (来自旧版移植)
             priority: 2,
+            excludeSelector: '.hvut-ml-plc-table',
             conditions: [
                 { mode: "regex", match: /^https?:\/\/(?:alt\.)?hentaiverse\.org\/\?s=Bazaar&ss=ml/ }
             ],

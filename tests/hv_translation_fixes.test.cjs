@@ -104,6 +104,32 @@ test('origin dates, Clear Bonus, world_text, option plain text, and Isekai debuf
         }, battleLines.length);
         assert.deepEqual(missed, []);
         await battlePage.close();
+
+        // 4. HVUT Monster Lab Power Level Effects table (.hvut-ml-plc-table)
+        const mlPage = await browser.newPage();
+        const mlHtml = `<!doctype html><html><body>
+            <table class="hvut-ml-plc-table"><tbody>
+                <tr><td id="mlh">Power<br> Level</td><td id="mle">Effects</td></tr>
+                <tr><td>25</td><td id="ml25">Unlocks naming and becomes active in battles once named</td></tr>
+                <tr><td>250</td><td id="ml250">Can no longer be deleted<br>Morale drain reduced by 2x</td></tr>
+                <tr><td>251</td><td id="ml251">Requires Monster Edibles instead of Monster Chow as Food</td></tr>
+                <tr><td>1499</td><td id="ml1499">Mid-Grade materials can no longer be gifts (100% are High-Grade)</td></tr>
+                <tr><td>2250</td><td id="ml2250">Power Level cap reached<br>Morale drain reduced by 6x</td></tr>
+            </tbody></table>
+        </body></html>`;
+        await mlPage.route('**/*', r => r.request().isNavigationRequest()
+            ? r.fulfill({ contentType: 'text/html; charset=utf-8', body: mlHtml })
+            : r.abort());
+        await mlPage.goto('https://hentaiverse.org/?s=Bazaar&ss=ml');
+        await mlPage.addScriptTag({ content: source });
+        await mlPage.waitForFunction(() => document.querySelector('#mlh').textContent.includes('战力'));
+        assert.equal(await mlPage.locator('#mlh').textContent().then(t => t.replace(/\s+/g, ' ').trim()), '战力 等级');
+        assert.equal(await mlPage.locator('#mle').textContent(), '效果');
+        assert.equal(await mlPage.locator('#ml25').textContent(), '解锁命名，命名后即可在战斗中激活');
+        assert.equal(await mlPage.locator('#ml251').textContent(), '食物需求由怪物饲料变为怪物食品');
+        assert.equal(await mlPage.locator('#ml1499').textContent(), '不再出现中级材料（100% 高级）');
+        assert.match(await mlPage.locator('#ml2250').textContent(), /战力等级已达上限.*士气衰减降低为 1\/6/);
+        await mlPage.close();
     } finally {
         await browser.close();
     }
