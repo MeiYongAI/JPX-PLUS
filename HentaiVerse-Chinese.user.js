@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name       Hentaiverse 汉化
 // @namespace    http://tampermonkey.net/
-// @version     2026.12.24.15
+// @version     2026.12.24.16
 // @description   HentaiVerse 简体中文汉化与装备词缀染色，由 MeiYongAI 基于 mbbdzz 原版维护增强。
 // @author    mbbdzz (original author), MeiYongAI (maintenance and enhancements)
 // @icon      https://hentaiverse.org/y/favicon.png
@@ -358,6 +358,21 @@
                 { pattern: /^Checking\.\.\.$/, replace: '检查中...' },
                 { pattern: /^Loading\.\.\.$/, replace: '加载中...' },
             ]
+        },
+        {
+            // HVUT 顶部体力下拉说明（高优先级，避免被 Bonus -> 加成 拆碎）
+            priority: 10,
+            selector: '.hvut-top-sub',
+            conditions: [
+                { mode: 'regex', match: /^https?:\/\/(?:alt\.)?hentaiverse\.org\/(?:isekai\/)?/ }
+            ],
+            translations: {
+                'Great. You receive a 100% EXP Bonus but stamina drains 50% faster.': '体力充沛：获得额外 100% 经验加成，但体力消耗速度增加 50%。',
+                'Normal. You are not receiving any bonuses or penalties.': '正常：无额外奖励或惩罚。',
+                'Exhausted. You do not receive EXP or drops from monsters, and you cannot gain proficiencies.': '筋疲力尽：无法获得经验、掉落或熟练度。',
+                'You have increased stamina drain due to low riddle accuracy': '由于小马图回答正确率过低，体力消耗速率已提高',
+                'Stamina:': '体力：',
+            }
         },
         {
             // HVUT 战斗侧栏修理与状态提示
@@ -3614,6 +3629,7 @@
             ],
             translations: {
                 //各类按钮
+                'USE RESTORATIVE': '使用恢复剂',
                 'Modify Equipment': '改装装备',
                 'Repair Equipment': '修理装备',
                 'Organize Equipment': '管理装备',
