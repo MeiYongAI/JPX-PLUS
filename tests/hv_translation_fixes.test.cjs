@@ -105,9 +105,11 @@ test('origin dates, Clear Bonus, world_text, option plain text, and Isekai debuf
         assert.deepEqual(missed, []);
         await battlePage.close();
 
-        // 4. HVUT Monster Lab Power Level Effects table (.hvut-ml-plc-table)
+        // 4. HVUT Monster Lab Power Level Effects table (.hvut-ml-plc-table) and calculator labels
         const mlPage = await browser.newPage();
         const mlHtml = `<!doctype html><html><body>
+            <div id="mlpa">Primary Attributes</div>
+            <div id="mler">Elemental Mitigations</div>
             <table class="hvut-ml-plc-table"><tbody>
                 <tr><td id="mlh">Power<br> Level</td><td id="mle">Effects</td></tr>
                 <tr><td>25</td><td id="ml25">Unlocks naming and becomes active in battles once named</td></tr>
@@ -123,6 +125,8 @@ test('origin dates, Clear Bonus, world_text, option plain text, and Isekai debuf
         await mlPage.goto('https://hentaiverse.org/?s=Bazaar&ss=ml');
         await mlPage.addScriptTag({ content: source });
         await mlPage.waitForFunction(() => document.querySelector('#mlh').textContent.includes('战力'));
+        assert.equal(await mlPage.locator('#mlpa').textContent(), '主属性');
+        assert.equal(await mlPage.locator('#mler').textContent(), '元素减伤');
         assert.equal(await mlPage.locator('#mlh').textContent().then(t => t.replace(/\s+/g, ' ').trim()), '战力 等级');
         assert.equal(await mlPage.locator('#mle').textContent(), '效果');
         assert.equal(await mlPage.locator('#ml25').textContent(), '解锁命名，命名后即可在战斗中激活');

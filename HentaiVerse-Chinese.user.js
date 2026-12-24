@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name       Hentaiverse 汉化
 // @namespace    http://tampermonkey.net/
-// @version     2026.12.24.5
+// @version     2026.12.24.6
 // @description   HentaiVerse 简体中文汉化与装备词缀染色，由 MeiYongAI 基于 mbbdzz 原版维护增强。
 // @author    mbbdzz (original author), MeiYongAI (maintenance and enhancements)
 // @icon      https://hentaiverse.org/y/favicon.png
@@ -5646,6 +5646,11 @@
                 'Stock' : '库存',
                 'None' : '无',
                 'Primary attributes' : '主属性',
+                'Primary Attributes' : '主属性',
+                'Add Monster' : '添加怪物',
+                'Revert' : '还原',
+                'Save' : '保存',
+                'Close' : '关闭',
                 'Elemental mitigation' : '元素抗性',
                 '元素 mitigation' : '元素抗性',
                 'Other stats' : '其它属性',
