@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name       Hentaiverse 汉化
 // @namespace    http://tampermonkey.net/
-// @version     2026.12.24.11
+// @version     2026.12.24.12
 // @description   HentaiVerse 简体中文汉化与装备词缀染色，由 MeiYongAI 基于 mbbdzz 原版维护增强。
 // @author    mbbdzz (original author), MeiYongAI (maintenance and enhancements)
 // @icon      https://hentaiverse.org/y/favicon.png
@@ -4282,6 +4282,7 @@
                 "base chance vs player attack": "几率对玩家攻击",
                 "base chance vs player magic": "几率对玩家魔法攻击",
                 "Intercept": "伤害减免",
+                "Resists": "抵抗",
                 "Rare": "稀有",
                 'Power Level': '战斗力等级',
 
@@ -4699,6 +4700,8 @@
                 "The charm is now exposed": "里面的护符暴露出来了",
                 "A traveling salesmoogle gives": "自动出售后给予了",
                 "A traveling salesmoogle salvages it into": "自动分解后给予了",
+                "Arena Token": "竞技场令牌",
+                "Arena Tokens": "竞技场令牌",
                 "Arena Token Bonus!": "获得竞技场令牌奖励!",
                 "Battle Clear Bonus!": "获得战斗胜利奖励!",
                 "Arena Extra Bonus!": "竞技场额外奖励!",
@@ -6906,8 +6909,8 @@
         if ((m = /^Scanning (.+)$/.exec(line))) return { type: 'scan', target: m[1] };
         if ((m = /^Tower floor (\d+) cleared[.!]?$/.exec(line))) return { type: 'floor', floor: m[1] };
         if ((m = /^You have reached Level (\d+)[.!]?$/.exec(line))) return { type: 'level', level: m[1] };
-        if ((m = /^Initializing (random encounter|arena challenge|Item World|Grindfest|The Tower)(?:\s*#(\d+))?(?:\s*\(Round (\d+\s*\/\s*\d+)\))?\s*\.{0,3}$/.exec(line))) {
-            return { type: 'initializing', activity: 'Initializing ' + m[1], number: m[2], round: m[3] };
+        if ((m = /^Initializing (random encounter|arena challenge|Item World|Grindfest|The Tower)(?:\s*#(\d+))?(?:\s*\((Round|Floor) (\d+(?:\s*\/\s*\d+)?)\))?\s*\.{0,3}$/.exec(line))) {
+            return { type: 'initializing', activity: 'Initializing ' + m[1], number: m[2], stageKind: m[3], stage: m[4] };
         }
         if ((m = /^(Monster Class|Power Level|Melee Attack|Accuracy|Avoidance|Intercept|Resists):\s*(.+)$/.exec(line))) {
             // 扫描中的复合描述继续保留，不把未知数据当词条拆开。
@@ -7054,7 +7057,7 @@
             case 'initializing':
                 term(event.activity);
                 if (event.number) text(' #' + event.number);
-                if (event.round) text('（第 ' + event.round + ' 轮）');
+                if (event.stage) text(event.stageKind === 'Floor' ? '（第 ' + event.stage + ' 层）' : '（第 ' + event.stage + ' 轮）');
                 text('……'); return root;
             case 'system': term(event.key); return root;
             case 'defeated': actor('You'); text('被击败了'); break;
