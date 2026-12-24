@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name       Hentaiverse 汉化
 // @namespace    http://tampermonkey.net/
-// @version     2026.12.24.3
+// @version     2026.12.24.4
 // @description   HentaiVerse 简体中文汉化与装备词缀染色，由 MeiYongAI 基于 mbbdzz 原版维护增强。
 // @author    mbbdzz (original author), MeiYongAI (maintenance and enhancements)
 // @icon      https://hentaiverse.org/y/favicon.png
@@ -157,7 +157,7 @@
         {
             //顶部导航栏
             //priority: 1,
-            selector: "#hvut-top, #popup_box, #navbar, #towerstart > p:nth-of-type(5), #iwinfo, #arena_list, #hvut-bottom",
+            selector: "#hvut-top, #popup_box, #navbar, #world_text, #towerstart > p:nth-of-type(5), #iwinfo, #arena_list, #hvut-bottom",
             //excludeSelector:
             //exclude: [
             //    { mode: "prefix", match: "" },
@@ -6801,6 +6801,9 @@
         if ((m = /^(.+?) dropped \[(.+)\][.!]?$/.exec(line))) return { type: 'loot', actor: m[1], item: m[2] };
         if ((m = /^(.+?) drops a (.+?) power ?up![.]?$/.exec(line))) return { type: 'powerup', actor: m[1], item: m[2] };
         if ((m = /^You gain ([\d,]+) (EXP|credits?)[.!]?$/i.exec(line))) return { type: 'gain', amount: m[1], unit: /^exp$/i.test(m[2]) ? '经验' : 'Credits' };
+        if ((m = /^You gain ([\d,]+) (EXP|credits?) and ([\d,]+) (EXP|credits?)[.!]?$/i.exec(line))) return { type: 'gainDual', a: m[1], au: /^exp$/i.test(m[2]) ? '经验' : 'Credits', b: m[3], bu: /^exp$/i.test(m[4]) ? '经验' : 'Credits' };
+        if ((m = /^You gain one (Mastery|Skill) point[.!]?$/i.exec(line))) return { type: 'gainPoint', kind: m[1].toLowerCase() };
+        if ((m = /^You miss the attack(?: against (.+?))?[.!]?$/i.exec(line))) return { type: 'playerMiss', target: m[1] };
         if ((m = /^You have been defeated[.!]?$/.exec(line))) return { type: 'defeated' };
         if ((m = /^You have escaped from the battle[.!]?$/.exec(line))) return { type: 'escape', zone: 'battle' };
         if ((m = /^You have run away[.!]?$/.exec(line))) return { type: 'escape', zone: 'run' };
@@ -6957,6 +6960,9 @@
             case 'powerup':
                 actor(event.actor || 'You'); text(event.actor ? '掉落了 ' : '获得了 '); appendBattleLoot(root, event.item); break;
             case 'gain': actor('You'); text('获得了 ' + event.amount + ' ' + event.unit); break;
+            case 'gainDual': actor('You'); text('获得了 ' + event.a + ' ' + event.au + ' 和 ' + event.b + ' ' + event.bu); break;
+            case 'gainPoint': actor('You'); text('获得了 1 点' + (event.kind === 'mastery' ? '精通点' : '技能点')); break;
+            case 'playerMiss': actor('You'); text(event.target ? '对 ' + event.target + ' 的攻击未命中' : '攻击未命中'); break;
             case 'proficiency': actor('You'); text('获得了 ' + event.amount + ' 点'); term(event.proficiency); break;
             case 'spawn': text('生成怪物：MID=' + event.mid + ' ('); text(event.target); text(') 等级=' + event.level + ' 生命=' + event.hp); return root;
             case 'scan': text('已扫描 '); text(event.target); return root;
@@ -7992,7 +7998,7 @@
 
     function applyStyleToNode(node, matchIndex, matchLength, newText, style) {
         try {
-            if (node?.parentElement?.closest?.('option')) {
+            if (node?.parentElement?.closest?.('option, textarea, title, script, style')) {
                 let plain = newText;
                 if (typeof plain === 'string' && /<[^>]+>/.test(plain)) {
                     if (!plainTranslationCache.has(plain)) {
