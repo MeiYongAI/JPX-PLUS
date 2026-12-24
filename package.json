@@ -5,6 +5,8 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "build:hv-extension": "node scripts/build-hv-extension.cjs",
+    "check:hv-zh": "node scripts/check-hv-zh.cjs",
+    "release:hv-zh": "node scripts/release-hv-zh.cjs",
     "build": "node scripts/build-config-manager.cjs",
     "check": "node --check JPX-PLUS.user.js && node scripts/build-config-manager.cjs --check && node scripts/check-language-packs.cjs && node scripts/build-hv-extension.cjs --check",
     "test": "node --test --test-concurrency=2 tests/*.test.cjs",
