@@ -134,6 +134,26 @@ test('origin dates, Clear Bonus, world_text, option plain text, and Isekai debuf
         assert.equal(await mlPage.locator('#ml1499').textContent(), '不再出现中级材料（100% 高级）');
         assert.match(await mlPage.locator('#ml2250').textContent(), /战力等级已达上限.*士气衰减降低为 1\/6/);
         await mlPage.close();
+
+        // 5. HVUT Random Encounter button states (top bar & battle #csp > div)
+        const rePage = await browser.newPage();
+        const reHtml = `<!doctype html><html><body>
+            <div id="hvut-top"><div id="re-top">Ready [3]</div><div id="re-exp">Expired [5]</div></div>
+            <div id="csp"><div id="re-ba">Ready [0]</div><div id="re-chk">Checking...</div><div id="re-ld">Loading...</div></div>
+            <div id="popup_box"><div>Popup Box</div><div id="re-err">Failed to generate a new Random Encounter key</div></div>
+        </body></html>`;
+        await rePage.route('**/*', r => r.request().isNavigationRequest()
+            ? r.fulfill({ contentType: 'text/html; charset=utf-8', body: reHtml })
+            : r.abort());
+        await rePage.goto('https://hentaiverse.org/?s=Battle');
+        await rePage.addScriptTag({ content: source });
+        await rePage.waitForFunction(() => document.querySelector('#re-top').textContent === '就绪 [3]');
+        assert.equal(await rePage.locator('#re-exp').textContent(), '已过期 [5]');
+        assert.equal(await rePage.locator('#re-ba').textContent(), '就绪 [0]');
+        assert.equal(await rePage.locator('#re-chk').textContent(), '检查中...');
+        assert.equal(await rePage.locator('#re-ld').textContent(), '加载中...');
+        assert.equal(await rePage.locator('#re-err').textContent(), '生成新的遭遇战密钥失败');
+        await rePage.close();
     } finally {
         await browser.close();
     }

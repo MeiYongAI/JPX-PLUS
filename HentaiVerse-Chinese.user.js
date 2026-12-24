@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name       Hentaiverse 汉化
 // @namespace    http://tampermonkey.net/
-// @version     2026.12.24.7
+// @version     2026.12.24.8
 // @description   HentaiVerse 简体中文汉化与装备词缀染色，由 MeiYongAI 基于 mbbdzz 原版维护增强。
 // @author    mbbdzz (original author), MeiYongAI (maintenance and enhancements)
 // @icon      https://hentaiverse.org/y/favicon.png
@@ -330,6 +330,7 @@
                 'Primary Attributes Bonuses' : '主属性加成',
                 '5000x Crystals' : '5000 水晶',
                 '3000x Crystals' : '3000 水晶',
+                'Failed to generate a new Random Encounter key' : '生成新的遭遇战密钥失败',
 
             },
             patterns: [
@@ -348,6 +349,26 @@
                 { pattern: /You have selected ([^a]+?) SOULBOUND equipment\./g, replace: '你选中了$1件魂绑装备' },
                 { pattern: /You have selected ([^a]+?) LEGENDARY equipment\./g, replace: '你选中了$1件传奇装备' },
                 { pattern: /You have selected ([^a]+?) PEERLESS equipment\./g, replace: '你选中了$1件无双装备' },
+
+                // --- HVUT 遭遇战计时按钮 ---
+                { pattern: /^Ready \[(\d+)\]$/, replace: '就绪 [$1]' },
+                { pattern: /^Expired \[(\d+)\]$/, replace: '已过期 [$1]' },
+                { pattern: /^Checking\.\.\.$/, replace: '检查中...' },
+                { pattern: /^Loading\.\.\.$/, replace: '加载中...' },
+            ]
+        },
+        {
+            // HVUT 战斗页遭遇战倒计时按钮（#csp 直接子 div）
+            selector: "#csp > div",
+            conditions: [
+                { mode: "regex", match: /^https?:\/\/(?:alt\.)?hentaiverse\.org\/(?:isekai\/)?/ }
+            ],
+            translations: {},
+            patterns: [
+                { pattern: /^Ready \[(\d+)\]$/, replace: '就绪 [$1]' },
+                { pattern: /^Expired \[(\d+)\]$/, replace: '已过期 [$1]' },
+                { pattern: /^Checking\.\.\.$/, replace: '检查中...' },
+                { pattern: /^Loading\.\.\.$/, replace: '加载中...' },
             ]
         },
         {
