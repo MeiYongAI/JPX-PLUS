@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.24.1
+
+- Dispatched a `jpx:record-detail` custom event (`{ doc, container }`) after rendering the standalone battle record detail window (`newWindowRecordPlayer`), allowing companion translation scripts such as `HentaiVerse-Chinese.user.js` (`2026.12.24.9` / extension `1.2.17`) to translate and colorize equipment names inside `#revenue-records-table`.
+
+### 简体中文
+
+- 在独立战斗记录详情弹窗（`newWindowRecordPlayer`）渲染完成后派发 `jpx:record-detail` 自定义事件（携带 `{ doc, container }`），配合 `HentaiVerse-Chinese.user.js`（`2026.12.24.9`／扩展 `1.2.17`）实现统计详情页 `#revenue-records-table` 装备名称的汉化与词缀染色。
+
 ## 2026.12.07.6
 
 - Deferred passive background style/equipment probe (`ensureJpxModeDetection()`) on ordinary pages into `requestIdleCallback`, avoiding synchronous `fetch()` setup during initial paint while keeping active Equipment/Character page reading synchronous.
