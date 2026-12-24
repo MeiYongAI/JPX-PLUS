@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name       Hentaiverse 汉化
 // @namespace    http://tampermonkey.net/
-// @version     2026.12.24.1
+// @version     2026.12.24.2
 // @description   HentaiVerse 简体中文汉化与装备词缀染色，由 MeiYongAI 基于 mbbdzz 原版维护增强。
 // @author    mbbdzz (original author), MeiYongAI (maintenance and enhancements)
 // @icon      https://hentaiverse.org/y/favicon.png
@@ -3017,7 +3017,7 @@
             conditions: [
                 {
                     mode: "regex",
-                    match: /^https?:\/\/(?:alt\.)?hentaiverse\.org\/(?:isekai\/\?s=Battle&ss|\?s=Battle)/
+                    match: /^https?:\/\/(?:alt\.)?hentaiverse\.org\/(?:isekai\/)?\?s=Battle/
                 },
                 { mode: "regex", match: /^https?:\/\/(?:alt\.)?hentaiverse\.org\/(?:isekai\/)?\?s=Bazaar&ss=am&screen=modify&filter=/ },
             ],
