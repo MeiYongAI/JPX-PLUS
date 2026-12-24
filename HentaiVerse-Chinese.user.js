@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name       Hentaiverse 汉化
 // @namespace    http://tampermonkey.net/
-// @version     2026.12.24.13
+// @version     2026.12.24.14
 // @description   HentaiVerse 简体中文汉化与装备词缀染色，由 MeiYongAI 基于 mbbdzz 原版维护增强。
 // @author    mbbdzz (original author), MeiYongAI (maintenance and enhancements)
 // @icon      https://hentaiverse.org/y/favicon.png
@@ -360,55 +360,6 @@
             ]
         },
         {
-            // 军械库/仓库分组后缀标题（无 "of " 前缀）
-            priority: 6,
-            selector: '.eqtplabel, .hvut-eq-category, .hvut-eqp-category',
-            conditions: [
-                { mode: 'regex', match: /^https?:\/\/(?:alt\.)?hentaiverse\.org\/(?:isekai\/)?/ }
-            ],
-            translations: {
-                'Surtr': '苏尔特(火法伤+)',
-                'Niflheim': '尼芙菲姆(冰法伤+)',
-                'Mjolnir': '雷神(电法伤+)',
-                'Freyr': '弗雷(风法伤+)',
-                'Heimdall': '海姆达尔(圣法伤+)',
-                'Fenrir': '芬里尔(暗法伤+)',
-                'the Elementalist': '元素使(元素熟练+)',
-                'the Heaven-sent': '天堂(神圣熟练+)',
-                'the Demon-fiend': '恶魔(黑暗熟练+)',
-                'the Curse-weaver': '织咒者(减益熟练+)',
-                'the Earth-walker': '行者(增益熟练+)',
-                'the Battlecaster': '战法师(魔耗-魔命+无干涉)',
-                'the Arcanist': '秘法(智力智慧魔命+)',
-                'the Shadowdancer': '影武者(闪避攻暴+)',
-                'the Fleet': '迅捷(回避+)',
-                'the Barrier': '屏障(格挡+)',
-                'the Shield': '盾牌(格挡+)',
-                'the Banshee': '女妖(5%回血+吸灵)',
-                'the Vampire': '吸血鬼(回血)',
-                'the Nimble': '灵巧(敏捷灵巧+)',
-                'the Ox': '公牛(力量体质+)',
-                'the Raccoon': '浣熊(灵巧敏捷+)',
-                'the Cheetah': '猎豹(敏捷+)',
-                'the Turtle': '乌龟(体质+)',
-                'the Fox': '狐狸(智力敏捷+)',
-                'the Owl': '猫头鹰(智慧+)',
-                'the Frost-fiend': '霜魔(冰抗+)',
-                'the Spirit-ward': '魂护(暗抗+)',
-                'the Fire-eater': '噬火(火抗+)',
-                'Balance': '平衡(命中暴伤+)',
-                'Focus': '专注(魔命+法暴伤+魔耗-)',
-                'Slaughter': '杀戮(攻击+)',
-                'Destruction': '破坏(法伤+)',
-                'Swiftness': '迅捷(攻速+)',
-                'Protection': '保护(物减伤+)',
-                'Warding': '结界(魔减伤+)',
-                'Dampening': '阻尼(魔减伤+)',
-                'Stoneskin': '石肤(物减伤+)',
-                'Deflection': '偏斜(格挡+)',
-            }
-        },
-        {
             // HVUT 战斗侧栏修理与状态提示
             selector: '.hvut-bt-repair, .hvut-bt-equip',
             conditions: [
@@ -621,7 +572,7 @@
             conditions: [
                 {
                     mode: "regex",
-                    match: /^https?:\/\/(?:alt\.)?hentaiverse\.org\/(?:isekai\/)?\?s=(?:Bazaar&ss=am|Character&ss=(?:eq&equip_slot|in))/
+                    match: /^https?:\/\/(?:alt\.)?hentaiverse\.org\/(?:isekai\/)?\?s=(?:Battle&ss=iw|Bazaar&ss=am|Character&ss=(?:eq&equip_slot|in))/
                 }
             ],
             translations: {
