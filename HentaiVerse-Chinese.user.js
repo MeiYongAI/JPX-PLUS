@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name       Hentaiverse 汉化
 // @namespace    http://tampermonkey.net/
-// @version     2026.12.24.10
+// @version     2026.12.24.11
 // @description   HentaiVerse 简体中文汉化与装备词缀染色，由 MeiYongAI 基于 mbbdzz 原版维护增强。
 // @author    mbbdzz (original author), MeiYongAI (maintenance and enhancements)
 // @icon      https://hentaiverse.org/y/favicon.png
@@ -4676,6 +4676,7 @@
                 // 🏆 胜利与结算 (Victory & Loot)
                 // ============================================
                 "You are victorious": "你胜利了",
+                "You are Victorious": "你胜利了",
                 "Item world cleared": "道具界通关成功",
                 "Arena challenge cleared": "竞技场通关成功",
                 "You fail to clear the tower floor": "塔楼通关失败",
