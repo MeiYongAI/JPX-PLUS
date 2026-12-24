@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name       Hentaiverse 汉化
 // @namespace    http://tampermonkey.net/
-// @version     2026.12.24.14
+// @version     2026.12.24.15
 // @description   HentaiVerse 简体中文汉化与装备词缀染色，由 MeiYongAI 基于 mbbdzz 原版维护增强。
 // @author    mbbdzz (original author), MeiYongAI (maintenance and enhancements)
 // @icon      https://hentaiverse.org/y/favicon.png
@@ -697,6 +697,16 @@
                 'Void Strike': '虚空打击',
                 'Damage Mitigation': '属性减伤',
                 'Spell Damage Bonus': '魔法伤害加成',
+                'Cold damage': '寒冰伤害',
+                'Fire damage': '火焰伤害',
+                'Elec damage': '闪电伤害',
+                'Wind damage': '疾风伤害',
+                'Holy damage': '神圣伤害',
+                'Dark damage': '黑暗伤害',
+                'Void damage': '虚空伤害',
+                'Crushing damage': '打击伤害',
+                'Piercing damage': '刺击伤害',
+                'Slashing damage': '斩击伤害',
                 'Fire': '火焰 ',
                 'Cold': '冰霜 ',
                 'Elec': '闪电 ',
@@ -4339,6 +4349,16 @@
                 'Reptilian': '爬行动物',
                 'Sprite': '妖精',
                 'Undead': '不死族',
+                'Cold damage': '寒冰伤害',
+                'Fire damage': '火焰伤害',
+                'Elec damage': '闪电伤害',
+                'Wind damage': '疾风伤害',
+                'Holy damage': '神圣伤害',
+                'Dark damage': '黑暗伤害',
+                'Void damage': '虚空伤害',
+                'Crushing damage': '打击伤害',
+                'Piercing damage': '刺击伤害',
+                'Slashing damage': '斩击伤害',
                 'Fire': '火焰 ',
                 'Cold': '冰霜 ',
                 'Elec': '闪电 ',
