@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         HentaiVerse Dark
 @namespace    meiyongai.hv-dark
-@version      1.0.23
+@version      1.0.24
 @description  Dark styling for HentaiVerse, HVUT and companion scripts, with JPX-PLUS compatibility.
 @author       MeiYongAI
 @homepageURL  https://github.com/MeiYongAI/JPX-PLUS
@@ -97,14 +97,26 @@
         color: var(--hvd-text);
         border-color: var(--hvd-border);
     }
-    html:root :is(#csp, #popup_box, .showequip, .hvut-cfg-div, [id^="hvut-"], [class^="hvut-"]) {
+    html:root :is(#csp, #popup_box, .showequip, .hvut-cfg-div, [id^="hvut-"], [class^="hvut-"],
+        #hv-upgrade-panel, #hv-charm-popup, #hv-damage-panel, #hv-mage-panel, #hv-warrior-panel,
+        #hvmepp-overlay, #hvmepp-plan-overlay, #hv-minsteps-panel, #hv-fusion-material-overlay,
+        #hv-fusion-custom-overlay, #hv-peerless-detail-overlay) {
         scrollbar-color: var(--hvd-border) transparent;
     }
-    html:root :is(#csp, #popup_box, .showequip, .hvut-cfg-div) div {
+    html:root :is(#csp, #popup_box, .showequip, .hvut-cfg-div,
+        #hv-upgrade-panel, #hv-charm-popup, #hv-damage-panel,
+        #hvmepp-overlay, #hvmepp-plan-overlay, #hv-minsteps-panel, #hv-fusion-material-overlay,
+        #hv-fusion-custom-overlay, #hv-peerless-detail-overlay) div {
         scrollbar-color: inherit;
     }
-    html:root :where(#csp, #popup_box, .showequip, .hvut-cfg-div) a { color: var(--hvd-accent); }
-    html:root :where(#csp, #popup_box, .showequip, .hvut-cfg-div) a:hover { color: #f0d3ac; }
+    html:root :where(#csp, #popup_box, .showequip, .hvut-cfg-div,
+        #hv-upgrade-panel, #hv-charm-popup, #hv-damage-panel, #hv-mage-panel, #hv-warrior-panel,
+        #hvmepp-overlay, #hvmepp-plan-overlay, #hv-minsteps-panel, #hv-fusion-material-overlay,
+        #hv-fusion-custom-overlay, #hv-peerless-detail-overlay) a { color: var(--hvd-accent); }
+    html:root :where(#csp, #popup_box, .showequip, .hvut-cfg-div,
+        #hv-upgrade-panel, #hv-charm-popup, #hv-damage-panel, #hv-mage-panel, #hv-warrior-panel,
+        #hvmepp-overlay, #hvmepp-plan-overlay, #hv-minsteps-panel, #hv-fusion-material-overlay,
+        #hv-fusion-custom-overlay, #hv-peerless-detail-overlay) a:hover { color: #f0d3ac; }
     html:root .hvut-mm-attach-e > a { color: inherit; }
     html:root :is(.fcb, .cfb, .market_tab, .armory_tab) { color: var(--hvd-text); }
     html:root :is(.fcg, .sd > div:last-child > div, .eqp > div:last-child:not([onclick]), #mmail_pager > div > span) { color: var(--hvd-muted); }
@@ -144,7 +156,7 @@
     html:root :is(#market_itemlist tr[data-orderdisabled="1"], .market_itemorders tr[data-orderconflict="1"], #buyorder_update[data-orderdisabled="1"]) { color: var(--hvd-red); }
 
     /* Recolor controls without changing their dimensions or overriding JPX's own theme. */
-    html:root :where(#csp, #popup_box, .showequip, .hvut-cfg-div, [id^="hvut-"], [class^="hvut-"], .hath-panel) :is(button, input:where(:not([type=image]):not([type=color]):not([type=range])), textarea, select, option):not(:where(#settings-container *, .jpx-widget-card *, .jpx-record-final *)) {
+    html:root :where(#csp, #popup_box, .showequip, .hvut-cfg-div, [id^="hvut-"], [class^="hvut-"], .hath-panel, #hv-upgrade-panel, #hv-charm-popup, #hv-damage-panel, #hvmepp-overlay, #hvmepp-plan-overlay, #hv-minsteps-panel, #hv-minsteps-actions, #hv-fusion-material-overlay, #hv-fusion-custom-overlay, #hv-peerless-detail-overlay) :is(button, input:where(:not([type=image]):not([type=color]):not([type=range])), textarea, select, option):not(:where(#settings-container *, .jpx-widget-card *, .jpx-record-final *)) {
         color: var(--hvd-text);
         background: var(--hvd-field);
         border-color: var(--hvd-border);
@@ -152,17 +164,17 @@
         color-scheme: dark;
     }
     /* Clear native pressed gradients as well as their background color. */
-    html:root :where(#csp, #popup_box, .showequip, .hvut-cfg-div, [id^="hvut-"], [class^="hvut-"], .hath-panel) :is(button, input, textarea, select):enabled:is(:hover, :active):not([readonly]):not(:where(#settings-container *, .jpx-widget-card *, .jpx-record-final *)) { background: var(--hvd-hover); }
-    html:root :where(#csp, #popup_box, .showequip, .hvut-cfg-div, [id^="hvut-"], [class^="hvut-"], .hath-panel) :is(button, input[type=button], input[type=submit]):enabled:hover:not(:where(#settings-container *, .jpx-widget-card *, .jpx-record-final *)) { color: var(--hvd-accent); }
-    html:root :where(#csp, #popup_box, .showequip, .hvut-cfg-div, [id^="hvut-"], [class^="hvut-"], .hath-panel) :is(button, input, textarea, select):enabled:focus:not([readonly]):not(:where(#settings-container *, .jpx-widget-card *, .jpx-record-final *)) {
+    html:root :where(#csp, #popup_box, .showequip, .hvut-cfg-div, [id^="hvut-"], [class^="hvut-"], .hath-panel, #hv-upgrade-panel, #hv-charm-popup, #hv-damage-panel, #hvmepp-overlay, #hvmepp-plan-overlay, #hv-minsteps-panel, #hv-minsteps-actions, #hv-fusion-material-overlay, #hv-fusion-custom-overlay, #hv-peerless-detail-overlay) :is(button, input, textarea, select):enabled:is(:hover, :active):not([readonly]):not(:where(#settings-container *, .jpx-widget-card *, .jpx-record-final *)) { background: var(--hvd-hover); }
+    html:root :where(#csp, #popup_box, .showequip, .hvut-cfg-div, [id^="hvut-"], [class^="hvut-"], .hath-panel, #hv-upgrade-panel, #hv-charm-popup, #hv-damage-panel, #hvmepp-overlay, #hvmepp-plan-overlay, #hv-minsteps-panel, #hv-minsteps-actions, #hv-fusion-material-overlay, #hv-fusion-custom-overlay, #hv-peerless-detail-overlay) :is(button, input[type=button], input[type=submit]):enabled:hover:not(:where(#settings-container *, .jpx-widget-card *, .jpx-record-final *)) { color: var(--hvd-accent); }
+    html:root :where(#csp, #popup_box, .showequip, .hvut-cfg-div, [id^="hvut-"], [class^="hvut-"], .hath-panel, #hv-upgrade-panel, #hv-charm-popup, #hv-damage-panel, #hvmepp-overlay, #hvmepp-plan-overlay, #hv-minsteps-panel, #hv-minsteps-actions, #hv-fusion-material-overlay, #hv-fusion-custom-overlay, #hv-peerless-detail-overlay) :is(button, input, textarea, select):enabled:focus:not([readonly]):not(:where(#settings-container *, .jpx-widget-card *, .jpx-record-final *)) {
         background: var(--hvd-field); border-color: var(--hvd-accent);
     }
-    html:root :where(#csp, #popup_box, .showequip, .hvut-cfg-div, [id^="hvut-"], [class^="hvut-"], .hath-panel) :is(button, input, textarea, select):enabled:focus:not([readonly]):not(:where([data-cod-match], .hvut-warn, .hvut-bonus, #settings-container *, .jpx-widget-card *, .jpx-record-final *)) { color: var(--hvd-text); }
-    html:root :where(#csp, #popup_box, .showequip, .hvut-cfg-div, [id^="hvut-"], [class^="hvut-"], .hath-panel) :is(button, input, textarea, select):focus-visible:not(:where(#settings-container *, .jpx-widget-card *, .jpx-record-final *)) {
+    html:root :where(#csp, #popup_box, .showequip, .hvut-cfg-div, [id^="hvut-"], [class^="hvut-"], .hath-panel, #hv-upgrade-panel, #hv-charm-popup, #hv-damage-panel, #hvmepp-overlay, #hvmepp-plan-overlay, #hv-minsteps-panel, #hv-minsteps-actions, #hv-fusion-material-overlay, #hv-fusion-custom-overlay, #hv-peerless-detail-overlay) :is(button, input, textarea, select):enabled:focus:not([readonly]):not(:where([data-cod-match], .hvut-warn, .hvut-bonus, #settings-container *, .jpx-widget-card *, .jpx-record-final *)) { color: var(--hvd-text); }
+    html:root :where(#csp, #popup_box, .showequip, .hvut-cfg-div, [id^="hvut-"], [class^="hvut-"], .hath-panel, #hv-upgrade-panel, #hv-charm-popup, #hv-damage-panel, #hvmepp-overlay, #hvmepp-plan-overlay, #hv-minsteps-panel, #hv-minsteps-actions, #hv-fusion-material-overlay, #hv-fusion-custom-overlay, #hv-peerless-detail-overlay) :is(button, input, textarea, select):focus-visible:not(:where(#settings-container *, .jpx-widget-card *, .jpx-record-final *)) {
         outline: 1px solid var(--hvd-accent); outline-offset: 1px;
     }
-    html:root :where(#csp, #popup_box, .showequip, .hvut-cfg-div, [id^="hvut-"], [class^="hvut-"], .hath-panel) :is(button, input, textarea, select):disabled:not(:where(#settings-container *, .jpx-widget-card *, .jpx-record-final *)) { color: #96918b; background: #242629; border-color: #47484a; }
-    html:root :where(#csp, #popup_box, .showequip, .hvut-cfg-div, [id^="hvut-"], [class^="hvut-"], .hath-panel) select:is([size], [multiple]) option:checked:not(:where(#settings-container *, .jpx-widget-card *, .jpx-record-final *)) { background: var(--color-bg-invert); color: var(--hvd-text); }
+    html:root :where(#csp, #popup_box, .showequip, .hvut-cfg-div, [id^="hvut-"], [class^="hvut-"], .hath-panel, #hv-upgrade-panel, #hv-charm-popup, #hv-damage-panel, #hvmepp-overlay, #hvmepp-plan-overlay, #hv-minsteps-panel, #hv-minsteps-actions, #hv-fusion-material-overlay, #hv-fusion-custom-overlay, #hv-peerless-detail-overlay) :is(button, input, textarea, select):disabled:not(:where(#settings-container *, .jpx-widget-card *, .jpx-record-final *)) { color: #96918b; background: #242629; border-color: #47484a; }
+    html:root :where(#csp, #popup_box, .showequip, .hvut-cfg-div, [id^="hvut-"], [class^="hvut-"], .hath-panel, #hv-upgrade-panel, #hv-charm-popup, #hv-damage-panel, #hvmepp-overlay, #hvmepp-plan-overlay, #hv-minsteps-panel, #hv-minsteps-actions, #hv-fusion-material-overlay, #hv-fusion-custom-overlay, #hv-peerless-detail-overlay) select:is([size], [multiple]) option:checked:not(:where(#settings-container *, .jpx-widget-card *, .jpx-record-final *)) { background: var(--color-bg-invert); color: var(--hvd-text); }
     html:root #itshop_t1 > input { background: var(--hvd-field) !important; color: var(--hvd-text) !important; border-color: var(--hvd-border) !important; }
     html:root :is(.lc, .lr) > span { background-color: var(--hvd-field); border-color: var(--hvd-border); }
     html:root :is(.lc:hover, .lr:hover) input:enabled ~ span,
@@ -481,63 +493,46 @@
     html:root #mlp_box input[type=range]:focus-visible { outline: 1px solid var(--hvd-accent); outline-offset: 2px; }
     html:root #mlp_box > div:last-child { color: var(--hvd-muted); }
 
-    /* HV Equipment Assistant (HVEA) 1.6.3: upgrade, charm, material, damage and fusion panels. */
-    html:root :is(#hv-upgrade-panel, #hv-charm-popup, #hv-damage-panel, #hv-mage-panel, #hv-warrior-panel,
-        #hvmepp-overlay, #hvmepp-plan-overlay, #hv-minsteps-panel, #hv-fusion-material-overlay,
-        #hv-fusion-custom-overlay, #hv-peerless-detail-overlay) {
-        scrollbar-color: var(--hvd-border) transparent;
-    }
-    html:root :is(#hv-upgrade-panel, #hv-charm-popup, #hv-damage-panel,
-        #hvmepp-overlay, #hvmepp-plan-overlay, #hv-minsteps-panel, #hv-fusion-material-overlay,
-        #hv-fusion-custom-overlay, #hv-peerless-detail-overlay) div {
-        scrollbar-color: inherit;
-    }
-
-    /* Shared HVEA buttons and toast (secondary/action styles use !important in HVEA). */
-    html:root .hvea-primary-button {
-        color: var(--hvd-accent);
-        background: var(--hvd-field);
-        border-color: var(--hvd-border);
-    }
-    html:root .hvea-primary-button:enabled:hover,
-    html:root .hvea-primary-button:enabled:focus {
-        color: #f0d3ac;
-        background: var(--hvd-hover);
-        border-color: var(--hvd-accent);
-    }
-    html:root .hvea-primary-button:enabled:active {
-        background: var(--hvd-hover);
-        border-color: var(--hvd-accent);
-    }
-    html:root .hvea-primary-button:disabled {
-        color: #96918b;
-        background: #242629;
-        border-color: #47484a;
-    }
+    /* HV Equipment Assistant (HVEA) 1.6.3: reuse shared control rules and palette tokens.
+       Only override HVEA's inline/!important styles and native button hover/focus leaks. */
     html:root .hvea-secondary-button {
         color: var(--hvd-text) !important;
         background: var(--hvd-field) !important;
         border-color: var(--hvd-border) !important;
     }
-    html:root .hvea-secondary-button:hover {
+    html:root .hvea-secondary-button:enabled:is(:hover, :active) {
         color: var(--hvd-accent) !important;
         background: var(--hvd-hover) !important;
     }
-    html:root .hvea-secondary-button:focus:not(:hover) {
+    html:root .hvea-secondary-button:enabled:focus:not(:hover) {
+        color: var(--hvd-text) !important;
         background: var(--hvd-field) !important;
         border-color: var(--hvd-accent) !important;
     }
+    html:root .hvea-secondary-button:disabled {
+        color: var(--color-font-invalid) !important;
+        background: #242629 !important;
+        border-color: #47484a !important;
+    }
     html:root .hvea-fusion-action-button {
-        color: var(--hvd-bg) !important;
-        background: var(--hvd-accent) !important;
+        color: var(--color-font-invert) !important;
+        background: var(--color-bg-invert) !important;
+        border-color: var(--color-border-light) !important;
+    }
+    html:root .hvea-fusion-action-button:enabled:is(:hover, :active) {
+        color: var(--hvd-accent) !important;
+        background: #635340 !important;
         border-color: var(--hvd-accent) !important;
     }
-    html:root .hvea-fusion-action-button:hover {
-        background: #f0d3ac !important;
-        border-color: #f0d3ac !important;
+    html:root .hvea-fusion-action-button:enabled:focus:not(:hover) {
+        color: var(--color-font-invert) !important;
+        background: var(--color-bg-invert) !important;
+        border-color: var(--hvd-accent) !important;
     }
-    html:root .hvea-fusion-action-button:focus:not(:hover) {
-        background: var(--hvd-accent) !important;
+    html:root .hvea-fusion-action-button:disabled {
+        color: var(--color-font-invalid) !important;
+        background: #242629 !important;
+        border-color: #47484a !important;
     }
     html:root .hv-ms-toast,
     html:root .hv-ms-toast.warn {
@@ -545,43 +540,72 @@
         background: var(--hvd-surface);
         border-color: var(--hvd-border);
     }
-    html:root .hv-ms-toast.warn {
-        border-color: var(--hvd-red);
-    }
+    html:root .hv-ms-toast.warn { border-color: var(--hvd-red); }
 
-    /* Controls inside HVEA panels (mounted on document.body, outside #csp). */
-    html:root :is(#hv-upgrade-panel, #hv-charm-popup, #hv-damage-panel, #hvmepp-overlay, #hvmepp-plan-overlay,
+    /* Reset native button circle/fill on icon close buttons across hover, focus and active. */
+    html:root :is(#hv-upgrade-panel, #hv-charm-popup, #hvmepp-overlay, #hvmepp-plan-overlay,
         #hv-minsteps-panel, #hv-fusion-material-overlay, #hv-fusion-custom-overlay, #hv-peerless-detail-overlay)
-        :is(input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]), select, textarea, option) {
-        color: var(--hvd-text);
-        background: var(--hvd-field);
-        border-color: var(--hvd-border);
-        color-scheme: dark;
+        :is(.hvmepp-close, .hv-ms-close, .hv-fusion-material-header button, .hv-peerless-detail-close) {
+        color: var(--hvd-muted);
+        background: transparent;
+        border-color: transparent;
+        border-radius: 4px;
     }
-    html:root :is(#hv-upgrade-panel, #hv-charm-popup, #hv-damage-panel, #hvmepp-overlay, #hvmepp-plan-overlay,
+    html:root :is(#hv-upgrade-panel, #hv-charm-popup, #hvmepp-overlay, #hvmepp-plan-overlay,
         #hv-minsteps-panel, #hv-fusion-material-overlay, #hv-fusion-custom-overlay, #hv-peerless-detail-overlay)
-        input[type=checkbox] {
-        accent-color: var(--hvd-accent);
-        color-scheme: dark;
+        :is(.hvmepp-close, .hv-ms-close, .hv-fusion-material-header button, .hv-peerless-detail-close):enabled:is(:hover, :active) {
+        color: var(--hvd-accent);
+        background: var(--hvd-hover);
+        border-color: transparent;
     }
-    html:root :is(#hv-upgrade-panel, #hv-charm-popup, #hv-damage-panel, #hvmepp-overlay, #hvmepp-plan-overlay,
+    html:root :is(#hv-upgrade-panel, #hv-charm-popup, #hvmepp-overlay, #hvmepp-plan-overlay,
         #hv-minsteps-panel, #hv-fusion-material-overlay, #hv-fusion-custom-overlay, #hv-peerless-detail-overlay)
-        :is(input:not([type=button]):not([type=submit]), select, textarea):disabled {
-        color: #96918b;
-        background: #242629;
-        border-color: #47484a;
+        :is(.hvmepp-close, .hv-ms-close, .hv-fusion-material-header button, .hv-peerless-detail-close):enabled:focus:not(:hover) {
+        color: var(--hvd-muted);
+        background: transparent;
+        border-color: transparent;
     }
 
     /* Mage, warrior and damage panels. */
     html:root #hv-mage-panel [data-role="mage-resist-verdict"][data-pass="true"] { color: var(--hvd-green); }
     html:root #hv-mage-panel [data-role="mage-resist-verdict"][data-pass="false"] { color: var(--hvd-red); }
-    html:root #hv-damage-panel .hv-damage-tabs button:hover {
+    html:root #hv-damage-panel :is(select, input[type=number]) {
+        color: var(--hvd-text);
+        background: var(--hvd-field);
+        border-color: var(--hvd-border);
+    }
+    html:root #hv-damage-panel :is(select, input[type=number]):enabled:hover { background: var(--hvd-hover); }
+    html:root #hv-damage-panel :is(select, input[type=number]):enabled:focus {
+        background: var(--hvd-field);
+        border-color: var(--hvd-accent);
+    }
+    html:root #hv-damage-panel :is(select, input[type=number]):disabled {
+        color: var(--color-font-invalid);
+        background: #242629;
+        border-color: #47484a;
+    }
+    html:root #hv-damage-panel .hv-damage-tabs button {
+        color: var(--hvd-text);
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+    }
+    html:root #hv-damage-panel .hv-damage-tabs button:enabled:is(:hover, :active) {
         color: var(--hvd-accent);
         background: var(--hvd-hover);
     }
-    html:root #hv-damage-panel .hv-damage-tabs button[aria-selected=true] {
-        color: var(--hvd-bg);
-        background: var(--hvd-accent);
+    html:root #hv-damage-panel .hv-damage-tabs button:enabled:focus:not(:hover) {
+        color: var(--hvd-text);
+        background: transparent;
+    }
+    html:root #hv-damage-panel .hv-damage-tabs button[aria-selected=true],
+    html:root #hv-damage-panel .hv-damage-tabs button[aria-selected=true]:enabled:focus:not(:hover) {
+        color: var(--color-font-invert);
+        background: var(--color-bg-invert);
+    }
+    html:root #hv-damage-panel .hv-damage-tabs button[aria-selected=true]:enabled:is(:hover, :active) {
+        color: var(--hvd-accent);
+        background: #635340;
     }
     html:root #hv-easter-egg { color: var(--hvd-muted) !important; }
     html:root .hv-panel-increment[style*="0, 170, 0"],
@@ -600,8 +624,9 @@
         color: var(--hvd-text) !important;
         border-bottom-color: var(--hvd-border) !important;
     }
-    html:root #hv-upgrade-panel > div:first-child span { color: var(--hvd-accent) !important; }
-    html:root #hv-upgrade-panel > div:first-child span:hover { color: #f0d3ac !important; }
+    html:root #hv-upgrade-panel > div:first-child span { color: var(--hvd-muted) !important; }
+    html:root #hv-upgrade-panel > div:first-child span[style*="bold"] { color: var(--hvd-text) !important; }
+    html:root #hv-upgrade-panel > div:first-child span:hover { color: var(--hvd-accent) !important; }
     html:root #hv-upgrade-panel [data-index] { border-bottom-color: var(--hvd-border) !important; }
     html:root #hv-upgrade-panel [data-index][style*="216, 207, 192"],
     html:root #hv-charm-popup [data-slot][data-type][style*="216, 207, 192"] {
@@ -610,12 +635,19 @@
     html:root #hv-upgrade-panel [data-index] span[style*="#999"],
     html:root #hv-upgrade-panel [data-index] span[style*="153, 153, 153"] { color: var(--hvd-muted) !important; }
     html:root #hv-upgrade-panel [data-charm-slot] { color: var(--hvd-accent) !important; }
+    html:root #hv-upgrade-panel [data-charm-slot]:hover { color: #f0d3ac !important; }
     html:root #hv-upgrade-panel [data-index] span[style*="232, 224, 213"],
     html:root #hv-upgrade-panel [data-index] span[style*="#e8e0d5"],
     html:root #hv-charm-popup [data-role="size"] {
         color: var(--hvd-text) !important;
-        background: var(--hvd-surface) !important;
+        background: var(--hvd-field) !important;
         box-shadow: inset 0 0 0 1px var(--hvd-border);
+    }
+    html:root #hv-upgrade-panel [data-index] span[style*="232, 224, 213"]:hover,
+    html:root #hv-upgrade-panel [data-index] span[style*="#e8e0d5"]:hover,
+    html:root #hv-charm-popup [data-role="size"]:hover {
+        background: var(--hvd-hover) !important;
+        box-shadow: inset 0 0 0 1px var(--hvd-accent);
     }
     html:root #hv-upgrade-panel [data-index] span[style*="0, 170, 0"],
     html:root #hv-upgrade-panel [data-index] span[style*="#0a0"] { color: var(--hvd-green) !important; }
@@ -636,139 +668,128 @@
     html:root #hv-charm-popup :is([data-role="actual-size"], [data-role="size"])[style*="30, 138, 60"],
     html:root #hv-charm-popup :is([data-role="actual-size"], [data-role="size"])[style*="#1e8a3c"] { color: var(--hvd-green) !important; }
 
-    /* Material planner overlays. */
-    html:root :is(#hvmepp-overlay, #hvmepp-plan-overlay) {
+    /* Material planner and fusion simulator overlays. */
+    html:root :is(#hvmepp-overlay, #hvmepp-plan-overlay, #hv-minsteps-panel,
+        #hv-fusion-material-overlay, #hv-fusion-custom-overlay, #hv-peerless-detail-overlay) {
         background: var(--hvd-panel);
         color: var(--hvd-text);
         border-color: var(--hvd-border);
     }
-    html:root .hvmepp-title {
+    html:root :is(.hvmepp-title, .hv-ms-header, .hv-fusion-material-header, .hv-peerless-detail-header) {
         background: var(--hvd-surface);
         color: var(--hvd-text);
         border-bottom-color: var(--hvd-border);
     }
-    html:root .hvmepp-close { color: var(--hvd-muted); }
-    html:root .hvmepp-close:hover { color: var(--hvd-accent); }
-    html:root :is(.hvmepp-status, .hvmepp-total) {
+    html:root :is(.hvmepp-status, .hv-ms-list, .hv-ms-plan, .hv-ms-preview, .hv-ms-count, .hv-ms-status, .hv-ms-log,
+        .hv-fusion-material-note) {
+        color: var(--hvd-text);
+        background: var(--hvd-field);
+        border-color: var(--hvd-border);
+    }
+    html:root :is(.hvmepp-total, .hv-fusion-material-total, .hv-peerless-detail-round) {
+        color: var(--hvd-text);
         background: var(--hvd-surface);
         border-color: var(--hvd-border);
-        color: var(--hvd-text);
     }
     html:root :is(#hvmepp-inventory-display, .hvmepp-plan-inventory-display) {
-        background: var(--hvd-surface) !important;
+        background: var(--hvd-field) !important;
         border-color: var(--hvd-border) !important;
         color: var(--hvd-muted) !important;
     }
     html:root :is(.hvmepp-plan-note, #hvmepp-max-hint, #hvmepp-iw-max-hint) { color: var(--hvd-muted) !important; }
-    html:root .hvmepp-table :is(th, td) { border-color: var(--hvd-border); }
-    html:root .hvmepp-table th {
+    html:root :is(.hvmepp-table, .hv-fusion-material-table) :is(th, td) { border-color: var(--hvd-border); }
+    html:root :is(.hvmepp-table, .hv-fusion-material-table) th {
         background: var(--hvd-surface);
         color: var(--hvd-accent);
     }
-    html:root .hvmepp-good { color: var(--hvd-green); }
-    html:root .hvmepp-alert {
+    html:root :is(.hvmepp-good, .hv-ms-attr em, .hv-ms-main-base em, .hv-ms-status.ok) { color: var(--hvd-green); }
+    html:root :is(.hvmepp-alert, .hv-ms-status.warn) {
         color: var(--hvd-red);
-        background: #422529;
+        background: var(--color-warn-unread);
         border-color: var(--hvd-red);
     }
-
-    /* Fusion simulator, material, custom equip and peerless detail overlays. */
-    html:root :is(#hv-minsteps-panel, #hv-fusion-material-overlay, #hv-fusion-custom-overlay, #hv-peerless-detail-overlay) {
-        background: var(--hvd-panel);
-        color: var(--hvd-text);
-        border-color: var(--hvd-border);
-    }
-    html:root :is(.hv-ms-header, .hv-fusion-material-header, .hv-peerless-detail-header) {
-        background: var(--hvd-surface);
-        color: var(--hvd-text);
-        border-bottom-color: var(--hvd-border);
-    }
-    html:root :is(.hv-ms-close, .hv-fusion-material-header button, .hv-peerless-detail-close) { color: var(--hvd-muted); }
-    html:root :is(.hv-ms-close, .hv-fusion-material-header button, .hv-peerless-detail-close):hover { color: var(--hvd-accent); }
-    html:root :is(.hv-ms-toolbar label, .hv-ms-toggle, .hv-ms-core-source-label) { color: var(--hvd-text); }
+    html:root :is(.hv-ms-toolbar label, .hv-ms-toggle, .hv-ms-core-source-label, .hv-ms-main-base .eq) { color: var(--hvd-text); }
     html:root .hv-ms-card h3 {
         color: var(--hvd-accent);
         background: var(--hvd-surface);
         border-bottom-color: var(--hvd-border);
     }
-    html:root .hv-ms-tab {
+    html:root #hv-minsteps-panel .hv-ms-tab {
         color: var(--hvd-text);
         background: var(--hvd-field);
         border-color: var(--hvd-border);
     }
-    html:root .hv-ms-tab:hover {
+    html:root #hv-minsteps-panel .hv-ms-tab:enabled:is(:hover, :active) {
         color: var(--hvd-accent);
         background: var(--hvd-hover);
+        border-color: var(--hvd-border);
     }
-    html:root .hv-ms-tab.active,
-    html:root .hv-ms-tab.active:hover,
-    html:root .hv-ms-tab.active:focus,
-    html:root .hv-ms-tab.active:active {
-        color: var(--hvd-bg) !important;
-        background: var(--hvd-accent) !important;
+    html:root #hv-minsteps-panel .hv-ms-tab:enabled:focus:not(:hover) {
+        color: var(--hvd-text);
+        background: var(--hvd-field);
+        border-color: var(--hvd-accent);
+    }
+    html:root #hv-minsteps-panel .hv-ms-tab.active,
+    html:root #hv-minsteps-panel .hv-ms-tab.active:focus,
+    html:root #hv-minsteps-panel .hv-ms-tab.active:active {
+        color: var(--color-font-invert) !important;
+        background: var(--color-bg-invert) !important;
+        border-color: var(--color-border-light) !important;
+    }
+    html:root #hv-minsteps-panel .hv-ms-tab.active:hover {
+        color: var(--hvd-accent) !important;
+        background: #635340 !important;
         border-color: var(--hvd-accent) !important;
     }
     html:root .hv-ms-equip-id { border-bottom-color: var(--hvd-accent); }
-    html:root :is(.hv-ms-peerless-hint[data-peerless-hint]::after, .hv-ms-plan-empty, .hv-peerless-detail-note) {
+    html:root :is(.hv-ms-peerless-hint[data-peerless-hint]::after, .hv-ms-plan-empty, .hv-peerless-detail-note, .hv-ms-status) {
         color: var(--hvd-muted);
     }
     html:root .hv-ms-tip {
         color: var(--hvd-text);
-        background: #202226f5;
+        background: color-mix(in srgb, var(--hvd-panel) 96%, transparent);
         border-color: var(--hvd-border);
     }
-    html:root .hv-peerless-detail-round {
-        background: var(--hvd-surface);
-        border-color: var(--hvd-border);
-    }
-    html:root .hv-peerless-detail-round-title { color: var(--hvd-accent); }
-    html:root :is(.hv-ms-list, .hv-ms-select, .hv-ms-plan, .hv-ms-preview, .hv-ms-count, .hv-ms-status, .hv-ms-log,
-        .hv-fusion-material-note, .hv-fusion-material-total) {
-        color: var(--hvd-text);
-        background: var(--hvd-surface);
-        border-color: var(--hvd-border);
+    html:root :is(.hv-peerless-detail-round-title, .hv-ms-plan-meta, .hv-ms-plan-label, .hv-minsteps-page-order-cell) {
+        color: var(--hvd-accent);
     }
     html:root .hv-ms-list li { border-bottom-color: var(--hvd-border); }
     html:root .hv-ms-list li:hover { background: var(--hvd-hover); }
-    html:root .hv-ms-list li.selected { background: #3f3829; }
+    html:root .hv-ms-list li.selected { background: var(--color-bg-h1); }
     html:root .hv-ms-list li.used,
     html:root .hv-ms-list li.used:hover {
-        color: #96918b;
-        background: var(--hvd-field);
+        color: var(--color-font-invalid);
+        background: var(--hvd-bg);
     }
-    html:root .hv-ms-remove { color: var(--hvd-muted); }
-    html:root .hv-ms-remove:hover {
-        color: var(--hvd-bg);
-        background: var(--hvd-red);
+    html:root #hv-minsteps-panel .hv-ms-remove,
+    html:root #hv-minsteps-panel .hv-ms-remove:enabled:focus:not(:hover) {
+        color: var(--hvd-muted);
+        background: transparent;
+        border-color: transparent;
+    }
+    html:root #hv-minsteps-panel .hv-ms-remove:enabled:is(:hover, :active) {
+        color: var(--hvd-red);
+        background: var(--hvd-hover);
+        border-color: transparent;
     }
     html:root .hv-ms-import-options {
         background: var(--hvd-panel);
         border-color: var(--hvd-border);
     }
-    html:root .hv-ms-toolbar .hv-ms-import-options button {
+    html:root #hv-minsteps-panel .hv-ms-import-options button,
+    html:root #hv-minsteps-panel .hv-ms-import-options button:enabled:focus:not(:hover) {
         color: var(--hvd-text);
         background: var(--hvd-panel);
+        border-color: transparent;
+        border-radius: 2px;
     }
-    html:root .hv-ms-toolbar .hv-ms-import-options button:hover {
+    html:root #hv-minsteps-panel .hv-ms-import-options button:enabled:is(:hover, :active) {
         color: var(--hvd-accent);
         background: var(--hvd-hover);
+        border-color: transparent;
     }
     html:root .hv-ms-custom-error { color: var(--hvd-red); }
-    html:root :is(.hv-ms-plan-meta, .hv-ms-plan-label, .hv-minsteps-page-order-cell) { color: var(--hvd-accent); }
     html:root #hv-minsteps-main-name { border-bottom-color: var(--hvd-border); }
-    html:root .hv-ms-main-base .eq { color: var(--hvd-text); }
-    html:root :is(.hv-ms-attr em, .hv-ms-main-base em, .hv-ms-status.ok) { color: var(--hvd-green); }
-    html:root .hv-ms-status { color: var(--hvd-muted); }
-    html:root .hv-ms-status.warn {
-        color: var(--hvd-red);
-        background: #422529;
-        border-color: var(--hvd-red);
-    }
-    html:root .hv-fusion-material-table :is(th, td) { border-color: var(--hvd-border); }
-    html:root .hv-fusion-material-table th {
-        background: var(--hvd-surface);
-        color: var(--hvd-accent);
-    }
 
     html:root[data-jpx-theme=light] :is(#settings-container, .jpx-records-page, .jpx-record-detail, #jpx-mobile-entry) { color-scheme: light; }
 }
